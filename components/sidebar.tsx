@@ -43,22 +43,22 @@ const Items = [
     
   {
     title: "Dashboard",
-    url: "/authenticated/accueil",
+    url: "/authenticated/dashboard",
     icon: Home,
   },
   {
     title: "My course",
-    url: "/authenticated/mycourse",
+    url: "/authenticated/my-course",
     icon: BarChart3,
   },
   {
     title: "Programme builder",
-    url: "/authenticated/programmeBuilder",
+    url: "/authenticated/programme-builder",
     icon: Users,
   },
   {
     title: "Machinery Fleet",
-    url: "/authenticated/machineryFleet",
+    url: "/authenticated/machinery-fleet",
     icon: Building,
   },
   {
