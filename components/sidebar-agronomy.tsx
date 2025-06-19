@@ -22,6 +22,7 @@ import {
   Building,
   Package,
   FileText,
+  HelpCircle,
 } from "lucide-react"
 
 import {
@@ -43,68 +44,73 @@ const Items = [
     
   {
     title: "Dashboard",
-    url: "/authenticated/dashboard",
+    url: "/authenticated/agronomy-section/dashboard",
     icon: Home,
   },
   {
     title: "My course",
-    url: "/authenticated/my-course",
+    url: "/authenticated/agronomy-section/my-course",
     icon: BarChart3,
   },
   {
     title: "Programme builder",
-    url: "/authenticated/programme-builder",
+    url: "/authenticated/agronomy-section/programme-builder",
     icon: Users,
   },
   {
     title: "Machinery Fleet",
-    url: "/authenticated/machinery-fleet",
+    url: "/authenticated/agronomy-section/machinery-fleet",
+    icon: Building,
+  },
+  {
+    title: "Inventory",
+    url: "/authenticated/agronomy-section/inventory",
     icon: Building,
   },
   {
     title: "HR management",
-    url: "/authenticated/hrManagement",
+    url: "/authenticated/agronomy-section/hr-management",
     icon: TrendingUp,
   },
   {
     title: "Achat & Suivie & Budget",
-    url: "/authenticated/AchatSuivieBudget",
+    url: "/authenticated/agronomy-section/achat-suivi-budget",
     icon: UserCheck,
   },
   {
     title: "Project management",
-    url: "/authenticated/projectManagement",
+    url: "/authenticated/agronomy-section/project-management",
     icon: UserCheck,
   },
   {
     title: "Performance tracker",
-    url: "/authenticated/performanceTracker",
+    url: "/authenticated/agronomy-section/performance-tracker",
     icon: Package,
   },
   {
-    title: "Certification de quality",
-    url: "/authenticated/reports",
+    title: "Quality certifications",
+    url: "/authenticated/agronomy-section/quality-certification",
     icon: FileText,
   },
   {
     title: "Generate Reposts",
-    url: "/authenticated/university",
+    url: "/authenticated/agronomy-section/generate-repost",
     icon: GraduationCap,
   },
   {
     title: "Agronomy University",
-    url: "/authenticated/Agronomy_university",
+    url: "/authenticated/agronomy-section/agronomy-university",
     icon: GraduationCap,
   },
   {
     title: "Agronomy Blog",
-    url: "/authenticated/Agronomy_blog",
+    url: "/authenticated/agronomy-section/agronomy-blog",
     icon: GraduationCap,
   },
   {
     title: "Help & Support",
-    url: "/authenticated/Help_support",
-    icon: GraduationCap,
+    url: "/authenticated/agronomy-section/help-support",
+    icon: HelpCircle,
   },
 ]
 

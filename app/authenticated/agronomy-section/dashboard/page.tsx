@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Label } from "@/components/ui/label"
+import ProtectedRoute from "@/components/ProtectedRoute";
+
 import {
   Search,
   Plus,
@@ -34,9 +36,19 @@ import {
   Mail,
   Phone,
   Clock,
+  Award,
+  Settings,
+  Bell,
+  CheckCircle,
+  Wrench,
+  Sparkles,
 } from "lucide-react"
 import { format, getWeek, getYear, parseISO } from "date-fns"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@radix-ui/react-tabs"
+import { ScrollArea } from "@radix-ui/react-scroll-area"
+import { DialogHeader } from "@/components/ui/dialog"
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "@radix-ui/react-dialog"
 
 interface CustomTooltipProps extends TooltipProps<number, string> {
   active?: boolean;
@@ -148,9 +160,19 @@ interface HourlyData {
   wind: number;
   date: string;
 }
+const machineStatusData = [
+  { name: "Working", value: 75, color: "#10b981" },
+  { name: "Maintenance", value: 15, color: "#f59e0b" },
+  { name: "Idle", value: 10, color: "#6b7280" },
+]
+const staffStatusData = [
+  { name: "Active", value: 85, color: "#10b981" },
+  { name: "On Leave", value: 10, color: "#f59e0b" },
+  { name: "Off-Shift", value: 5, color: "#6b7280" },
+]
 
 export default function DashboardPage() {
-  const totalBalance = 562000
+  // Move all hooks to the top
   const [activeTab, setActiveTab] = useState("Projects")
   const [activeNavItem, setActiveNavItem] = useState("Dashboard")
   const [irrigationRange, setIrrigationRange] = useState<"weekly" | "monthly" | "yearly">("monthly")
@@ -159,6 +181,85 @@ export default function DashboardPage() {
   const [carbonRange, setCarbonRange] = useState<"weekly" | "monthly" | "yearly">("monthly")
   const [statusView, setStatusView] = useState("staff")
   const [statusPeriod, setStatusPeriod] = useState("today")
+  const [selectedMeetingType, setSelectedMeetingType] = useState("")
+  const cityOptions = [
+    { name: "Rabat", lat: 34.020882, lon: -6.841650 },
+    { name: "New York", lat: 40.7128, lon: -74.0060 },
+    { name: "London", lat: 51.5074, lon: -0.1278 },
+    { name: "Tokyo", lat: 35.6895, lon: 139.6917 },
+    { name: "Paris", lat: 48.8566, lon: 2.3522 },
+    { name: "Dubai", lat: 25.2048, lon: 55.2708 }
+  ]
+  const [selectedCity, setSelectedCity] = useState(cityOptions[0])
+  const [weather, setWeather] = useState({
+    temp: null,
+    feelsLike: null,
+    humidity: null,
+    wind: null,
+    dewPoint: null,
+    sunrise: "",
+    sunset: "",
+  })
+  const [hourly, setHourly] = useState([])
+  const [forecast, setForecast] = useState<ForecastDay[]>([])
+  const [selectedDay, setSelectedDay] = useState<ForecastDay | null>(null)
+  const [allHourlyData, setAllHourlyData] = useState<HourlyData[]>([])
+  const [energyPeriod, setEnergyPeriod] = useState("weekly")
+  const [irrigationPeriod, setIrrigationPeriod] = useState("weekly")
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [aiQuery, setAiQuery] = useState("")
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        const { lat, lon } = selectedCity
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,dew_point_2m,wind_speed_10m,is_day&hourly=temperature_2m,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode,sunrise,sunset&temperature_unit=celsius&wind_speed_unit=kmh&timezone=auto`
+
+        const res = await fetch(url)
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+
+        const data = await res.json()
+
+        const nowHour = new Date().toISOString().slice(0, 13)
+        const humidityIndex = data.hourly.time.findIndex((t: string) => t.startsWith(nowHour))
+
+        const dailySunrise = data.daily.sunrise?.[0]
+        const dailySunset = data.daily.sunset?.[0]
+
+        setWeather({
+          temp: data.current.temperature_2m,
+          feelsLike: data.current.apparent_temperature,
+          dewPoint: data.current.dew_point_2m,
+          wind: data.current.wind_speed_10m,
+          humidity: data.hourly.relative_humidity_2m[humidityIndex],
+          sunrise: dailySunrise ? new Date(dailySunrise).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
+          sunset: dailySunset ? new Date(dailySunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
+        })
+
+        const hourlyData = data.hourly.time.map((time: string, index: number) => ({
+          time: new Date(time).toLocaleTimeString([], { hour: 'numeric', hour12: true }),
+          wind: data.hourly.wind_speed_10m[index],
+          date: time.split('T')[0]
+        }))
+        setAllHourlyData(hourlyData)
+        setHourly(hourlyData.filter((_: HourlyData, i: number) => i % 12 === 0))
+
+        const forecastData: ForecastDay[] = data.daily.time.map((time: string, index: number) => ({
+          date: time,
+          max: data.daily.temperature_2m_max[index],
+          min: data.daily.temperature_2m_min[index],
+          icon: data.daily.weathercode[index],
+        }))
+        setForecast(forecastData)
+      } catch (error) {
+        console.error("Error fetching weather:", error)
+      }
+    }
+
+    fetchWeather()
+  }, [selectedCity])
+
+  const totalBalance = 562000
 
   const getData1 = () => {
     switch (irrigationRange) {
@@ -260,71 +361,7 @@ export default function DashboardPage() {
     
   ]
 
-  const todaysTasks = [
-    {
-      task: "T ambicente",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "T soil",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "H relative",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "H Soil",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "Ev transpiation",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "Precipitions",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-    {
-      task: "EC",
-      team: "-",
-      date: "-",
-      time: "-",
-      location: "-",
-      note: "-",
-      status: "-",
-    },
-  ]
+  
   const PersonList = [
     {
       Name: "-",
@@ -402,79 +439,97 @@ export default function DashboardPage() {
     ]
     
   }
-  const cityOptions = [
-    { name: "Rabat", lat: 34.020882, lon: -6.841650 },
-  { name: "New York", lat: 40.7128, lon: -74.0060 },
-  { name: "London", lat: 51.5074, lon: -0.1278 },
-  { name: "Tokyo", lat: 35.6895, lon: 139.6917 },
-  { name: "Paris", lat: 48.8566, lon: 2.3522 },
-  { name: "Dubai", lat: 25.2048, lon: 55.2708 }
-]
-  const [selectedMeetingType, setSelectedMeetingType] = useState("")
- const [selectedCity, setSelectedCity] = useState(cityOptions[0])
-  const [weather, setWeather] = useState({
-    temp: null,
-    feelsLike: null,
-    humidity: null,
-    wind: null,
-    dewPoint: null,
-    sunrise: "",
-    sunset: "",
-  })
-  const [hourly, setHourly] = useState([])
-  const [forecast, setForecast] = useState<ForecastDay[]>([])
-  const [selectedDay, setSelectedDay] = useState<ForecastDay | null>(null)
-  const [allHourlyData, setAllHourlyData] = useState<HourlyData[]>([])
 
-  useEffect(() => {
-    const fetchWeather = async () => {
-      try {
-        const { lat, lon } = selectedCity
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,dew_point_2m,wind_speed_10m,is_day&hourly=temperature_2m,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode,sunrise,sunset&temperature_unit=celsius&wind_speed_unit=kmh&timezone=auto`
+  const todaysTasks = [
+    { id: 1, task: "Morning course inspection", type: "inspection", status: "done", time: "06:00" },
+    { id: 2, task: "Irrigation system check", type: "maintenance", status: "pending", time: "08:00" },
+   { id: 4, task: "Equipment maintenance", type: "maintenance", status: "late", time: "14:00" },
+    { id: 5, task: "Evening course preparation", type: "preparation", status: "pending", time: "16:00" },
+  ]
 
-        const res = await fetch(url)
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+  const machines = [
+    { id: 1, name: "Mower Alpha-1", type: "Mower", status: "ready", nextUse: "Tomorrow 06:00" },
+    { id: 2, name: "Irrigation Controller", type: "Irrigation", status: "in-use", nextUse: "Active" },
+    { id: 4, name: "Sprinkler System A", type: "Sprinkler", status: "ready", nextUse: "Tonight 22:00" },
+    { id: 5, name: "Cart Fleet Manager", type: "Transport", status: "ready", nextUse: "Available" },
+  ]
 
-        const data = await res.json()
+  const recentAlerts = [
+    {
+      id: 1,
+      type: "warning",
+      message: "Low water pressure detected in Zone C",
+      time: "5 min ago",
+      priority: "high",
+    },
+    {
+      id: 2,
+      type: "info",
+      message: "Scheduled maintenance completed for Mower Alpha-3",
+      time: "1 hour ago",
+      priority: "low",
+    },
+    {
+      id: 3,
+      type: "error",
+      message: "Staff check-in missed: John Smith",
+      time: "2 hours ago",
+      priority: "medium",
+    },
+   
+  ]
 
-        const nowHour = new Date().toISOString().slice(0, 13)
-        const humidityIndex = data.hourly.time.findIndex((t: string) => t.startsWith(nowHour))
-
-        const dailySunrise = data.daily.sunrise?.[0]
-        const dailySunset = data.daily.sunset?.[0]
-
-        setWeather({
-          temp: data.current.temperature_2m,
-          feelsLike: data.current.apparent_temperature,
-          dewPoint: data.current.dew_point_2m,
-          wind: data.current.wind_speed_10m,
-          humidity: data.hourly.relative_humidity_2m[humidityIndex],
-          sunrise: dailySunrise ? new Date(dailySunrise).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
-          sunset: dailySunset ? new Date(dailySunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
-        })
-
-        const hourlyData = data.hourly.time.map((time: string, index: number) => ({
-          time: new Date(time).toLocaleTimeString([], { hour: 'numeric', hour12: true }),
-          wind: data.hourly.wind_speed_10m[index],
-          date: time.split('T')[0]
-        }))
-        setAllHourlyData(hourlyData)
-        setHourly(hourlyData.filter((_: HourlyData, i: number) => i % 12 === 0))
-
-        const forecastData: ForecastDay[] = data.daily.time.map((time: string, index: number) => ({
-          date: time,
-          max: data.daily.temperature_2m_max[index],
-          min: data.daily.temperature_2m_min[index],
-          icon: data.daily.weathercode[index],
-        }))
-        setForecast(forecastData)
-      } catch (error) {
-        console.error("Error fetching weather:", error)
-      }
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case "done":
+        return <CheckCircle className="h-4 w-4 text-green-500" />
+      case "pending":
+        return <Clock className="h-4 w-4 text-yellow-500" />
+      case "late":
+        return <AlertTriangle className="h-4 w-4 text-red-500" />
+      default:
+        return <Clock className="h-4 w-4 text-gray-500" />
     }
+  }
 
-    fetchWeather()
-  }, [selectedCity])
+  const getMachineStatusBadge = (status: string) => {
+    switch (status) {
+      case "ready":
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Ready</Badge>
+      case "maintenance":
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">Maintenance Needed</Badge>
+      case "in-use":
+        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">In Use</Badge>
+      default:
+        return <Badge variant="secondary">Unknown</Badge>
+    }
+  }
+
+  const getAlertIcon = (type: string) => {
+    switch (type) {
+      case "warning":
+        return <AlertTriangle className="h-4 w-4 text-yellow-500" />
+      case "error":
+        return <AlertTriangle className="h-4 w-4 text-red-500" />
+      case "success":
+        return <CheckCircle className="h-4 w-4 text-green-500" />
+      default:
+        return <Bell className="h-4 w-4 text-blue-500" />
+    }
+  }
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case "high":
+        return "border-l-red-500 bg-red-50"
+      case "medium":
+        return "border-l-yellow-500 bg-yellow-50"
+      case "low":
+        return "border-l-green-500 bg-green-50"
+      default:
+        return "border-l-gray-500 bg-gray-50"
+    }
+  }
 
   if (weather.temp === null) return <div>Loading weather...</div>
 
@@ -519,9 +574,19 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="flex-1 overflow-auto">
-      <h3 className="px-8 py-2 font-bold text-3xl">Dashboard</h3>
-      <div className="p-4 space-y-6">
+    <ProtectedRoute>
+
+    <div className="px-6 py-4 flex-1 overflow-auto">
+<div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <Award className="w-6 h-6 text-green-600"/>
+         Operations golf dashboard
+        </h1>
+        <p className="text-gray-600 mt-1">Manage your dashboard</p>
+    </div>      
+    <div className="p-4 space-y-6">
+
+        
         {/* Row 1: Quick Stats - 3 Cards */}
         <div className="grid grid-cols-1 gap-6">
           {/* Today's Operations */}
@@ -674,94 +739,81 @@ export default function DashboardPage() {
           </Card>
 
           {/* Status Overview */}
-          <Card className="rounded-xl shadow-lg bg-white w-full max-w-sm">
-            <CardHeader className="flex justify-between items-start">
-              <CardTitle className="text-lg font-semibold">Status Overview</CardTitle>
-              <div className="flex items-center space-x-2">
-                <button 
-                  onClick={() => setStatusPeriod("today")}
-                  className={`text-sm font-medium ${statusPeriod === "today" ? "text-green-600" : "text-gray-500"}`}
-                >
-                  Today
-                </button>
-                <button 
-                  onClick={() => setStatusPeriod("week")}
-                  className={`text-sm font-medium ${statusPeriod === "week" ? "text-green-600" : "text-gray-500"}`}
-                >
-                  Week
-                </button>
-              </div>
+          <Card className="hover:shadow-lg transition-shadow duration-300">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Settings className="h-5 w-5 text-purple-600" />
+                Status Overview
+              </CardTitle>
+              <CardDescription>Machines and staff status distribution</CardDescription>
             </CardHeader>
-
             <CardContent>
-              <div className="flex space-x-4 border-b pb-2 mb-4 text-sm">
-                <button 
-                  onClick={() => setStatusView("machine")}
-                  className={`${statusView === "machine" ? "text-green-700 font-semibold border-b-2 border-green-400" : "text-gray-600 hover:text-green-600"} relative`}
-                >
-                  Machine <span className="text-xs text-gray-400">({totalMachines})</span>
-                </button>
-                <button 
-                  onClick={() => setStatusView("staff")}
-                  className={`${statusView === "staff" ? "text-green-700 font-semibold border-b-2 border-green-400" : "text-gray-600 hover:text-green-600"} relative`}
-                >
-                  Staff <span className="text-xs">({totalStaff})</span>
-                </button>
-              </div>
-
-              <div className="flex flex-col items-center">
-                <div className="w-44 h-44 relative">
-                  <ResponsiveContainer width="100%" height="100%">
+              <Tabs defaultValue="machines" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="machines">Machines</TabsTrigger>
+                  <TabsTrigger value="staff">Staff</TabsTrigger>
+                </TabsList> 
+                <TabsContent value="machines" className="mt-4">
+                  <ResponsiveContainer width="100%" height={200}>
                     <PieChart>
                       <Pie
-                        data={statusView === "staff" ? staffData : machineData}
-                        dataKey="value"
-                        innerRadius={60}
+                        data={machineStatusData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={40}
                         outerRadius={80}
-                        paddingAngle={2}
-                        onClick={(data) => {
-                          console.log("Clicked:", data)
-                        }}
+                        paddingAngle={5}
+                        dataKey="value"
                       >
-                        {(statusView === "staff" ? staffData : machineData).map((entry, index) => (
+                        {machineStatusData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                       </Pie>
-                      <Tooltip 
-                        content={({ active, payload }) => {
-                          if (active && payload && payload.length) {
-                            return (
-                              <div className="bg-white p-2 rounded shadow-lg border">
-                                <p className="font-medium">{payload[0].name}</p>
-                                <p className="text-sm text-gray-600">{payload[0].value} {statusView === "staff" ? "staff" : "machines"}</p>
-                              </div>
-                            )
-                          }
-                          return null
-                        }}
-                      />
+                      <Tooltip />
                     </PieChart>
                   </ResponsiveContainer>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <p className="text-xs text-gray-500">Total {statusView === "staff" ? "staff" : "machines"}</p>
-                    <p className="text-2xl font-bold text-gray-700">
-                      {statusView === "staff" ? totalStaff : totalMachines}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 space-y-2 text-sm w-full">
-                  {(statusView === "staff" ? staffData : machineData).map((item, idx) => (
-                    <div key={idx} className="flex items-center space-x-3">
-                      <div className="w-6 h-6 rounded bg-white border border-gray-300 flex items-center justify-center">
+                  <div className="flex justify-center gap-4 mt-4">
+                    {machineStatusData.map((item, index) => (
+                      <div key={index} className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }}></div>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {item.name} ({item.value}%)
+                        </span>
                       </div>
-                      <span className="text-gray-800 font-medium w-32">{item.name}</span>
-                      <span className="ml-auto font-semibold text-gray-600">{item.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    ))}
+                  </div>
+                </TabsContent>
+                <TabsContent value="staff" className="mt-4">
+                  <ResponsiveContainer width="100%" height={200}>
+                    <PieChart>
+                      <Pie
+                        data={staffStatusData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={40}
+                        outerRadius={80}
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        {staffStatusData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="flex justify-center gap-4 mt-4">
+                    {staffStatusData.map((item, index) => (
+                      <div key={index} className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }}></div>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {item.name} ({item.value}%)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </TabsContent>
+              </Tabs>
             </CardContent>
           </Card>
         </div>
@@ -943,161 +995,114 @@ export default function DashboardPage() {
         {/* Row 4: Operations & Alerts - 3 Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Planning of the Day */}
-          <Card className="group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border-0 shadow-lg bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200">
+          <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold flex items-center">
-                <Calendar className="w-5 h-5 mr-2 text-blue-600" />
-                Planning of the Day
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-blue-600" />
+                Today's Planning
               </CardTitle>
+              <CardDescription>Scheduled tasks and activities</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-2 font-medium text-gray-600">Time</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Work</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Person</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        { time: "08:00", work: "Irrigation Check", person: "John D.", status: "Completed" },
-                        { time: "09:30", work: "Soil Analysis", person: "Sarah M.", status: "In Progress" },
-                        { time: "11:00", work: "Fertilizer Application", person: "Mike R.", status: "Pending" },
-                        { time: "13:30", work: "Equipment Maintenance", person: "Alex K.", status: "Pending" },
-                        { time: "15:00", work: "Water Quality Test", person: "Lisa P.", status: "Pending" }
-                      ].map((task, index) => (
-                        <tr key={index} className="border-b hover:bg-blue-50 transition-colors">
-                          <td className="py-2 text-gray-600">{task.time}</td>
-                          <td className="py-2 font-medium">{task.work}</td>
-                          <td className="py-2 text-gray-600">{task.person}</td>
-                          <td className="py-2">
-                            <span className={`px-2 py-1 rounded-full text-xs ${
-                              task.status === "Completed" ? "bg-green-100 text-green-700" :
-                              task.status === "In Progress" ? "bg-blue-100 text-blue-700" :
-                              "bg-gray-100 text-gray-700"
-                            }`}>
-                              {task.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              <ScrollArea className="h-64">
+                <div className="space-y-3">
+                  {todaysTasks.map((task) => (
+                    <div key={task.id} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+                      {getStatusIcon(task.status)}
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">{task.task}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {task.time} • {task.type}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={
+                          task.status === "done" ? "default" : task.status === "late" ? "destructive" : "secondary"
+                        }
+                      >
+                        {task.status}
+                      </Badge>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              </ScrollArea>
             </CardContent>
           </Card>
 
           {/* Machine Prepared */}
-          <Card className="group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border-0 shadow-lg bg-gradient-to-br from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200">
+          <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold flex items-center">
-                <Package className="w-5 h-5 mr-2 text-purple-600" />
-                Machine Prepared
+              <CardTitle className="flex items-center gap-2">
+                <Wrench className="h-5 w-5 text-purple-600" />
+                Machines Prepared
               </CardTitle>
+              <CardDescription>Equipment readiness and scheduling</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-2 font-medium text-gray-600">Machine</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Type</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Status</th>
-                        <th className="text-left py-2 font-medium text-gray-600">Last Check</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        { machine: "Mower-01", type: "Riding", status: "Ready", lastCheck: "2h ago" },
-                        { machine: "Sprinkler-03", type: "Irrigation", status: "Maintenance", lastCheck: "1d ago" },
-                        { machine: "Tractor-02", type: "Heavy", status: "Ready", lastCheck: "4h ago" },
-                        { machine: "Sprayer-01", type: "Chemical", status: "Cleaning", lastCheck: "6h ago" },
-                        { machine: "Aerator-01", type: "Soil", status: "Ready", lastCheck: "1d ago" }
-                      ].map((item, index) => (
-                        <tr key={index} className="border-b hover:bg-purple-50 transition-colors">
-                          <td className="py-2 font-medium">{item.machine}</td>
-                          <td className="py-2 text-gray-600">{item.type}</td>
-                          <td className="py-2">
-                            <span className={`px-2 py-1 rounded-full text-xs ${
-                              item.status === "Ready" ? "bg-green-100 text-green-700" :
-                              item.status === "Maintenance" ? "bg-yellow-100 text-yellow-700" :
-                              "bg-blue-100 text-blue-700"
-                            }`}>
-                              {item.status}
-                            </span>
-                          </td>
-                          <td className="py-2 text-gray-600">{item.lastCheck}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                {machines.map((machine) => (
+                  <div
+                    key={machine.id}
+                    className="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-800"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
+                        <Settings className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">{machine.name}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{machine.type}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      {getMachineStatusBadge(machine.status)}
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{machine.nextUse}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
 
-          {/* Alerts Feed */}
-          <Card className="group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border-0 shadow-lg bg-gradient-to-br from-rose-50 to-rose-100 hover:from-rose-100 hover:to-rose-200">
+          {/* Recent Alerts */}
+          <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold flex items-center">
-                <AlertTriangle className="w-5 h-5 mr-2 text-rose-600" />
+              <CardTitle className="flex items-center gap-2">
+                <Bell className="h-5 w-5 text-red-600" />
                 Recent Alerts
               </CardTitle>
+              <CardDescription>System notifications and alerts</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">Today:</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-start space-x-2 p-2 rounded hover:bg-rose-50 transition-all duration-300 transform hover:scale-105">
-                      <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5 animate-pulse" />
-                      <div className="text-xs">
-                        <p className="font-medium">High Disease Risk Green 4</p>
-                        <p className="text-gray-500">16:05</p>
+              <ScrollArea className="h-80">
+                <div className="space-y-3">
+                  {recentAlerts.map((alert) => (
+                    <div
+                      key={alert.id}
+                      className={`flex items-start gap-3 p-4 rounded-lg border-l-4 ${getPriorityColor(alert.priority)}`}
+                    >
+                      {getAlertIcon(alert.type)}
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">{alert.message}</p>
+                        <div className="flex items-center justify-between mt-1">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{alert.time}</p>
+                          <Badge
+                            variant={
+                              alert.priority === "high"
+                                ? "destructive"
+                                : alert.priority === "medium"
+                                  ? "default"
+                                  : "secondary"
+                            }
+                          >
+                            {alert.priority}
+                          </Badge>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-start space-x-2 p-2 rounded">
-                      <AlertTriangle className="w-4 h-4 text-yellow-500 mt-0.5 animate-pulse" />
-                      <div className="text-xs">
-                        <p className="font-medium">Low Soil Moisture Fairway 7</p>
-                        <p className="text-gray-500">13:05</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start space-x-2 p-2 rounded hover:bg-rose-50 transition-all duration-300 transform hover:scale-105">
-                      <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5 animate-pulse" />
-                      <div className="text-xs">
-                        <p className="font-medium">Equipment Breakdown Mower 2</p>
-                        <p className="text-gray-500">02:05</p>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-                <div>
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">Yesterday:</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-start space-x-2 p-2 rounded hover:bg-rose-50 transition-all duration-300 transform hover:scale-105">
-                      <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5" />
-                      <div className="text-xs">
-                        <p className="font-medium">High Disease Risk Green 4</p>
-                        <p className="text-gray-500">21:05</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start space-x-2 p-2 rounded hover:bg-rose-50 transition-all duration-300 transform hover:scale-105">
-                      <AlertTriangle className="w-4 h-4 text-orange-500 mt-0.5" />
-                      <div className="text-xs">
-                        <p className="font-medium">Pump Station Malfunction</p>
-                        <p className="text-gray-500">09:05</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </ScrollArea>
             </CardContent>
           </Card>
         </div>
@@ -1166,18 +1171,59 @@ export default function DashboardPage() {
                     </div>
                   </CardContent>
                 </Card>
-          <Card className="border-0 shadow-md">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-primary" />
-                      Ask the Ai
-                    </CardTitle>
-                    <CardDescription>Your intellegent assistant</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    
-                  </CardContent>
-                </Card>
+          <Card className="hover:shadow-lg transition-shadow duration-300">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-yellow-600" />
+                Smart Assistant
+              </CardTitle>
+              <CardDescription>AI-powered insights and recommendations</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="bg-gradient-to-r from-emerald-50 to-blue-50 dark:from-emerald-900 dark:to-blue-900 p-4 rounded-lg">
+                <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
+                  Get instant insights, analyze data, and receive recommendations for optimal course management.
+                </p>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button className="w-full bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Ask AI Assistant
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle className="flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-yellow-600" />
+                        Smart Assistant
+                      </DialogTitle>
+                      <DialogDescription>
+                        Ask me anything you want.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <Input
+                        placeholder="Ask me anything..."
+                        value={aiQuery}
+                        onChange={(e) => setAiQuery(e.target.value)}
+                      />
+                      <div className="flex gap-2">
+                        <Button className="flex-1">Send</Button>
+                        <Button variant="outline" onClick={() => setAiQuery("")}>
+                          Clear
+                        </Button>
+                      </div>
+                      <div className="text-xs text-gray-500 space-y-1">
+                        <p>• "Analyze energy consumption trends"</p>
+                        <p>• "What zones need irrigation attention?"</p>
+                        <p>• "Generate weekly maintenance report"</p>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
+            </CardContent>
+          </Card>
 
         </div>
         <div className="grid grid-cols-1 gap-6">
@@ -1186,6 +1232,8 @@ export default function DashboardPage() {
                 </div>
       </div>
     </div>
+        </ProtectedRoute>
+
   )
 }
 function getWeatherIcon(code: number): string {
@@ -1208,7 +1256,9 @@ function getWeatherIcon(code: number): string {
     80: "🌦️",
     81: "🌧️",
     82: "🌧️",
+    
   }
   return map[code] || "❓"
+  
 }
 

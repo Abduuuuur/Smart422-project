@@ -1,7 +1,7 @@
 import React from "react"
 import { SidebarProvider } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/sidebar"
-import { TopNavbar } from "@/components/topbar"
+import { AppSidebar } from "@/components/sidebar-operation-golf"
+import TopNavbar from "@/components/topbar"
 
 export default function DashboardLayout({
   children,
@@ -13,7 +13,7 @@ export default function DashboardLayout({
       <div className="flex min-h-screen w-full">
         <AppSidebar />
         <div className="flex-1 flex flex-col w-full">
-          <TopNavbar />
+          <TopNavbar title={""} />
           <main className="flex-1 overflow-auto w-full">
             {children}
           </main>

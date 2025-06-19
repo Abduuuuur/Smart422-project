@@ -16,11 +16,50 @@ export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle login logic here
-    console.log("Login attempt:", { email, password })
-  }
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
+    try {
+      const res = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+  
+      const data = await res.json();
+  
+      if (!res.ok) {
+        alert(data.message || 'Login failed');
+        return;
+      }
+      document.cookie = `token=${data.token}; path=/;`; 
+      localStorage.setItem('token', data.token); // save JWT token
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+  
+      // Role-based redirect
+      switch (data.user.role) {
+        case 'golf':
+          window.location.href = '/authenticated/operation-golf-section/dashboard';
+          break;
+        case 'agronomy':
+          window.location.href = '/authenticated/agronomy-section/dashboard';
+          break;
+        case 'operations':
+          window.location.href = '/authenticated/operation-ferm-section/dashboard';
+          break;
+        case 'greenkeeper':
+          window.location.href = '/authenticated/agronomy-section/dashboard';
+          break;
+        default:
+          window.location.href = '/'; // fallback redirect
+      }
+    } catch (error) {
+      alert('Network error. Please try again.');
+    }
+  };
+  
+  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-white flex items-center justify-center p-4">
