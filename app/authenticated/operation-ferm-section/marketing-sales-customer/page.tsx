@@ -55,7 +55,7 @@ interface Customer {
 const marketingCampaigns = [
   {
     id: 1,
-    name: "Spring Golf Membership Drive",
+    name: "Ferm compain",
     channel: "Email",
     startDate: "2024-03-01",
     endDate: "2024-03-31",
@@ -66,7 +66,7 @@ const marketingCampaigns = [
   },
   {
     id: 2,
-    name: "Corporate Tournament Promotion",
+    name: "Ferm product",
     channel: "Social Media",
     startDate: "2024-02-15",
     endDate: "2024-04-15",
@@ -91,10 +91,10 @@ const marketingCampaigns = [
 const salesOffers = [
   {
     id: 1,
-    name: "Premium Membership Package",
+    name: "Premium Membership ",
     product: "Annual Membership",
-    price: "$2,500",
-    client: "John Smith",
+    price: "2,500 DH",
+    client: "Jamal Asmar",
     status: "Pending",
     salesRep: "Mike Johnson",
     date: "2024-03-15",
@@ -103,18 +103,18 @@ const salesOffers = [
     id: 2,
     name: "Corporate Event Package",
     product: "Event Hosting",
-    price: "$8,500",
+    price: "8,500 DH",
     client: "TechCorp Inc.",
     status: "Confirmed",
-    salesRep: "Sarah Davis",
+    salesRep: "Manal karimi",
     date: "2024-03-12",
   },
   {
     id: 3,
-    name: "Golf Lesson Bundle",
+    name: "Ferm Lesson Bundle",
     product: "Training Package",
-    price: "$450",
-    client: "Emma Wilson",
+    price: "450 DH  ",
+    client: "Imane zaimi",
     status: "Canceled",
     salesRep: "Tom Brown",
     date: "2024-03-10",
@@ -124,13 +124,13 @@ const salesOffers = [
 const customers = [
   {
     id: 1,
-    name: "John Smith",
+    name: "Abdesamad jamal",
     type: "Individual",
-    email: "john.smith@email.com",
+    email: "jamal@email.com",
     phone: "+1 (555) 123-4567",
     lastInteraction: "2024-03-14",
-    salesRep: "Mike Johnson",
-    tags: ["VIP", "Regular Player"],
+    salesRep: "Mouad bara",
+    tags: ["VIP", "Farmer"],
     status: "Active",
   },
   {
@@ -140,19 +140,19 @@ const customers = [
     email: "events@techcorp.com",
     phone: "+1 (555) 987-6543",
     lastInteraction: "2024-03-12",
-    salesRep: "Sarah Davis",
+    salesRep: "Sara khalidi",
     tags: ["Partner", "Corporate"],
     status: "Active",
   },
   {
     id: 3,
-    name: "Emma Wilson",
+    name: "Nada chergui",
     type: "Individual",
-    email: "emma.wilson@email.com",
+    email: "chergui@email.com",
     phone: "+1 (555) 456-7890",
     lastInteraction: "2024-03-10",
-    salesRep: "Tom Brown",
-    tags: ["Prospect", "Beginner"],
+    salesRep: "Ali isamili",
+    tags: ["Prospect", "Farmer"],
     status: "Inactive",
   },
 ]
@@ -174,20 +174,22 @@ export default function MarketingSalesPage() {
   const [isCustomerProfileOpen, setIsCustomerProfileOpen] = useState(false)
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null)
 
-  const breadcrumbItems = [
-    { label: "Dashboard", href: "/dashboard" },
-    { label: "Marketing & Sales Management", href: "/dashboard/marketing-sales" },
-  ]
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
+        
+
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900">Marketing & Sales Management & Customer</h2>
-          <p className="text-muted-foreground">
-            Manage your marketing campaigns, sales pipeline, and customer relationships
-          </p>
-        </div>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <DollarSign className="w-6 h-6 text-green-600" />
+                Marketing & Sales Management & Customer
+              </h1>
+              <p className="text-gray-600 mt-1">            Manage your marketing campaigns, sales pipeline, and customer relationships
+              </p>
+            </div>
+
+
         <div className="flex items-center space-x-2">
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
@@ -219,7 +221,7 @@ export default function MarketingSalesPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">$67,000</div>
+            <div className="text-2xl font-bold text-green-600">67,000 DH</div>
             <p className="text-xs text-muted-foreground">+12% from last month</p>
           </CardContent>
         </Card>
@@ -322,7 +324,7 @@ export default function MarketingSalesPage() {
                     <Textarea id="campaign-description" placeholder="Describe your campaign objectives and content" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="budget">Budget ($)</Label>
+                    <Label htmlFor="budget">Budget (DH)</Label>
                     <Input id="budget" type="number" placeholder="Enter campaign budget" />
                   </div>
                 </div>
@@ -398,7 +400,7 @@ export default function MarketingSalesPage() {
                 <DollarSign className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-green-600">$3,240</div>
+                <div className="text-2xl font-bold text-green-600">3,240 DH</div>
                 <p className="text-xs text-muted-foreground">+18% from yesterday</p>
               </CardContent>
             </Card>
@@ -446,7 +448,7 @@ export default function MarketingSalesPage() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="month" />
                     <YAxis />
-                    <Tooltip formatter={(value) => [`$${value.toLocaleString()}`, "Sales"]} />
+                    <Tooltip formatter={(value) => [`{value.toLocaleString()DH}DH`, "Sales"]} />
                     <Line type="monotone" dataKey="sales" stroke="#16a34a" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -494,7 +496,7 @@ export default function MarketingSalesPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="price">Price ($) *</Label>
+                          <Label htmlFor="price">Price (DH) *</Label>
                           <Input id="price" type="number" placeholder="Enter price" />
                         </div>
                         <div className="space-y-2">

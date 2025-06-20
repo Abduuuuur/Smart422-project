@@ -185,12 +185,12 @@ export default function PerformancePage() {
       {/* Page Header */}
       
       <div>
-              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                <TrendingUp className="w-6 h-6 text-green-600"/>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <TrendingUp className="w-6 h-6 text-green-600"/>
                 Performance Tracker
-              </h1>
-              <p className="text-gray-600 mt-1">Monitor and analyze your golf course performance across key metrics</p>
-            </div>
+        </h1>
+        <p className="text-gray-600 mt-1">Monitor and analyze your golf course performance across key metrics</p>
+    </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

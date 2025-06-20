@@ -68,7 +68,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     return (
       <div className="bg-white shadow-lg p-3 rounded-md text-sm">
         <p className="text-gray-700 font-semibold">{label} 2029</p>
-        <p className="text-gray-900">Income <span className="font-bold">${payload[0].payload.income.toLocaleString()}</span></p>
+        <p className="text-gray-900">Income <span className="font-bold">DH{payload[0].payload.income.toLocaleString()}</span></p>
       </div>
     )
   }
@@ -212,63 +212,85 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchWeather = async () => {
       try {
-        const { lat, lon } = selectedCity
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,dew_point_2m,wind_speed_10m,is_day&hourly=temperature_2m,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode,sunrise,sunset&temperature_unit=celsius&wind_speed_unit=kmh&timezone=auto`
-
-        const res = await fetch(url)
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
-
-        const data = await res.json()
-
-        const nowHour = new Date().toISOString().slice(0, 13)
-        const humidityIndex = data.hourly.time.findIndex((t: string) => t.startsWith(nowHour))
-
-        const dailySunrise = data.daily.sunrise?.[0]
-        const dailySunset = data.daily.sunset?.[0]
-
+        const { lat, lon } = selectedCity;
+  
+        // ⚠️ Call your Express backend instead of Open-Meteo directly
+        const url = `http://localhost:5000/api/weather/forecast?lat=${lat}&lon=${lon}`;
+  
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+  
+        const data = await res.json();
+  
+        const nowHour = new Date().toISOString().slice(0, 13);
+        const humidityIndex = data.hourly.time.findIndex((t: string) =>
+          t.startsWith(nowHour)
+        );
+  
+        const dailySunrise = data.daily.sunrise?.[0];
+        const dailySunset = data.daily.sunset?.[0];
+  
         setWeather({
           temp: data.current.temperature_2m,
           feelsLike: data.current.apparent_temperature,
           dewPoint: data.current.dew_point_2m,
           wind: data.current.wind_speed_10m,
           humidity: data.hourly.relative_humidity_2m[humidityIndex],
-          sunrise: dailySunrise ? new Date(dailySunrise).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
-          sunset: dailySunset ? new Date(dailySunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : "N/A",
-        })
-
-        const hourlyData = data.hourly.time.map((time: string, index: number) => ({
-          time: new Date(time).toLocaleTimeString([], { hour: 'numeric', hour12: true }),
-          wind: data.hourly.wind_speed_10m[index],
-          date: time.split('T')[0]
-        }))
-        setAllHourlyData(hourlyData)
-        setHourly(hourlyData.filter((_: HourlyData, i: number) => i % 12 === 0))
-
-        const forecastData: ForecastDay[] = data.daily.time.map((time: string, index: number) => ({
-          date: time,
-          max: data.daily.temperature_2m_max[index],
-          min: data.daily.temperature_2m_min[index],
-          icon: data.daily.weathercode[index],
-        }))
-        setForecast(forecastData)
+          sunrise: dailySunrise
+            ? new Date(dailySunrise).toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+              })
+            : "N/A",
+          sunset: dailySunset
+            ? new Date(dailySunset).toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+              })
+            : "N/A",
+        });
+  
+        const hourlyData = data.hourly.time.map(
+          (time: string, index: number) => ({
+            time: new Date(time).toLocaleTimeString([], {
+              hour: "numeric",
+              hour12: true,
+            }),
+            wind: data.hourly.wind_speed_10m[index],
+            date: time.split("T")[0],
+          })
+        );
+        setAllHourlyData(hourlyData);
+        setHourly(hourlyData.filter((_: any, i: number) => i % 12 === 0));
+  
+        const forecastData = data.daily.time.map(
+          (time: string, index: number) => ({
+            date: time,
+            max: data.daily.temperature_2m_max[index],
+            min: data.daily.temperature_2m_min[index],
+            icon: data.daily.weathercode[index],
+          })
+        );
+        setForecast(forecastData);
       } catch (error) {
-        console.error("Error fetching weather:", error)
+        console.error("Error fetching weather:", error);
       }
-    }
-
-    fetchWeather()
-  }, [selectedCity])
+    };
+  
+    fetchWeather();
+  }, [selectedCity]);
+  
 
   const totalBalance = 562000
 
   const getData1 = () => {
     switch (irrigationRange) {
       case "weekly":
-        return groupBy(dailyData, (date) => `W${getWeek(date)}`)
+        return groupBy(dailyData, (date) => `WDH{getWeek(date)}`)
       case "monthly":
         return groupBy(dailyData, (date) => format(date, "MMM"))
       case "yearly":
-        return groupBy(dailyData, (date) => `${getYear(date)}`)
+        return groupBy(dailyData, (date) => `DH{getYear(date)}`)
       default:
         return []
     }
@@ -277,11 +299,11 @@ export default function DashboardPage() {
   const getData2 = () => {
     switch (cashflowRange) {
       case "weekly":
-        return groupBy(dailyData, (date) => `W${getWeek(date)}`)
+        return groupBy(dailyData, (date) => `WDH{getWeek(date)}`)
       case "monthly":
         return groupBy(dailyData, (date) => format(date, "MMM"))
       case "yearly":
-        return groupBy(dailyData, (date) => `${getYear(date)}`)
+        return groupBy(dailyData, (date) => `DH{getYear(date)}`)
       default:
         return []
     }
@@ -290,11 +312,11 @@ export default function DashboardPage() {
   const getData3 = () => {
     switch (incomeRange) {
       case "weekly":
-        return groupBy(dailyData, (date) => `W${getWeek(date)}`)
+        return groupBy(dailyData, (date) => `WDH{getWeek(date)}`)
       case "monthly":
         return groupBy(dailyData, (date) => format(date, "MMM"))
       case "yearly":
-        return groupBy(dailyData, (date) => `${getYear(date)}`)
+        return groupBy(dailyData, (date) => `DH{getYear(date)}`)
       default:
         return []
     }
@@ -403,7 +425,7 @@ export default function DashboardPage() {
   const totalStaff = staffData.reduce((acc, curr) => acc + curr.value, 0)
 
   const machineData = [
-    { name: "Ready", value: 8, color: "#003f2e" },
+    { name: "electric", value: 8, color: "#003f2e" },
     { name: "Maintenance", value: 3, color: "#f59e0b" },
     { name: "Cleaning", value: 2, color: "#3b82f6" },
     { name: "Repair", value: 1, color: "#ef4444" },
@@ -440,6 +462,34 @@ export default function DashboardPage() {
     
   }
 
+  // Add energy data for weekly, monthly, yearly
+  const energyData = {
+    weekly: [
+      { month: "Mon", electric: 1, gas: 0.5, essence: 0.2 },
+      { month: "Tue", electric: 1.2, gas: 0.6, essence: 0.3 },
+      { month: "Wed", electric: 1.1, gas: 0.7, essence: 0.2 },
+      { month: "Thu", electric: 1.3, gas: 0.5, essence: 0.4 },
+      { month: "Fri", electric: 1.5, gas: 0.8, essence: 0.5 },
+      { month: "Sat", electric: 1.4, gas: 0.7, essence: 0.3 },
+      { month: "Sun", electric: 1.2, gas: 0.6, essence: 0.2 },
+    ],
+    monthly: [
+      { month: "Jan", electric: 6, gas: 2, essence: 1 },
+      { month: "Feb", electric: 7, gas: 2, essence: 2 },
+      { month: "Mar", electric: 8, gas: 3, essence: 2 },
+      { month: "Apr", electric: 7, gas: 3, essence: 2 },
+      { month: "May", electric: 8, gas: 3, essence: 2 },
+      { month: "Jun", electric: 8, gas: 3, essence: 2 },
+    ],
+    yearly: [
+      { month: "2020", electric: 60, gas: 20, essence: 10 },
+      { month: "2021", electric: 70, gas: 22, essence: 12 },
+      { month: "2022", electric: 80, gas: 25, essence: 15 },
+      { month: "2023", electric: 85, gas: 28, essence: 18 },
+      { month: "2024", electric: 90, gas: 30, essence: 20 },
+    ],
+  }
+
   const todaysTasks = [
     { id: 1, task: "Morning course inspection", type: "inspection", status: "done", time: "06:00" },
     { id: 2, task: "Irrigation system check", type: "maintenance", status: "pending", time: "08:00" },
@@ -448,10 +498,10 @@ export default function DashboardPage() {
   ]
 
   const machines = [
-    { id: 1, name: "Mower Alpha-1", type: "Mower", status: "ready", nextUse: "Tomorrow 06:00" },
+    { id: 1, name: "Mower Alpha-1", type: "Mower", status: "electric", nextUse: "Tomorrow 06:00" },
     { id: 2, name: "Irrigation Controller", type: "Irrigation", status: "in-use", nextUse: "Active" },
-    { id: 4, name: "Sprinkler System A", type: "Sprinkler", status: "ready", nextUse: "Tonight 22:00" },
-    { id: 5, name: "Cart Fleet Manager", type: "Transport", status: "ready", nextUse: "Available" },
+    { id: 4, name: "Sprinkler System A", type: "Sprinkler", status: "electric", nextUse: "Tonight 22:00" },
+    { id: 5, name: "Cart Fleet Manager", type: "Transport", status: "electric", nextUse: "Available" },
   ]
 
   const recentAlerts = [
@@ -494,8 +544,8 @@ export default function DashboardPage() {
 
   const getMachineStatusBadge = (status: string) => {
     switch (status) {
-      case "ready":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Ready</Badge>
+      case "electric":
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">electric</Badge>
       case "maintenance":
         return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">Maintenance Needed</Badge>
       case "in-use":
@@ -580,7 +630,7 @@ export default function DashboardPage() {
 <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
          <Award className="w-6 h-6 text-green-600"/>
-         Operations golf dashboard
+        Agronomy dashboard
         </h1>
         <p className="text-gray-600 mt-1">Manage your dashboard</p>
     </div>      
@@ -630,12 +680,12 @@ export default function DashboardPage() {
               <div 
                 key={idx} 
                 onClick={() => setSelectedDay(day)}
-                className={`min-w-[90px] p-2 border rounded text-center cursor-pointer transition-all duration-200 hover:shadow-md ${
+                className={`min-w-[90px] p-2 border rounded text-center cursor-pointer transition-all duration-200 hover:shadow-md DH{
                   selectedDay?.date === day.date ? 'bg-green-50 border-green-200 shadow-md' : ''
                 }`}
               >
                 <div className="text-sm font-semibold">{new Date(day.date).toLocaleDateString([], { weekday: 'short' })}</div>
-                <div className={`text-lg ${getWeatherIcon(day.icon) === '❓' ? 'text-red-600' : ''}`}>{getWeatherIcon(day.icon)}</div>
+                <div className={`text-lg DH{getWeatherIcon(day.icon) === '❓' ? 'text-red-600' : ''}`}>{getWeatherIcon(day.icon)}</div>
                 <div className="text-sm">{day.max}° / {day.min}°</div>
               </div>
             ))}
@@ -646,7 +696,7 @@ export default function DashboardPage() {
         {/* Wind Speed Chart */}
         <div className="md:col-span-3">
           <h3 className="text-sm font-semibold text-gray-700 mb-2">
-            Wind Speed {selectedDay ? `for ${new Date(selectedDay.date).toLocaleDateString([], { weekday: 'long' })}` : ''}
+            Wind Speed {selectedDay ? `for DH{new Date(selectedDay.date).toLocaleDateString([], { weekday: 'long' })}` : ''}
           </h3>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -678,7 +728,7 @@ export default function DashboardPage() {
                 <div className="inline-flex rounded-md shadow-sm" role="group">
                   <button
                     onClick={() => setIrrigationRange("weekly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md ${
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md DH{
                       irrigationRange === "weekly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -688,7 +738,7 @@ export default function DashboardPage() {
                   </button>
                   <button
                     onClick={() => setIrrigationRange("monthly")}
-                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 ${
+                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 DH{
                       irrigationRange === "monthly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -698,7 +748,7 @@ export default function DashboardPage() {
                   </button>
                   <button
                     onClick={() => setIrrigationRange("yearly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md ${
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md DH{
                       irrigationRange === "yearly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -714,7 +764,7 @@ export default function DashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={irrigationData[irrigationRange as keyof typeof irrigationData]} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
                     <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={(v) => `${v / 1000}K`} axisLine={false} tickLine={false} />
+                    <YAxis tickFormatter={(v) => `{v / 1000}K`} axisLine={false} tickLine={false} />
                     <Tooltip content={<CustomTooltip />} />
                     <Bar dataKey="income" fill="#003f2e" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="expense" fill="#a4f3a2" radius={[4, 4, 0, 0]} />
@@ -766,7 +816,7 @@ export default function DashboardPage() {
                         dataKey="value"
                       >
                         {machineStatusData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
+                          <Cell key={`cell-DH{index}`} fill={entry.color} />
                         ))}
                       </Pie>
                       <Tooltip />
@@ -796,7 +846,7 @@ export default function DashboardPage() {
                         dataKey="value"
                       >
                         {staffStatusData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
+                          <Cell key={`cell-DH{index}`} fill={entry.color} />
                         ))}
                       </Pie>
                       <Tooltip />
@@ -820,6 +870,9 @@ export default function DashboardPage() {
 
         {/* Row 3: Cashflow Chart - Full Width */}
         <div className="grid grid-cols-2 gap-6">
+          
+
+
           <Card className="shadow-lg bg-white rounded-xl">
             <CardHeader>
               <div className="flex justify-between items-start">
@@ -828,12 +881,107 @@ export default function DashboardPage() {
                     <BarChart3 className="w-6 h-6 mr-2 text-gray-600" />
                     Energy
                   </CardTitle>
+                  <p className="text-sm text-gray-500 mt-1">Electric, gas, essence</p>
+                  <p className="text-3xl font-bold text-green-700 mt-1">2,450</p>
+                </div>
+                <div className="inline-flex rounded-md shadow-sm" role="group">
+                  <button
+                    onClick={() => setCarbonRange("weekly")}
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md DH{
+                      carbonRange === "weekly" 
+                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
+                        : "bg-white text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    Weekly
+                  </button>
+                  <button
+                    onClick={() => setCarbonRange("monthly")}
+                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 DH{
+                      carbonRange === "monthly" 
+                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
+                        : "bg-white text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    Monthly
+                  </button>
+                  <button
+                    onClick={() => setCarbonRange("yearly")}
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md DH{
+                      carbonRange === "yearly" 
+                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
+                        : "bg-white text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    Yearly
+                  </button>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={energyData[carbonRange as keyof typeof energyData]} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
+                    <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                    <YAxis axisLine={false} tickLine={false} />
+                    <Tooltip 
+                      content={({ active, payload, label }) => {
+                        if (active && payload && payload.length) {
+                          return (
+                            <div className="bg-white p-2 rounded shadow-lg border">
+                              <p className="font-medium">{label}</p>
+                              {payload.map((entry, index) => (
+                                <p key={index} className="text-sm" style={{ color: entry.color }}>
+                                  {entry.name}: {entry.value} energies
+                                </p>
+                              ))}
+                            </div>
+                          )
+                        }
+                        return null
+                      }}
+                    />
+                    <Line type="monotone" dataKey="electric" stroke="#003f2e" strokeWidth={2} dot={{ r: 4 }} />
+                    <Line type="monotone" dataKey="gas" stroke="#f59e0b" strokeWidth={2} dot={{ r: 4 }} />
+                    <Line type="monotone" dataKey="essence" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="flex justify-between items-center mt-4">
+                <div className="flex space-x-6 text-sm text-gray-700">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-[#003f2e]" />
+                    <span>Electric</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-[#f59e0b]" />
+                    <span>Gas</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-[#3b82f6]" />
+                    <span>Essence</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+
+          <Card className="shadow-lg bg-white rounded-xl">
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle className="text-xl font-semibold text-gray-800 flex items-center">
+                    <BarChart3 className="w-6 h-6 mr-2 text-gray-600" />
+                    Credit carbon
+                  </CardTitle>
                   
                 </div>
                 <div className="inline-flex rounded-md shadow-sm" role="group">
                   <button
                     onClick={() => setCashflowRange("weekly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md ${
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md DH{
                       cashflowRange === "weekly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -843,7 +991,7 @@ export default function DashboardPage() {
                   </button>
                   <button
                     onClick={() => setCashflowRange("monthly")}
-                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 ${
+                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 DH{
                       cashflowRange === "monthly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -853,7 +1001,7 @@ export default function DashboardPage() {
                   </button>
                   <button
                     onClick={() => setCashflowRange("yearly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md ${
+                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md DH{
                       cashflowRange === "yearly" 
                         ? "bg-green-100 text-green-700 font-semibold border-green-200" 
                         : "bg-white text-gray-700 hover:bg-gray-50"
@@ -869,7 +1017,7 @@ export default function DashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={getData2()} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
                     <XAxis dataKey="label" axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={(v) => `${v / 1000}K`} axisLine={false} tickLine={false} />
+                    <YAxis tickFormatter={(v) => `DH{v / 1000}K`} axisLine={false} tickLine={false} />
                     <Tooltip content={<CustomTooltip />} />
                     <Line type="monotone" dataKey="income" stroke="#003f2e" strokeWidth={2} dot={{ r: 4 }} />
                   </LineChart>
@@ -881,110 +1029,6 @@ export default function DashboardPage() {
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 rounded-full bg-[#003f2e]" />
                     <span>Income</span>
-                  </div>
-                </div>
-                <p className="text-xs text-gray-400">Hover points to view details</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          
-
-          <Card className="shadow-lg bg-white rounded-xl">
-            <CardHeader>
-              <div className="flex justify-between items-start">
-                <div>
-                  <CardTitle className="text-xl font-semibold text-gray-800 flex items-center">
-                    <BarChart3 className="w-6 h-6 mr-2 text-gray-600" />
-                    Credit Carbon
-                  </CardTitle>
-                  <p className="text-sm text-gray-500 mt-1">Total Credits</p>
-                  <p className="text-3xl font-bold text-green-700 mt-1">2,450</p>
-                </div>
-                <div className="inline-flex rounded-md shadow-sm" role="group">
-                  <button
-                    onClick={() => setCarbonRange("weekly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-l-md ${
-                      carbonRange === "weekly" 
-                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
-                        : "bg-white text-gray-700 hover:bg-gray-50"
-                    }`}
-                  >
-                    Weekly
-                  </button>
-                  <button
-                    onClick={() => setCarbonRange("monthly")}
-                    className={`px-3 py-1 text-xs border-t border-b border-gray-200 ${
-                      carbonRange === "monthly" 
-                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
-                        : "bg-white text-gray-700 hover:bg-gray-50"
-                    }`}
-                  >
-                    Monthly
-                  </button>
-                  <button
-                    onClick={() => setCarbonRange("yearly")}
-                    className={`px-3 py-1 text-xs border border-gray-200 rounded-r-md ${
-                      carbonRange === "yearly" 
-                        ? "bg-green-100 text-green-700 font-semibold border-green-200" 
-                        : "bg-white text-gray-700 hover:bg-gray-50"
-                    }`}
-                  >
-                    Yearly
-                  </button>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="h-72">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={[
-                    { month: "Jan", ready: 6, maintenance: 2, cleaning: 1  },
-                    { month: "Feb", ready: 7, maintenance: 2, cleaning: 2 },
-                    { month: "Mar", ready: 8, maintenance: 3, cleaning: 2 },
-                    { month: "Apr", ready: 7, maintenance: 3, cleaning: 2},
-                    { month: "May", ready: 8, maintenance: 3, cleaning: 2},
-                    { month: "Jun", ready: 8, maintenance: 3, cleaning: 2}
-                  ]} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
-                    <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                    <YAxis axisLine={false} tickLine={false} />
-                    <Tooltip 
-                      content={({ active, payload, label }) => {
-                        if (active && payload && payload.length) {
-                          return (
-                            <div className="bg-white p-2 rounded shadow-lg border">
-                              <p className="font-medium">{label}</p>
-                              {payload.map((entry, index) => (
-                                <p key={index} className="text-sm" style={{ color: entry.color }}>
-                                  {entry.name}: {entry.value} credits
-                                </p>
-                              ))}
-                            </div>
-                          )
-                        }
-                        return null
-                      }}
-                    />
-                    <Line type="monotone" dataKey="ready" stroke="#003f2e" strokeWidth={2} dot={{ r: 4 }} />
-                    <Line type="monotone" dataKey="maintenance" stroke="#f59e0b" strokeWidth={2} dot={{ r: 4 }} />
-                    <Line type="monotone" dataKey="cleaning" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="flex justify-between items-center mt-4">
-                <div className="flex space-x-6 text-sm text-gray-700">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#003f2e]" />
-                    <span>Ready</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#f59e0b]" />
-                    <span>Maintenance</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#3b82f6]" />
-                    <span>Cleaning</span>
                   </div>
                 </div>
               </div>
@@ -1079,7 +1123,7 @@ export default function DashboardPage() {
                   {recentAlerts.map((alert) => (
                     <div
                       key={alert.id}
-                      className={`flex items-start gap-3 p-4 rounded-lg border-l-4 ${getPriorityColor(alert.priority)}`}
+                      className={`flex items-start gap-3 p-4 rounded-lg border-l-4 DH{getPriorityColor(alert.priority)}`}
                     >
                       {getAlertIcon(alert.type)}
                       <div className="flex-1">
@@ -1228,7 +1272,6 @@ export default function DashboardPage() {
         </div>
         <div className="grid grid-cols-1 gap-6">
 
-        
                 </div>
       </div>
     </div>

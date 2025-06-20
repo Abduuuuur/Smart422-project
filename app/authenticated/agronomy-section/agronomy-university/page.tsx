@@ -132,7 +132,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       title: "Advanced Turf Management",
-      trainer: "Dr. Sarah Johnson",
+      trainer: "Dr. Sara alaoui",
       duration: "8 weeks",
       status: "Ongoing",
       progress: 65,
@@ -145,7 +145,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       title: "Sustainable Golf Course Design",
-      trainer: "Prof. Michael Chen",
+      trainer: "Prof. Mohammed qasimi",
       duration: "12 weeks",
       status: "Completed",
       progress: 100,
@@ -158,7 +158,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 3,
       title: "Integrated Pest Management",
-      trainer: "Dr. Emily Rodriguez",
+      trainer: "Dr. Rachid ghazzali",
       duration: "6 weeks",
       status: "Upcoming",
       progress: 0,
@@ -175,7 +175,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       subject: "Soil Science Fundamentals",
-      instructor: "Dr. James Wilson",
+      instructor: "Dr. Jamal azami",
       schedule: "Mondays 10:00 AM",
       type: "Live",
       duration: "90 min",
@@ -186,7 +186,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       subject: "Water Management Systems",
-      instructor: "Prof. Lisa Anderson",
+      instructor: "Prof. Lamyae assali",
       schedule: "Wednesdays 2:00 PM",
       type: "Recorded",
       duration: "75 min",
@@ -197,7 +197,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 3,
       subject: "Plant Pathology",
-      instructor: "Dr. Robert Kim",
+      instructor: "Dr. Redwan bellali",
       schedule: "Fridays 9:00 AM",
       type: "Live",
       duration: "120 min",
@@ -212,7 +212,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       title: "Hands-on Irrigation System Maintenance",
-      trainer: "Mark Thompson",
+      trainer: "Mohammed ismaili",
       location: "Practice Course - Zone A",
       date: "2024-01-25",
       time: "9:00 AM - 12:00 PM",
@@ -224,7 +224,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       title: "Turf Disease Identification Workshop",
-      trainer: "Dr. Sarah Johnson",
+      trainer: "Dr. Sara alaoui",
       location: "Main Course - Greens 1-6",
       date: "2024-01-30",
       time: "8:00 AM - 11:00 AM",
@@ -252,7 +252,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       topic: "Sustainable Fertilizer Practices",
-      mentor: "Dr. Emily Rodriguez",
+      mentor: "Dr. Imane brahimi",
       participants: 8,
       date: "2024-01-24",
       time: "3:00 PM - 4:30 PM",
@@ -262,7 +262,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       topic: "Climate Change Adaptation",
-      mentor: "Prof. Michael Chen",
+      mentor: "Prof. Morad chafi",
       participants: 6,
       date: "2024-01-26",
       time: "2:00 PM - 3:30 PM",
@@ -272,7 +272,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 3,
       topic: "Integrated Technology Solutions",
-      mentor: "Dr. James Wilson",
+      mentor: "Dr. Jamal sakhi",
       participants: 10,
       date: "2024-01-29",
       time: "4:00 PM - 5:30 PM",

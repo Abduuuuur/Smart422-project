@@ -23,6 +23,8 @@ import {
   Package,
   FileText,
   HelpCircle,
+  Book,
+  Award,
 } from "lucide-react"
 
 import {
@@ -50,12 +52,12 @@ const Items = [
   {
     title: "My course",
     url: "/authenticated/agronomy-section/my-course",
-    icon: BarChart3,
+    icon: Book,
   },
   {
     title: "Programme builder",
     url: "/authenticated/agronomy-section/programme-builder",
-    icon: Users,
+    icon: Brain,
   },
   {
     title: "Machinery Fleet",
@@ -65,17 +67,17 @@ const Items = [
   {
     title: "Inventory",
     url: "/authenticated/agronomy-section/inventory",
-    icon: Building,
+    icon: Package,
   },
   {
     title: "HR management",
     url: "/authenticated/agronomy-section/hr-management",
-    icon: TrendingUp,
+    icon: Users,
   },
   {
     title: "Achat & Suivie & Budget",
     url: "/authenticated/agronomy-section/achat-suivi-budget",
-    icon: UserCheck,
+    icon: DollarSign,
   },
   {
     title: "Project management",
@@ -85,17 +87,17 @@ const Items = [
   {
     title: "Performance tracker",
     url: "/authenticated/agronomy-section/performance-tracker",
-    icon: Package,
+    icon: TrendingUp,
   },
   {
     title: "Quality certifications",
     url: "/authenticated/agronomy-section/quality-certification",
-    icon: FileText,
+    icon: Award,
   },
   {
     title: "Generate Reposts",
     url: "/authenticated/agronomy-section/generate-repost",
-    icon: GraduationCap,
+    icon: FileText,
   },
   {
     title: "Agronomy University",
@@ -105,7 +107,7 @@ const Items = [
   {
     title: "Agronomy Blog",
     url: "/authenticated/agronomy-section/agronomy-blog",
-    icon: GraduationCap,
+    icon: User,
   },
   {
     title: "Help & Support",

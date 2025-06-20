@@ -147,7 +147,7 @@ export default function AgronomyBlogPage() {
       title: "Recycling Old Golf Cart Batteries",
       summary: "Learn how to properly dispose of and recycle golf cart batteries while recovering valuable materials.",
       content: "Full article content here...",
-      author: "Mike Johnson",
+      author: "Mansour idrissi",
       date: "2024-01-12",
       tags: ["recyclage", "batteries", "golf carts"],
       thumbnail: "/placeholder.svg?height=200&width=300",
@@ -158,7 +158,7 @@ export default function AgronomyBlogPage() {
       title: "Repurposing Irrigation Pipes",
       summary: "Creative ways to reuse old irrigation pipes for other golf course maintenance projects.",
       content: "Full article content here...",
-      author: "Sarah Davis",
+      author: "Asmae khechni",
       date: "2024-01-08",
       tags: ["recyclage", "irrigation", "matériel"],
       thumbnail: "/placeholder.svg?height=200&width=300",
@@ -169,7 +169,7 @@ export default function AgronomyBlogPage() {
       title: "Scrap Metal Collection Best Practices",
       summary: "Guidelines for collecting and sorting scrap metal from golf course equipment maintenance.",
       content: "Full article content here...",
-      author: "Tom Wilson",
+      author: "Ayoub khayri",
       date: "2024-01-05",
       tags: ["scrap metal", "equipment", "maintenance"],
       thumbnail: "/placeholder.svg?height=200&width=300",
@@ -184,7 +184,7 @@ export default function AgronomyBlogPage() {
       title: "Smart Valve Technology Integration",
       summary: "How to integrate smart valves with existing irrigation systems for better water management.",
       content: "Full article content here...",
-      author: "Alex Rodriguez",
+      author: "Ahmed azami",
       date: "2024-01-14",
       tags: ["smart valves", "automation", "water management"],
       category: "new-tech",
@@ -198,7 +198,7 @@ export default function AgronomyBlogPage() {
       title: "Pipe Maintenance Schedule Guide",
       summary: "Comprehensive guide for maintaining irrigation pipes throughout the golf season.",
       content: "Full article content here...",
-      author: "Jennifer Lee",
+      author: "Jalil abderrazzaq",
       date: "2024-01-11",
       tags: ["pipes", "maintenance", "schedule"],
       category: "maintenance",
@@ -212,7 +212,7 @@ export default function AgronomyBlogPage() {
       title: "Sensor Calibration Best Practices",
       summary: "Step-by-step guide for calibrating soil moisture and weather sensors.",
       content: "Full article content here...",
-      author: "David Chen",
+      author: "Dahbi Nourredine",
       date: "2024-01-09",
       tags: ["sensors", "calibration", "monitoring"],
       category: "maintenance",
@@ -231,7 +231,7 @@ export default function AgronomyBlogPage() {
       type: "irrigation",
       views: 342,
       date: "2024-01-14",
-      author: "Alex Rodriguez",
+      author: "Lamyae Baraka",
     },
     {
       id: "2",
@@ -239,7 +239,7 @@ export default function AgronomyBlogPage() {
       type: "radio",
       views: 312,
       date: "2024-01-05",
-      author: "Tom Wilson",
+      author: "Abdellah chafi",
     },
     {
       id: "3",
@@ -247,7 +247,7 @@ export default function AgronomyBlogPage() {
       type: "irrigation",
       views: 267,
       date: "2024-01-09",
-      author: "David Chen",
+      author: "Brahim redad",
     },
     {
       id: "4",
@@ -255,7 +255,7 @@ export default function AgronomyBlogPage() {
       type: "radio",
       views: 245,
       date: "2024-01-15",
-      author: "Mike Johnson",
+      author: "Mouaad qasmi",
     },
     {
       id: "5",
@@ -263,7 +263,7 @@ export default function AgronomyBlogPage() {
       type: "feraille",
       views: 203,
       date: "2024-01-08",
-      author: "Sarah Davis",
+      author: "Mohamed fizari",
     },
   ]
 
@@ -1182,7 +1182,7 @@ export default function AgronomyBlogPage() {
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-muted-foreground">
-                      <span className="font-medium text-foreground">John Doe</span> commented on
+                      <span className="font-medium text-foreground">Abderrazzaq jalil</span> commented on
                       <span className="font-medium"> "Irrigation Efficiency Tips"</span>
                     </p>
                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
@@ -1198,7 +1198,7 @@ export default function AgronomyBlogPage() {
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-muted-foreground">
-                      <span className="font-medium text-foreground">Sarah Miller</span> published
+                      <span className="font-medium text-foreground">Nawfal Badou</span> published
                       <span className="font-medium"> "Recycling Golf Equipment"</span>
                     </p>
                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">

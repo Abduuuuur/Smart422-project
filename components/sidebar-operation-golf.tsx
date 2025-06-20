@@ -41,7 +41,11 @@ import Link from "next/link"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const Items = [
-    
+  {
+    title: "Dashboard",
+    url: "/authenticated/operation-golf-section/dashboard",
+    icon: BarChart3,
+  },
  
   {
     title: "Reservation management",
@@ -87,6 +91,16 @@ const Items = [
     title: "Golf academic & Training module",
     url: "/authenticated/operation-golf-section/golf-academic",
     icon: GraduationCap,
+  },
+  {
+    title: "Payment & Financial",
+    url: "/authenticated/operation-golf-section/payment-financial",
+    icon: GraduationCap,
+  },
+  {
+    title: "Help & Support",
+    url: "/authenticated/operation-golf-section/help-support",
+    icon: HelpCircle,
   },
 ]
 

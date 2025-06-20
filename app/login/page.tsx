@@ -68,7 +68,7 @@ export default function LoginPage() {
         <div className="hidden lg:block">
           <div className="relative h-[600px] rounded-2xl overflow-hidden">
             <Image
-              src="/placeholder.svg?height=600&width=600"
+              src="/ball.avif?height=600&width=600"
               alt="Golf course management"
               fill
               className="object-cover"
@@ -76,7 +76,7 @@ export default function LoginPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-green-900/80 to-transparent" />
             <div className="absolute bottom-8 left-8 text-white">
               <h2 className="text-3xl font-bold mb-2">Welcome Back</h2>
-              <p className="text-green-100">Continue managing your golf course with Smart 422</p>
+              <p className="text-green-100">Continue managing your journey with Smart 422</p>
             </div>
           </div>
         </div>

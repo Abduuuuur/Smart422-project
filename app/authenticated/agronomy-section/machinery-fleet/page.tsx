@@ -48,81 +48,71 @@ import { cn } from "@/lib/utils"
 const machines = [
   {
     id: 1,
-    name: "Tracteur John Deere X950R",
-    type: "Tracteur",
+    name: "Tractor John Deere X950R",
+    type: "Tractor",
     status: "Active",
     lastUsed: "2024-01-15",
     nextTask: "Tonte Zone 3",
-    operator: "Jean Martin",
+    operator: "Imad el bhiri",
     fuel: 85,
     battery: null,
   },
   {
     id: 2,
-    name: "Tondeuse Toro Groundsmaster",
-    type: "Tondeuse",
+    name: "Mower Toro Groundsmaster",
+    type: "Mower",
     status: "Under Maintenance",
     lastUsed: "2024-01-14",
-    nextTask: "Maintenance programmée",
+    nextTask: "Maintenance scheduled",
     operator: null,
     fuel: 45,
     battery: null,
   },
   {
     id: 3,
-    name: "Cart Électrique E-Z-GO",
-    type: "Cart",
+    name: "Electric card E-Z-GO",
+    type: "Card",
     status: "Active",
     lastUsed: "2024-01-15",
-    nextTask: "Transport équipement",
-    operator: "Marie Dubois",
+    nextTask: "Equipment transport",
+    operator: "Mariam ismaili",
     fuel: null,
     battery: 92,
   },
   {
     id: 4,
-    name: "Pulvérisateur Amazone",
-    type: "Pulvérisateur",
+    name: "Amazon Sprayer",
+    type: "Sprayer",
     status: "Idle",
     lastUsed: "2024-01-12",
-    nextTask: "Traitement fongicide",
+    nextTask: "Fungicide treatment",
     operator: null,
     fuel: 70,
     battery: null,
   },
-  {
-    id: 5,
-    name: "Aérateur Wiedenmann",
-    type: "Aérateur",
-    status: "Active",
-    lastUsed: "2024-01-15",
-    nextTask: "Aération Green 9",
-    operator: "Pierre Leroy",
-    fuel: 60,
-    battery: null,
-  },
+  
 ]
 
 const maintenanceRecords = [
   {
     id: 1,
     machineId: 1,
-    type: "Révision",
+    type: "Revision",
     date: "2024-01-10",
     nextDue: "2024-04-10",
     status: "Completed",
-    cost: "€450",
-    notes: "Changement huile et filtres",
+    cost: "4500 DH",
+    notes: "Oil and filter change",
   },
   {
     id: 2,
     machineId: 2,
-    type: "Réparation",
+    type: "Repair",
     date: "2024-01-14",
     nextDue: "2024-01-20",
     status: "In Progress",
-    cost: "€280",
-    notes: "Remplacement lame de coupe",
+    cost: "2800 DH",
+    notes: "Replacing the cutting blade",
   },
   {
     id: 3,
@@ -131,18 +121,18 @@ const maintenanceRecords = [
     date: "2024-01-08",
     nextDue: "2024-02-08",
     status: "Scheduled",
-    cost: "€120",
-    notes: "Vérification batterie et freins",
+    cost: "1200 DH",
+    notes: "Battery and brake check",
   },
   {
     id: 4,
     machineId: 4,
-    type: "Révision",
+    type: "Repair",
     date: "2024-01-05",
     nextDue: "2024-03-05",
     status: "Overdue",
-    cost: "€380",
-    notes: "Maintenance système pulvérisation",
+    cost: "3800 DH",
+    notes: "Spray system maintenance",
   },
 ]
 
@@ -150,47 +140,47 @@ const spareParts = [
   {
     id: 1,
     name: 'Lame de coupe 42"',
-    machine: "Tondeuse Toro",
-    status: "Disponible",
+    machine: "Mower Toro",
+    status: "Available",
     quantity: 3,
     lastUsed: "2024-01-10",
-    cost: "€85",
+    cost: "850 DH",
   },
   {
     id: 2,
-    name: "Filtre à huile",
-    machine: "Tracteur John Deere",
-    status: "Manquant",
+    name: "Oil filter",
+    machine: "Tractor John Deere",
+    status: "Missing",
     quantity: 0,
     lastUsed: "2024-01-08",
-    cost: "€25",
+    cost: "250 DH",
   },
   {
     id: 3,
-    name: "Batterie 12V",
-    machine: "Cart Électrique",
+    name: "Battery 12V",
+    machine: "Electric card",
     status: "En Commande",
     quantity: 2,
     lastUsed: "2024-01-12",
-    cost: "€180",
+    cost: "1800 DH",
   },
   {
     id: 4,
-    name: "Buse pulvérisation",
-    machine: "Pulvérisateur",
-    status: "Disponible",
+    name: "Spray nozzle",
+    machine: "Sprayer",
+    status: "Available",
     quantity: 8,
     lastUsed: "2024-01-05",
-    cost: "€15",
+    cost: "150 DH",
   },
   {
     id: 5,
-    name: "Courroie transmission",
-    machine: "Aérateur",
-    status: "Disponible",
+    name: "Transmission belt",
+    machine: "Aerator",
+    status: "Available",
     quantity: 1,
     lastUsed: "2024-01-14",
-    cost: "€45",
+    cost: "450 DH",
   },
 ]
 
@@ -199,7 +189,7 @@ const assignments = [
     id: 1,
     machineId: 1,
     task: "Tonte fairways 1-9",
-    operator: "Jean Martin",
+    operator: "Issam balli",
     duration: "4h",
     startTime: "08:00",
     endTime: "12:00",
@@ -209,7 +199,7 @@ const assignments = [
     id: 2,
     machineId: 3,
     task: "Transport matériel",
-    operator: "Marie Dubois",
+    operator: "Mariam bouadi",
     duration: "2h",
     startTime: "14:00",
     endTime: "16:00",
@@ -218,8 +208,8 @@ const assignments = [
   {
     id: 3,
     machineId: 5,
-    task: "Aération greens",
-    operator: "Pierre Leroy",
+    task: "Aeration greens",
+    operator: "Ismail rachidi",
     duration: "6h",
     startTime: "07:00",
     endTime: "13:00",
@@ -242,19 +232,19 @@ export default function MachineryFleetPage() {
       case "Idle":
         return <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-200">Idle</Badge>
       case "Completed":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Terminé</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Finished</Badge>
       case "In Progress":
-        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">En cours</Badge>
+        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">In progress</Badge>
       case "Scheduled":
-        return <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-200">Programmé</Badge>
+        return <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-200">Programmed</Badge>
       case "Overdue":
-        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">En retard</Badge>
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Late</Badge>
       case "Disponible":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Disponible</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Available</Badge>
       case "Manquant":
-        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Manquant</Badge>
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Missing</Badge>
       case "En Commande":
-        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">En Commande</Badge>
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">On Order</Badge>
       default:
         return <Badge>{status}</Badge>
     }
@@ -280,17 +270,73 @@ export default function MachineryFleetPage() {
                 <Truck className="w-6 h-6 text-green-600" />
                 Machinery Fleet
               </h1>
-              <p className="text-gray-600 mt-1">Gestion complète de votre flotte de machines</p>
+              <p className="text-gray-600 mt-1">Complete management of your fleet of machines</p>
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="sm">
                 <Download className="w-4 h-4 mr-2" />
                 Export
               </Button>
-              <Button size="sm" className="bg-green-600 hover:bg-green-700">
-                <Plus className="w-4 h-4 mr-2" />
-                Ajouter Machine
-              </Button>
+              <Dialog>
+                    <DialogTrigger asChild>
+                      <Button className="bg-green-600 hover:bg-green-700">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Add machine
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Add machine</DialogTitle>
+                        <DialogDescription>Add a new machine </DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-4">
+                        <div>
+                          <Label htmlFor="machine">Machine name</Label>
+                          <Input placeholder="Machine name..." />
+
+                        </div>
+                        <div>
+                          <Label htmlFor="type">Machine type</Label>
+                          <Select>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="revision">Tractor</SelectItem>
+                              <SelectItem value="reparation">Mower</SelectItem>
+                              <SelectItem value="inspection">Aerator</SelectItem>
+                              <SelectItem value="Cart">Cart</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label htmlFor="date">Buying date</Label>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button
+                                variant={"outline"}
+                                className={cn(
+                                  "w-full justify-start text-left font-normal",
+                                  !date && "text-muted-foreground",
+                                )}
+                              >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {date ? format(date, "PPP") : <span>Select a date</span>}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                              <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
+                        <div>
+                          <Label htmlFor="notes">Notes</Label>
+                          <Input placeholder="Description de la maintenance..." />
+                        </div>
+                        <Button className="w-full bg-green-600 hover:bg-green-700">Plan</Button>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
             </div>
           </div>
         </div>
@@ -301,51 +347,51 @@ export default function MachineryFleetPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card className="border-green-200 bg-gradient-to-br from-green-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-green-700">Machines Actives</CardTitle>
+              <CardTitle className="text-sm font-medium text-green-700">Active machines</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-green-900">3</div>
               <p className="text-xs text-green-600 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" />
-                +1 depuis hier
+                +1 since yesterday
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-yellow-700">En Maintenance</CardTitle>
+              <CardTitle className="text-sm font-medium text-yellow-700">Under Maintenance</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-yellow-900">1</div>
               <p className="text-xs text-yellow-600 flex items-center gap-1">
                 <Wrench className="w-3 h-3" />
-                Tondeuse Toro
+                 Toro mower
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-blue-700">Tâches Assignées</CardTitle>
+              <CardTitle className="text-sm font-medium text-blue-700">Assigned Tasks</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-blue-900">3</div>
               <p className="text-xs text-blue-600 flex items-center gap-1">
-                <Clock className="w-3 h-3" />2 en cours
+                <Clock className="w-3 h-3" />2 in progress
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-red-200 bg-gradient-to-br from-red-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-red-700">Alertes</CardTitle>
+              <CardTitle className="text-sm font-medium text-red-700">Alerts</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-red-900">2</div>
               <p className="text-xs text-red-600 flex items-center gap-1">
                 <AlertTriangle className="w-3 h-3" />
-                Maintenance en retard
+                Overdue maintenance
               </p>
             </CardContent>
           </Card>
@@ -374,7 +420,7 @@ export default function MachineryFleetPage() {
             </TabsTrigger>
             <TabsTrigger value="parts" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
               <Package className="w-4 h-4 mr-2" />
-              Pièces
+              Pieces
             </TabsTrigger>
             <TabsTrigger value="gps" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
               <MapPin className="w-4 h-4 mr-2" />
@@ -394,9 +440,9 @@ export default function MachineryFleetPage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <Truck className="w-5 h-5 text-green-600" />
-                      Liste des Machines
+                      List of Machines
                     </CardTitle>
-                    <CardDescription>Gestion et suivi de toutes vos machines</CardDescription>
+                    <CardDescription>Management and monitoring of all your machines</CardDescription>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -413,12 +459,12 @@ export default function MachineryFleetPage() {
                         <SelectValue placeholder="Type" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tous types</SelectItem>
-                        <SelectItem value="Tracteur">Tracteur</SelectItem>
-                        <SelectItem value="Tondeuse">Tondeuse</SelectItem>
-                        <SelectItem value="Cart">Cart</SelectItem>
-                        <SelectItem value="Pulvérisateur">Pulvérisateur</SelectItem>
-                        <SelectItem value="Aérateur">Aérateur</SelectItem>
+                        <SelectItem value="all">all types</SelectItem>
+                        <SelectItem value="Tracteur">Tractor</SelectItem>
+                        <SelectItem value="Tondeuse">Mower</SelectItem>
+                        <SelectItem value="Cart">Card</SelectItem>
+                        <SelectItem value="Pulvérisateur">sprayer</SelectItem>
+                        <SelectItem value="Aérateur">Aerator</SelectItem>
                       </SelectContent>
                     </Select>
                     <Select value={selectedStatus} onValueChange={setSelectedStatus}>
@@ -426,7 +472,7 @@ export default function MachineryFleetPage() {
                         <SelectValue placeholder="Statut" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tous statuts</SelectItem>
+                        <SelectItem value="all">All statuses</SelectItem>
                         <SelectItem value="Active">Active</SelectItem>
                         <SelectItem value="Under Maintenance">Maintenance</SelectItem>
                         <SelectItem value="Idle">Idle</SelectItem>
@@ -441,11 +487,11 @@ export default function MachineryFleetPage() {
                     <TableRow>
                       <TableHead>Machine</TableHead>
                       <TableHead>Type</TableHead>
-                      <TableHead>Statut</TableHead>
-                      <TableHead>Dernière Utilisation</TableHead>
-                      <TableHead>Prochaine Tâche</TableHead>
-                      <TableHead>Opérateur</TableHead>
-                      <TableHead>Carburant/Batterie</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Last Use</TableHead>
+                      <TableHead>Next Task</TableHead>
+                      <TableHead>Operator</TableHead>
+                      <TableHead>Fuel/Batteriy</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -502,9 +548,9 @@ export default function MachineryFleetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Wrench className="w-5 h-5 text-green-600" />
-                    Suivi Entretien
+                    Maintenance Follow-up
                   </CardTitle>
-                  <CardDescription>Historique et planification des maintenances</CardDescription>
+                  <CardDescription>Maintenance history and planning</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -531,25 +577,25 @@ export default function MachineryFleetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5 text-yellow-600" />
-                    Alertes Maintenance
+                     Maintenance Alerts
                   </CardTitle>
-                  <CardDescription>Maintenances à venir et en retard</CardDescription>
+                  <CardDescription>Upcoming and overdue maintenance</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
                       <div className="flex items-center gap-2 text-red-800 font-medium mb-2">
                         <AlertTriangle className="w-4 h-4" />
-                        Maintenance en retard
+                        Overdue maintenance
                       </div>
-                      <div className="text-sm text-red-700">Pulvérisateur Amazone - Révision prévue le 05/03/2024</div>
+                      <div className="text-sm text-red-700">Amazon Sprayer - Scheduled for revision on 03/05/2024</div>
                     </div>
 
                     <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                       <div className="flex items-center gap-2 text-yellow-800 font-medium mb-2">
-                        <Clock className="w-4 h-4" />À venir cette semaine
+                        <Clock className="w-4 h-4" />Coming this week
                       </div>
-                      <div className="text-sm text-yellow-700">Tondeuse Toro - Réparation programmée le 20/01/2024</div>
+                      <div className="text-sm text-yellow-700">Toro Lawn Mower - Repair scheduled for 01/20/2024</div>
                     </div>
 
                     <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
@@ -557,7 +603,7 @@ export default function MachineryFleetPage() {
                         <CalendarIcon className="w-4 h-4" />
                         Prochainement
                       </div>
-                      <div className="text-sm text-blue-700">Cart Électrique - Inspection le 08/02/2024</div>
+                      <div className="text-sm text-blue-700">Electric Cart - Inspection for 08/02/2024</div>
                     </div>
                   </div>
                 </CardContent>
@@ -575,13 +621,13 @@ export default function MachineryFleetPage() {
                     <DialogTrigger asChild>
                       <Button className="bg-green-600 hover:bg-green-700">
                         <Plus className="w-4 h-4 mr-2" />
-                        Nouvelle Maintenance
+                        New Maintenance
                       </Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Planifier une Maintenance</DialogTitle>
-                        <DialogDescription>Ajouter une nouvelle maintenance pour une machine</DialogDescription>
+                        <DialogTitle>Schedule Maintenance</DialogTitle>
+                        <DialogDescription>Add new maintenance for a machine</DialogDescription>
                       </DialogHeader>
                       <div className="space-y-4">
                         <div>
@@ -600,20 +646,20 @@ export default function MachineryFleetPage() {
                           </Select>
                         </div>
                         <div>
-                          <Label htmlFor="type">Type de Maintenance</Label>
+                          <Label htmlFor="type">Maintenance type</Label>
                           <Select>
                             <SelectTrigger>
                               <SelectValue placeholder="Type" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="revision">Révision</SelectItem>
-                              <SelectItem value="reparation">Réparation</SelectItem>
+                              <SelectItem value="revision">Revision</SelectItem>
+                              <SelectItem value="reparation">Repair</SelectItem>
                               <SelectItem value="inspection">Inspection</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
                         <div>
-                          <Label htmlFor="date">Date Prévue</Label>
+                          <Label htmlFor="date">Expected Date</Label>
                           <Popover>
                             <PopoverTrigger asChild>
                               <Button
@@ -624,7 +670,7 @@ export default function MachineryFleetPage() {
                                 )}
                               >
                                 <CalendarIcon className="mr-2 h-4 w-4" />
-                                {date ? format(date, "PPP") : <span>Sélectionner une date</span>}
+                                {date ? format(date, "PPP") : <span>Select a date</span>}
                               </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0">
@@ -636,7 +682,7 @@ export default function MachineryFleetPage() {
                           <Label htmlFor="notes">Notes</Label>
                           <Input placeholder="Description de la maintenance..." />
                         </div>
-                        <Button className="w-full bg-green-600 hover:bg-green-700">Planifier</Button>
+                        <Button className="w-full bg-green-600 hover:bg-green-700">Plan</Button>
                       </div>
                     </DialogContent>
                   </Dialog>
@@ -653,13 +699,13 @@ export default function MachineryFleetPage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <User className="w-5 h-5 text-green-600" />
-                      Assignations de Travail
+                      Work Assignations 
                     </CardTitle>
-                    <CardDescription>Machines assignées aux tâches actuelles et à venir</CardDescription>
+                    <CardDescription>Machines assigned to current and upcoming tasks</CardDescription>
                   </div>
                   <Button className="bg-green-600 hover:bg-green-700">
                     <Plus className="w-4 h-4 mr-2" />
-                    Nouvelle Assignation
+                    New Assignation
                   </Button>
                 </div>
               </CardHeader>
@@ -677,11 +723,11 @@ export default function MachineryFleetPage() {
                       </CardHeader>
                       <CardContent className="space-y-3">
                         <div>
-                          <div className="text-sm font-medium text-gray-700">Tâche</div>
+                          <div className="text-sm font-medium text-gray-700">Task</div>
                           <div className="text-sm">{assignment.task}</div>
                         </div>
                         <div>
-                          <div className="text-sm font-medium text-gray-700">Opérateur</div>
+                          <div className="text-sm font-medium text-gray-700">Operator</div>
                           <div className="text-sm flex items-center gap-2">
                             <User className="w-4 h-4 text-gray-500" />
                             {assignment.operator}
@@ -689,11 +735,11 @@ export default function MachineryFleetPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <div className="text-sm font-medium text-gray-700">Durée</div>
+                            <div className="text-sm font-medium text-gray-700">Duration</div>
                             <div className="text-sm">{assignment.duration}</div>
                           </div>
                           <div>
-                            <div className="text-sm font-medium text-gray-700">Horaire</div>
+                            <div className="text-sm font-medium text-gray-700">Hourly</div>
                             <div className="text-sm">
                               {assignment.startTime} - {assignment.endTime}
                             </div>
@@ -702,11 +748,11 @@ export default function MachineryFleetPage() {
                         <div className="flex items-center gap-2 pt-2">
                           <Button variant="outline" size="sm" className="flex-1">
                             <Edit className="w-4 h-4 mr-2" />
-                            Modifier
+                            Edit
                           </Button>
                           <Button variant="outline" size="sm" className="flex-1">
                             <MapPin className="w-4 h-4 mr-2" />
-                            Localiser
+                            Locate
                           </Button>
                         </div>
                       </CardContent>
@@ -725,9 +771,9 @@ export default function MachineryFleetPage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <Package className="w-5 h-5 text-green-600" />
-                      Gestion des Pièces de Rechange
+                      Spare Parts Management
                     </CardTitle>
-                    <CardDescription>Inventaire et suivi des pièces détachées</CardDescription>
+                    <CardDescription>Inventory and tracking of spare parts</CardDescription>
                   </div>
                   <div className="flex items-center gap-3">
                     <Select>
@@ -735,15 +781,15 @@ export default function MachineryFleetPage() {
                         <SelectValue placeholder="Filtrer par statut" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tous</SelectItem>
-                        <SelectItem value="Disponible">Disponible</SelectItem>
-                        <SelectItem value="Manquant">Manquant</SelectItem>
-                        <SelectItem value="En Commande">En Commande</SelectItem>
+                        <SelectItem value="all">all</SelectItem>
+                        <SelectItem value="Disponible">Available</SelectItem>
+                        <SelectItem value="Manquant">Missing</SelectItem>
+                        <SelectItem value="En Commande">On order</SelectItem>
                       </SelectContent>
                     </Select>
                     <Button className="bg-green-600 hover:bg-green-700">
                       <Plus className="w-4 h-4 mr-2" />
-                      Ajouter Pièce
+                      Add Piece
                     </Button>
                   </div>
                 </div>
@@ -752,12 +798,12 @@ export default function MachineryFleetPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Pièce</TableHead>
+                      <TableHead>Piece</TableHead>
                       <TableHead>Machine</TableHead>
-                      <TableHead>Statut</TableHead>
-                      <TableHead>Quantité</TableHead>
-                      <TableHead>Dernière Utilisation</TableHead>
-                      <TableHead>Coût</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Quantity</TableHead>
+                      <TableHead>Last use</TableHead>
+                      <TableHead>Cost</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -786,7 +832,7 @@ export default function MachineryFleetPage() {
                                 size="sm"
                                 className="text-green-600 border-green-600 hover:bg-green-50"
                               >
-                                Commander
+                                Order
                               </Button>
                             )}
                           </div>
@@ -802,31 +848,31 @@ export default function MachineryFleetPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="border-green-200 bg-gradient-to-br from-green-50 to-white">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-green-700">Pièces Disponibles</CardTitle>
+                  <CardTitle className="text-sm font-medium text-green-700">Available Pieces</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-green-900">12</div>
-                  <p className="text-xs text-green-600">En stock</p>
+                  <p className="text-xs text-green-600">In stock</p>
                 </CardContent>
               </Card>
 
               <Card className="border-red-200 bg-gradient-to-br from-red-50 to-white">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-red-700">Pièces Manquantes</CardTitle>
+                  <CardTitle className="text-sm font-medium text-red-700">Missing Parts</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-red-900">1</div>
-                  <p className="text-xs text-red-600">À commander</p>
+                  <p className="text-xs text-red-600">To order</p>
                 </CardContent>
               </Card>
 
               <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-white">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-yellow-700">En Commande</CardTitle>
+                  <CardTitle className="text-sm font-medium text-yellow-700">To order</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-yellow-900">2</div>
-                  <p className="text-xs text-yellow-600">En transit</p>
+                  <p className="text-xs text-yellow-600">In transit</p>
                 </CardContent>
               </Card>
             </div>
@@ -840,30 +886,30 @@ export default function MachineryFleetPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <MapPin className="w-5 h-5 text-green-600" />
-                      Localisation GPS en Temps Réel
+                      Real-Time GPS Location
                     </CardTitle>
-                    <CardDescription>Position actuelle de toutes les machines et carts</CardDescription>
+                    <CardDescription>Current position of all machines and carts</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="h-96 bg-gradient-to-br from-green-100 to-blue-100 rounded-lg flex items-center justify-center border-2 border-dashed border-green-300">
                       <div className="text-center space-y-4">
                         <Map className="w-16 h-16 text-green-600 mx-auto" />
                         <div>
-                          <h3 className="text-lg font-semibold text-gray-700">Carte GPS Interactive</h3>
-                          <p className="text-gray-500">Visualisation en temps réel des positions</p>
+                          <h3 className="text-lg font-semibold text-gray-700">Interactive GPS Map</h3>
+                          <p className="text-gray-500">Real-time visualization of positions</p>
                         </div>
                         <div className="grid grid-cols-2 gap-4 text-sm">
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                            <span>Machines Actives (3)</span>
+                            <span>Active machines (3)</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                            <span>En Maintenance (1)</span>
+                            <span>In Maintenance (1)</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                            <span>Carts Électriques (1)</span>
+                            <span>Electiric carts (1)</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 bg-gray-500 rounded-full"></div>
@@ -879,7 +925,7 @@ export default function MachineryFleetPage() {
               <div className="space-y-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Machines Actives</CardTitle>
+                    <CardTitle className="text-lg">Active machines</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {machines
@@ -900,13 +946,13 @@ export default function MachineryFleetPage() {
                             {machine.fuel && (
                               <div className="flex items-center gap-2">
                                 <Fuel className="w-3 h-3 text-blue-500" />
-                                <span>Carburant: {machine.fuel}%</span>
+                                <span>Fuel: {machine.fuel}%</span>
                               </div>
                             )}
                             {machine.battery && (
                               <div className="flex items-center gap-2">
                                 <Battery className="w-3 h-3 text-green-500" />
-                                <span>Batterie: {machine.battery}%</span>
+                                <span>Battery: {machine.battery}%</span>
                               </div>
                             )}
                           </div>
@@ -917,20 +963,20 @@ export default function MachineryFleetPage() {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Contrôles Rapides</CardTitle>
+                    <CardTitle className="text-lg">Quick Checks</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <Button variant="outline" className="w-full justify-start">
                       <MapPin className="w-4 h-4 mr-2" />
-                      Centrer sur toutes les machines
+                      Center on all machines
                     </Button>
                     <Button variant="outline" className="w-full justify-start">
                       <Activity className="w-4 h-4 mr-2" />
-                      Voir historique des trajets
+                      View trip history
                     </Button>
                     <Button variant="outline" className="w-full justify-start">
                       <Settings className="w-4 h-4 mr-2" />
-                      Paramètres GPS
+                      GPS settings
                     </Button>
                   </CardContent>
                 </Card>
@@ -945,28 +991,28 @@ export default function MachineryFleetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="w-5 h-5 text-green-600" />
-                    Patterns de Maintenance
+                    Maintenance Patterns
                   </CardTitle>
-                  <CardDescription>Programmes et cycles de maintenance</CardDescription>
+                  <CardDescription>Maintenance programs and cycles</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="font-medium">Cycle Hebdomadaire</div>
+                        <div className="font-medium">Weekly Cycle</div>
                         <Badge className="bg-green-100 text-green-800">Actif</Badge>
                       </div>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span>Lundi: Tracteurs</span>
+                          <span>Monday: Tractors</span>
                           <span className="text-gray-500">2 machines</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Mercredi: Tondeuses</span>
+                          <span>Wednesday: mowers</span>
                           <span className="text-gray-500">1 machine</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Vendredi: Carts</span>
+                          <span>Friday: Carts</span>
                           <span className="text-gray-500">1 machine</span>
                         </div>
                       </div>
@@ -974,16 +1020,16 @@ export default function MachineryFleetPage() {
 
                     <div className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="font-medium">Maintenance Préventive</div>
-                        <Badge className="bg-blue-100 text-blue-800">Programmé</Badge>
+                        <div className="font-medium">Preventive Maintenance</div>
+                        <Badge className="bg-blue-100 text-blue-800">scheduled</Badge>
                       </div>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span>Révision 100h</span>
-                          <span className="text-gray-500">Toutes machines</span>
+                          <span>Revision 100h</span>
+                          <span className="text-gray-500">all machines</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Changement huile</span>
+                          <span>oil change</span>
                           <span className="text-gray-500">50h</span>
                         </div>
                       </div>
@@ -996,50 +1042,50 @@ export default function MachineryFleetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Map className="w-5 h-5 text-green-600" />
-                    Patterns d'Application
+                    Application Patterns
                   </CardTitle>
-                  <CardDescription>Tonte, pulvérisation et aération</CardDescription>
+                  <CardDescription>Mowing, spraying and aeration</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="font-medium">Pattern de Tonte</div>
-                        <Badge className="bg-green-100 text-green-800">Quotidien</Badge>
+                        <div className="font-medium">Mowing Pattern</div>
+                        <Badge className="bg-green-100 text-green-800">Daily</Badge>
                       </div>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
                           <span>Greens</span>
-                          <span className="text-gray-500">2x/jour</span>
+                          <span className="text-gray-500">2x/day</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Fairways</span>
-                          <span className="text-gray-500">3x/semaine</span>
+                          <span className="text-gray-500">3x/weeks</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Roughs</span>
-                          <span className="text-gray-500">1x/semaine</span>
+                          <span className="text-gray-500">1x/weeks</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="font-medium">Pattern de Pulvérisation</div>
-                        <Badge className="bg-yellow-100 text-yellow-800">Saisonnier</Badge>
+                        <div className="font-medium">Spray Pattern</div>
+                        <Badge className="bg-yellow-100 text-yellow-800">Seasonal</Badge>
                       </div>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span>Fongicide</span>
-                          <span className="text-gray-500">2x/mois</span>
+                          <span>Fungicide</span>
+                          <span className="text-gray-500">2x/months</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Herbicide</span>
-                          <span className="text-gray-500">1x/mois</span>
+                          <span className="text-gray-500">1x/months</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Fertilisant</span>
-                          <span className="text-gray-500">4x/an</span>
+                          <span>Fertilizer</span>
+                          <span className="text-gray-500">4x/year</span>
                         </div>
                       </div>
                     </div>
@@ -1050,25 +1096,25 @@ export default function MachineryFleetPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Efficacité des Patterns</CardTitle>
-                <CardDescription>Analyse des performances et optimisations</CardDescription>
+                <CardTitle>Effectiveness of Patterns</CardTitle>
+                <CardDescription>Performance analysis and optimizations</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="text-center p-4 border rounded-lg">
                     <div className="text-2xl font-bold text-green-600 mb-2">94%</div>
-                    <div className="text-sm text-gray-600">Efficacité Tonte</div>
-                    <div className="text-xs text-gray-500 mt-1">+2% ce mois</div>
+                    <div className="text-sm text-gray-600">Mowing Efficiency</div>
+                    <div className="text-xs text-gray-500 mt-1">+2% this month</div>
                   </div>
                   <div className="text-center p-4 border rounded-lg">
                     <div className="text-2xl font-bold text-blue-600 mb-2">87%</div>
                     <div className="text-sm text-gray-600">Respect Planning</div>
-                    <div className="text-xs text-gray-500 mt-1">-1% ce mois</div>
+                    <div className="text-xs text-gray-500 mt-1">-1% this month</div>
                   </div>
                   <div className="text-center p-4 border rounded-lg">
                     <div className="text-2xl font-bold text-yellow-600 mb-2">12h</div>
-                    <div className="text-sm text-gray-600">Temps Économisé</div>
-                    <div className="text-xs text-gray-500 mt-1">Cette semaine</div>
+                    <div className="text-sm text-gray-600">Time saved</div>
+                    <div className="text-xs text-gray-500 mt-1">This week</div>
                   </div>
                 </div>
               </CardContent>

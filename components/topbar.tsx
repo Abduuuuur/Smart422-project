@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import Link from "next/link"
 
 interface TopBarProps {
   title: string
@@ -47,7 +48,7 @@ interface Notification {
 export default function TopNavbar({ title, onMenuClick, showMenuButton = false }: TopBarProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [showSearch, setShowSearch] = useState(false)
-  const [userName, setUserName] = useState(""); 
+  const [userName, setUserName] = useState("Guest"); 
 
 
   useEffect(() => {
@@ -313,8 +314,7 @@ export default function TopNavbar({ title, onMenuClick, showMenuButton = false }
                   </Avatar>
                   <div className="flex flex-col">
                     <p className="text-sm font-semibold text-gray-900">{userName}</p>
-                    <p className="text-xs text-gray-600">Premium Member</p>
-                    <p className="text-xs text-gray-500">john.doe@smart422.com</p>
+                   
                   </div>
                 </div>
               </div>
@@ -325,10 +325,12 @@ export default function TopNavbar({ title, onMenuClick, showMenuButton = false }
                   className="cursor-pointer hover:bg-emerald-50 rounded-lg p-3"
                 >
                   <User className="mr-3 h-4 w-4 text-emerald-600" />
-                  <div>
+                  <Link href="/authenticated/profile"><div>
                     <p className="text-sm font-medium">My Profile</p>
                     <p className="text-xs text-gray-500">View and edit your profile</p>
-                  </div>
+                  </div></Link>
+
+                  
                 </DropdownMenuItem>
 
                 <DropdownMenuItem

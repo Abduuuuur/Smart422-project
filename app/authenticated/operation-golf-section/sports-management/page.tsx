@@ -49,7 +49,7 @@ const availableSports = [
     name: "Tennis",
     description: "Professional tennis courts with premium surfaces and lighting",
     icon: "🎾",
-    image: "/placeholder.svg?height=200&width=300",
+    image: "/tennis.jpg?height=200&width=300",
     availableCourts: 4,
     totalCourts: 6,
     popularity: 85,
@@ -63,7 +63,7 @@ const availableSports = [
     name: "Padel",
     description: "Modern padel courts with glass walls and premium playing surfaces",
     icon: "🏓",
-    image: "/placeholder.svg?height=200&width=300",
+    image: "/padel.jpg?height=200&width=300",
     availableCourts: 2,
     totalCourts: 3,
     popularity: 92,
@@ -77,7 +77,7 @@ const availableSports = [
     name: "Swimming",
     description: "Olympic-size pool with lane swimming and aqua fitness programs",
     icon: "🏊",
-    image: "/placeholder.svg?height=200&width=300",
+    image: "/swimming.jpg?height=200&width=300",
     availableCourts: 8,
     totalCourts: 8,
     popularity: 78,
@@ -86,40 +86,13 @@ const availableSports = [
     peakHours: "6:00 AM - 9:00 AM, 7:00 PM - 9:00 PM",
     nextAvailable: "Available Now",
   },
+  
   {
     id: 4,
-    name: "Fitness Center",
-    description: "State-of-the-art gym with personal training and group classes",
-    icon: "💪",
-    image: "/placeholder.svg?height=200&width=300",
-    availableCourts: 15,
-    totalCourts: 20,
-    popularity: 88,
-    pricePerHour: 30,
-    features: ["Modern Equipment", "Personal Training", "Group Classes", "Cardio Zone"],
-    peakHours: "6:00 AM - 10:00 AM, 5:00 PM - 8:00 PM",
-    nextAvailable: "Available Now",
-  },
-  {
-    id: 5,
-    name: "Squash",
-    description: "Professional squash courts with climate control and viewing areas",
-    icon: "🏸",
-    image: "/placeholder.svg?height=200&width=300",
-    availableCourts: 1,
-    totalCourts: 2,
-    popularity: 65,
-    pricePerHour: 40,
-    features: ["Climate Controlled", "Viewing Area", "Equipment Rental", "Tournament Ready"],
-    peakHours: "12:00 PM - 2:00 PM, 6:00 PM - 8:00 PM",
-    nextAvailable: "6:00 PM Today",
-  },
-  {
-    id: 6,
     name: "Basketball",
     description: "Full-size basketball court for casual games and training",
     icon: "🏀",
-    image: "/placeholder.svg?height=200&width=300",
+    image: "/basketball.jpg?height=200&width=300",
     availableCourts: 1,
     totalCourts: 1,
     popularity: 72,
@@ -338,7 +311,7 @@ export default function SportsManagement() {
                         </Badge>
                       </div>
                       <div className="absolute bottom-4 left-4">
-                        <Badge className={`${availability.color} bg-white/90 border-0`}>
+                        <Badge className={`{availability.color}DH bg-white/90 border-0`}>
                           {availability.status} Availability
                         </Badge>
                       </div>
@@ -348,7 +321,7 @@ export default function SportsManagement() {
                       <div className="flex items-center justify-between">
                         <CardTitle className="text-lg">{sport.name}</CardTitle>
                         <div className="flex items-center space-x-1">
-                          <Star className={`h-4 w-4 ${getPopularityColor(sport.popularity)}`} />
+                          <Star className={`h-4 w-4 {getPopularityColor(sport.popularity)}DH`} />
                           <span className="text-sm font-medium">{sport.popularity}%</span>
                         </div>
                       </div>
@@ -365,7 +338,7 @@ export default function SportsManagement() {
                         </div>
                         <div className="flex items-center space-x-2">
                           <Clock className="h-4 w-4 text-gray-500" />
-                          <span>${sport.pricePerHour}/hour</span>
+                          <span>{sport.pricePerHour}DH/hour</span>
                         </div>
                       </div>
 
@@ -443,7 +416,7 @@ export default function SportsManagement() {
                         <div className="space-y-1">
                           <div className="flex items-center space-x-3">
                             <h3 className="font-semibold text-lg">{booking.sport}</h3>
-                            <Badge className={`${getStatusColor(booking.status)} border`}>
+                            <Badge className={`{getStatusColor(booking.status)}DH border`}>
                               {getStatusIcon(booking.status)}
                               <span className="ml-1 capitalize">{booking.status}</span>
                             </Badge>
@@ -470,7 +443,7 @@ export default function SportsManagement() {
                           </div>
                           <div className="flex items-center space-x-4 text-sm">
                             <span className="text-gray-600">Confirmation: {booking.confirmationNumber}</span>
-                            <span className="font-medium text-emerald-600">${booking.price}</span>
+                            <span className="font-medium text-emerald-600">{booking.price}DH</span>
                           </div>
                         </div>
                       </div>
@@ -794,7 +767,7 @@ export default function SportsManagement() {
 
             <div className="space-y-2">
               <h4 className="font-medium">Pricing</h4>
-              <p className="text-lg font-semibold text-emerald-600">${selectedSport?.pricePerHour}/hour</p>
+              <p className="text-lg font-semibold text-emerald-600">{selectedSport?.pricePerHour}DH/hour</p>
             </div>
           </div>
           <div className="flex justify-end space-x-2">

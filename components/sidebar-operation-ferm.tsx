@@ -50,12 +50,12 @@ const Items = [
   {
     title: "Marketing  & Sales & Customer",
     url: "/authenticated/operation-ferm-section/marketing-sales-customer",
-    icon: BarChart3,
+    icon: DollarSign,
   },
   {
     title: "Inventory",
     url: "/authenticated/operation-ferm-section/inventory",
-    icon: Users,
+    icon: Package,
   },
   {
     title: "Machinery fleet",
@@ -64,7 +64,7 @@ const Items = [
   },
   {
     title: "Achat & Budget & Suivie",
-    url: "/authenticated/operation-ferm-section/achat-budget-suivie",
+    url: "/authenticated/operation-ferm-section/achat-suivi-budget",
     icon: TrendingUp,
   },
   {
@@ -80,32 +80,32 @@ const Items = [
   {
     title: "Performance tracker",
     url: "/authenticated/operation-ferm-section/performance-tracker",
-    icon: Package,
+    icon: TrendingUp,
   },
   {
     title: "Generate Reposts",
     url: "/authenticated/operation-ferm-section/generate-repost",
-    icon: GraduationCap,
+    icon: FileText,
   },
   {
     title: "Payment & Financial",
     url: "/authenticated/operation-ferm-section/payment-financial",
-    icon: GraduationCap,
+    icon: DollarSign,
   },
   {
     title: "Tech management",
     url: "/authenticated/operation-ferm-section/tech-management",
-    icon: GraduationCap,
+    icon: Cpu,
   },
   {
     title: "University",
-    url: "/authenticated/operation-ferm-section/agronomy-university",
+    url: "/authenticated/operation-ferm-section/university",
     icon: GraduationCap,
   },
   {
     title: "Managers blogs",
     url: "/authenticated/operation-ferm-section/managers-blogs",
-    icon: GraduationCap,
+    icon: MessageSquare,
   },
 ]
 

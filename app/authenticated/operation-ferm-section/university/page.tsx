@@ -132,7 +132,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       title: "Advanced Turf Management",
-      trainer: "Dr. Sarah Johnson",
+      trainer: "Dr. Sara alaoui",
       duration: "8 weeks",
       status: "Ongoing",
       progress: 65,
@@ -144,8 +144,8 @@ export default function AgronomyUniversityPage() {
     },
     {
       id: 2,
-      title: "Sustainable Golf Course Design",
-      trainer: "Prof. Michael Chen",
+      title: "Sustainable ferm Course Design",
+      trainer: "Prof. Mohammed qasimi",
       duration: "12 weeks",
       status: "Completed",
       progress: 100,
@@ -153,12 +153,12 @@ export default function AgronomyUniversityPage() {
       endDate: "2023-12-20",
       participants: 18,
       materials: "sustainable_design.pdf",
-      description: "Learn eco-friendly approaches to golf course design and environmental stewardship.",
+      description: "Learn eco-friendly approaches to ferm course design and environmental stewardship.",
     },
     {
       id: 3,
       title: "Integrated Pest Management",
-      trainer: "Dr. Emily Rodriguez",
+      trainer: "Dr. Rachid ghazzali",
       duration: "6 weeks",
       status: "Upcoming",
       progress: 0,
@@ -166,7 +166,7 @@ export default function AgronomyUniversityPage() {
       endDate: "2024-03-15",
       participants: 0,
       materials: "ipm_course_outline.pdf",
-      description: "Comprehensive IPM strategies for golf course pest control and prevention.",
+      description: "Comprehensive IPM strategies for ferm course pest control and prevention.",
     },
   ]
 
@@ -175,7 +175,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       subject: "Soil Science Fundamentals",
-      instructor: "Dr. James Wilson",
+      instructor: "Dr. Jamal azami",
       schedule: "Mondays 10:00 AM",
       type: "Live",
       duration: "90 min",
@@ -186,7 +186,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       subject: "Water Management Systems",
-      instructor: "Prof. Lisa Anderson",
+      instructor: "Prof. Lamyae assali",
       schedule: "Wednesdays 2:00 PM",
       type: "Recorded",
       duration: "75 min",
@@ -197,7 +197,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 3,
       subject: "Plant Pathology",
-      instructor: "Dr. Robert Kim",
+      instructor: "Dr. Redwan bellali",
       schedule: "Fridays 9:00 AM",
       type: "Live",
       duration: "120 min",
@@ -212,7 +212,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       title: "Hands-on Irrigation System Maintenance",
-      trainer: "Mark Thompson",
+      trainer: "Mohammed ismaili",
       location: "Practice Course - Zone A",
       date: "2024-01-25",
       time: "9:00 AM - 12:00 PM",
@@ -224,7 +224,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       title: "Turf Disease Identification Workshop",
-      trainer: "Dr. Sarah Johnson",
+      trainer: "Dr. Sara alaoui",
       location: "Main Course - Greens 1-6",
       date: "2024-01-30",
       time: "8:00 AM - 11:00 AM",
@@ -252,7 +252,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 1,
       topic: "Sustainable Fertilizer Practices",
-      mentor: "Dr. Emily Rodriguez",
+      mentor: "Dr. Imane brahimi",
       participants: 8,
       date: "2024-01-24",
       time: "3:00 PM - 4:30 PM",
@@ -262,7 +262,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 2,
       topic: "Climate Change Adaptation",
-      mentor: "Prof. Michael Chen",
+      mentor: "Prof. Morad chafi",
       participants: 6,
       date: "2024-01-26",
       time: "2:00 PM - 3:30 PM",
@@ -272,7 +272,7 @@ export default function AgronomyUniversityPage() {
     {
       id: 3,
       topic: "Integrated Technology Solutions",
-      mentor: "Dr. James Wilson",
+      mentor: "Dr. Jamal sakhi",
       participants: 10,
       date: "2024-01-29",
       time: "4:00 PM - 5:30 PM",
@@ -338,7 +338,7 @@ export default function AgronomyUniversityPage() {
       university: "Hassan II University",
       logo: "/placeholder.svg?height=60&width=120",
       partnership: "Knowledge Exchange",
-      description: "Academic exchange program and joint publications on golf course management.",
+      description: "Academic exchange program and joint publications on ferm course management.",
       projects: ["Academic Exchange", "Research Publications"],
       contact: "international@uh2c.ac.ma",
       website: "https://www.uh2c.ac.ma",
@@ -483,9 +483,9 @@ export default function AgronomyUniversityPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center">
             <GraduationCap className="h-8 w-8 mr-3 text-green-600" />
-            Agronomy University
+            University
           </h1>
-          <p className="text-gray-600">Advanced education and training for golf course management professionals</p>
+          <p className="text-gray-600">Advanced education and training for ferm course management professionals</p>
         </div>
       </div>
 

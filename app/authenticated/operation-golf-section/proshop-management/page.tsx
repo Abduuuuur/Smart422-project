@@ -37,7 +37,7 @@ const mockProducts = [
     name: "TaylorMade Driver",
     category: "equipment",
     price: 499.99,
-    image: "/placeholder.svg?height=200&width=200",
+    image: "/taylor.jpg?height=200&width=200",
     availability: "in-stock",
     rating: 4.8,
     description:
@@ -50,7 +50,7 @@ const mockProducts = [
     name: "Nike Golf Polo",
     category: "apparel",
     price: 89.99,
-    image: "/placeholder.svg?height=200&width=200",
+    image: "/nike.jpg?height=200&width=200",
     availability: "in-stock",
     rating: 4.5,
     description: "Premium moisture-wicking polo shirt with UV protection. Available in multiple colors and sizes.",
@@ -62,51 +62,14 @@ const mockProducts = [
     name: "Callaway Golf Glove",
     category: "accessories",
     price: 24.99,
-    image: "/placeholder.svg?height=200&width=200",
+    image: "/liga.png?height=200&width=200",
     availability: "low-stock",
     rating: 4.6,
     description: "Premium leather golf glove with enhanced grip and durability. Cabretta leather construction.",
     features: ["Cabretta Leather", "Enhanced Grip", "Durable Construction"],
     brand: "Callaway",
   },
-  {
-    id: 4,
-    name: "Titleist Pro V1 Golf Balls",
-    category: "equipment",
-    price: 54.99,
-    image: "/placeholder.svg?height=200&width=200",
-    availability: "in-stock",
-    rating: 4.9,
-    description: "Tour-proven golf balls with exceptional distance and control. Preferred by professionals worldwide.",
-    features: ["Tour Performance", "Exceptional Distance", "Superior Control"],
-    brand: "Titleist",
-  },
-  {
-    id: 5,
-    name: "Adidas Golf Shoes",
-    category: "apparel",
-    price: 149.99,
-    image: "/placeholder.svg?height=200&width=200",
-    availability: "out-of-stock",
-    rating: 4.4,
-    description:
-      "Waterproof golf shoes with advanced traction and comfort technology. Perfect for all weather conditions.",
-    features: ["Waterproof", "Advanced Traction", "All-Day Comfort"],
-    brand: "Adidas",
-  },
-  {
-    id: 6,
-    name: "Ping Golf Bag",
-    category: "accessories",
-    price: 299.99,
-    image: "/placeholder.svg?height=200&width=200",
-    availability: "in-stock",
-    rating: 4.7,
-    description:
-      "Lightweight stand bag with multiple pockets and comfortable dual straps. Perfect for walking the course.",
-    features: ["Lightweight Design", "Multiple Pockets", "Comfortable Straps"],
-    brand: "Ping",
-  },
+  
 ]
 
 // Mock data for user orders
@@ -428,10 +391,10 @@ export default function ProshopManagementPage() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="all">All Prices</SelectItem>
-                        <SelectItem value="under-50">Under $50</SelectItem>
-                        <SelectItem value="50-100">$50 - $100</SelectItem>
-                        <SelectItem value="100-300">$100 - $300</SelectItem>
-                        <SelectItem value="over-300">Over $300</SelectItem>
+                        <SelectItem value="under-50">Under 50 DH</SelectItem>
+                        <SelectItem value="50-100">50 DH - 100 DH</SelectItem>
+                        <SelectItem value="100-300">100 DH - 300 DH</SelectItem>
+                        <SelectItem value="over-300">Over 300 DH</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -484,7 +447,7 @@ export default function ProshopManagementPage() {
                           </div>
                           <p className="text-sm text-emerald-600 mb-3">{product.brand}</p>
                           <div className="flex items-center justify-between">
-                            <div className="text-2xl font-bold text-emerald-800">${product.price.toFixed(2)}</div>
+                            <div className="text-2xl font-bold text-emerald-800">{product.price.toFixed(2)}DH</div>
                             <Button
                               variant="outline"
                               size="sm"
@@ -553,14 +516,13 @@ export default function ProshopManagementPage() {
                               <div className="font-medium">{order.items.length} item(s)</div>
                               <div className="text-sm text-emerald-600">
                                 {order.items[0].name}
-                                {order.items.length > 1 && ` +${order.items.length - 1} more`}
+                                {order.items.length > 1 && ` +{order.items.length - 1}DH more`}
                               </div>
                             </div>
                           </td>
                           <td className="py-3 px-4">
                             <div className="flex items-center space-x-2">
-                              <DollarSign className="w-4 h-4 text-emerald-600" />
-                              <span className="font-medium">${order.total.toFixed(2)}</span>
+                              <span className="font-medium">{order.total.toFixed(2)}DH</span>
                             </div>
                           </td>
                           <td className="py-3 px-4">
@@ -612,7 +574,7 @@ export default function ProshopManagementPage() {
                           </div>
                           <div className="flex items-center justify-between text-sm">
                             <span className="text-emerald-600">Total:</span>
-                            <span className="font-medium">${order.total.toFixed(2)}</span>
+                            <span className="font-medium">{order.total.toFixed(2)}DH</span>
                           </div>
                         </div>
                         <div className="flex space-x-2">
@@ -664,9 +626,9 @@ export default function ProshopManagementPage() {
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-lg font-semibold text-emerald-800">${receipt.total.toFixed(2)}</div>
+                            <div className="text-lg font-semibold text-emerald-800">{receipt.total.toFixed(2)}DH</div>
                             <div className="text-sm text-emerald-600">
-                              {receipt.items} item(s) • Tax: ${receipt.tax.toFixed(2)}
+                              {receipt.items} item(s) • Tax: {receipt.tax.toFixed(2)}DH
                             </div>
                           </div>
                           <Button variant="outline" className="border-emerald-200 text-emerald-700 hover:bg-emerald-50">
@@ -704,7 +666,7 @@ export default function ProshopManagementPage() {
                               <h3 className="font-medium text-emerald-800">{order.id}</h3>
                               <p className="text-sm text-emerald-600">
                                 {order.items[0].name}
-                                {order.items.length > 1 && ` +${order.items.length - 1} more`}
+                                {order.items.length > 1 && ` +{order.items.length - 1}DH more`}
                               </p>
                             </div>
                             <div className="text-right">
@@ -731,24 +693,24 @@ export default function ProshopManagementPage() {
                               <div className="w-full bg-emerald-100 rounded-full h-2">
                                 <div
                                   className="bg-gradient-to-r from-emerald-500 to-emerald-600 h-2 rounded-full transition-all duration-500"
-                                  style={{ width: `${getTrackingProgress(order.status)}%` }}
+                                  style={{ width: `{getTrackingProgress(order.status)}%DH` }}
                                 ></div>
                               </div>
                               <div className="flex items-center justify-between mt-2">
                                 <div
-                                  className={`w-4 h-4 rounded-full ${
+                                  className={`w-4 h-4 rounded-full {
                                     getTrackingProgress(order.status) >= 33 ? "bg-emerald-500" : "bg-emerald-200"
-                                  }`}
+                                  }DH`}
                                 ></div>
                                 <div
-                                  className={`w-4 h-4 rounded-full ${
+                                  className={`w-4 h-4 rounded-full {
                                     getTrackingProgress(order.status) >= 66 ? "bg-emerald-500" : "bg-emerald-200"
-                                  }`}
+                                  }DH`}
                                 ></div>
                                 <div
-                                  className={`w-4 h-4 rounded-full ${
+                                  className={`w-4 h-4 rounded-full {
                                     getTrackingProgress(order.status) >= 100 ? "bg-emerald-500" : "bg-emerald-200"
-                                  }`}
+                                  }DH`}
                                 ></div>
                               </div>
                             </div>
@@ -811,7 +773,7 @@ export default function ProshopManagementPage() {
                         </Badge>
                       </div>
                     </div>
-                    <div className="text-3xl font-bold text-emerald-800">${selectedProduct.price.toFixed(2)}</div>
+                    <div className="text-3xl font-bold text-emerald-800">{selectedProduct.price.toFixed(2)}DH</div>
                     <div>
                       <h4 className="font-semibold text-emerald-800 mb-2">Features:</h4>
                       <ul className="space-y-1">
@@ -863,7 +825,7 @@ export default function ProshopManagementPage() {
                           <span className="font-medium text-emerald-800">{item.name}</span>
                           <span className="text-sm text-emerald-600 ml-2">Qty: {item.quantity}</span>
                         </div>
-                        <span className="font-medium text-emerald-800">${(item.price * item.quantity).toFixed(2)}</span>
+                        <span className="font-medium text-emerald-800">{(item.price * item.quantity).toFixed(2)}DH</span>
                       </div>
                     ))}
                   </div>
@@ -872,7 +834,7 @@ export default function ProshopManagementPage() {
                 <div className="border-t border-emerald-100 pt-4">
                   <div className="flex items-center justify-between text-lg font-semibold text-emerald-800">
                     <span>Total:</span>
-                    <span>${selectedOrder.total.toFixed(2)}</span>
+                    <span>{selectedOrder.total.toFixed(2)}DH</span>
                   </div>
                 </div>
 

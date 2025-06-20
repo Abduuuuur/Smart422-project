@@ -30,14 +30,12 @@ const features = [
  
 ]
 const partners = [
-  { name: "TaylorMade", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Callaway", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Titleist", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Ping", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Mizuno", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Wilson", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Cobra", logo: "/placeholder.svg?height=60&width=120" },
-  { name: "Cleveland", logo: "/placeholder.svg?height=60&width=120" },
+  { name: "TaylorMade", logo: "/uir.png?height=100&width=200" },
+  { name: "Callaway", logo: "/adidas.png?height=60&width=120" },
+  { name: "Titleist", logo: "/ikea.png?height=60&width=120" },
+  { name: "Ping", logo: "/dacia.png?height=60&width=120" },
+  { name: "Mizuno", logo: "/sidi.png?height=60&width=120" },
+  
 ]
 
 export default function HomePage() {
@@ -251,9 +249,8 @@ export default function HomePage() {
                   className="border-2 border-white/30 text-black hover:bg-white/10 backdrop-blur-sm px-8 py-4 text-lg font-semibold rounded-2xl transition-all duration-300 hover:scale-105 group"
                   asChild
                 >
-                  <Link href="#demo" className="flex items-center">
-                    <Play className="mr-2 w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
-                    WATCH DEMO
+                  <Link href="/register" className="flex items-center">
+                    Let's start the journey
                   </Link>
                 </Button>
               </div>

@@ -22,6 +22,7 @@ import {
   Upload,
   X,
   CheckCircle,
+  Package,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -214,10 +215,16 @@ export default function HelpSupportPage() {
       {/* Topbar */}
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
+
+
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Help & Support</h1>
-            <p className="text-sm text-gray-600 mt-1">Get help and find answers to your questions</p>
-          </div>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <HelpCircle className="w-6 h-6 text-purple-600" />
+                Help & Support
+              </h1>
+              <p className="text-gray-600 mt-1">Get help and find answers to your questions</p>
+            </div>
+
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="text-green-700 border-green-200">
               <Clock className="h-3 w-3 mr-1" />
@@ -525,7 +532,7 @@ export default function HelpSupportPage() {
                         <Phone className="h-5 w-5 text-green-600" />
                         <div>
                           <p className="font-medium">Phone Support</p>
-                          <p className="text-sm text-gray-600">+1 (555) 422-GOLF</p>
+                          <p className="text-sm text-gray-600">+212 5 35 58 82 18</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Calendar, Clock, MessageCircle, Heart, Eye, Tag } from "lucide-react"
+import { Search, Calendar, Clock, MessageCircle, Heart, Eye, Tag, MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -15,8 +15,8 @@ import { Textarea } from "@/components/ui/textarea"
 const blogPosts = [
   {
     id: 1,
-    title: "Implementing AI Technology in Golf Course Management",
-    author: "John Smith",
+    title: "Implementing AI Technology in ferm Course Management",
+    author: "Jamal sobhi",
     role: "Technology Manager",
     avatar: "/placeholder.svg?height=40&width=40",
     date: "2024-01-15",
@@ -26,10 +26,10 @@ const blogPosts = [
     likes: 18,
     comments: 7,
     preview:
-      "Exploring how artificial intelligence can revolutionize golf course operations, from automated irrigation systems to predictive maintenance...",
+      "Exploring how artificial intelligence can revolutionize ferm course operations, from automated irrigation systems to predictive maintenance...",
     content: `
-      <h2>The Future of Golf Course Management</h2>
-      <p>Artificial Intelligence is transforming the golf industry in unprecedented ways. Our recent implementation of AI-driven systems has shown remarkable results in course maintenance efficiency and cost reduction.</p>
+      <h2>The Future of ferm Course Management</h2>
+      <p>Artificial Intelligence is transforming the ferm industry in unprecedented ways. Our recent implementation of AI-driven systems has shown remarkable results in course maintenance efficiency and cost reduction.</p>
       
       <h3>Key Benefits We've Observed:</h3>
       <ul>
@@ -45,7 +45,7 @@ const blogPosts = [
   {
     id: 2,
     title: "New HR Policies for Remote Work Integration",
-    author: "Sarah Johnson",
+    author: "karim ahmadi",
     role: "HR Manager",
     avatar: "/placeholder.svg?height=40&width=40",
     date: "2024-01-12",
@@ -75,7 +75,7 @@ const blogPosts = [
   {
     id: 3,
     title: "Financial Performance Review Q4 2023",
-    author: "Michael Chen",
+    author: "ali mohamadi",
     role: "Finance Manager",
     avatar: "/placeholder.svg?height=40&width=40",
     date: "2024-01-10",
@@ -104,7 +104,7 @@ const blogPosts = [
   {
     id: 4,
     title: "Sustainable Course Maintenance Practices",
-    author: "David Wilson",
+    author: "Salah faris",
     role: "Operations Manager",
     avatar: "/placeholder.svg?height=40&width=40",
     date: "2024-01-08",
@@ -127,68 +127,11 @@ const blogPosts = [
         <li>Wildlife habitat preservation areas</li>
       </ul>
       
-      <p>These initiatives have received positive feedback from members and have positioned us as a leader in sustainable golf course management.</p>
+      <p>These initiatives have received positive feedback from members and have positioned us as a leader in sustainable ferm course management.</p>
     `,
     image: "/placeholder.svg?height=200&width=400",
   },
-  {
-    id: 5,
-    title: "Strategic Planning for 2024 Season",
-    author: "Lisa Rodriguez",
-    role: "General Manager",
-    avatar: "/placeholder.svg?height=40&width=40",
-    date: "2024-01-05",
-    category: "Strategy",
-    readTime: "8 min read",
-    views: 412,
-    likes: 45,
-    comments: 23,
-    preview: "Outlining our strategic priorities and investment plans for the upcoming golf season...",
-    content: `
-      <h2>Setting the Course for Success in 2024</h2>
-      <p>Our strategic planning process has identified key areas for investment and growth that will enhance member experience and drive business results.</p>
-      
-      <h3>2024 Strategic Priorities:</h3>
-      <ul>
-        <li>Technology infrastructure upgrades</li>
-        <li>Member experience enhancement programs</li>
-        <li>Staff development and retention initiatives</li>
-        <li>Facility modernization projects</li>
-      </ul>
-      
-      <p>With these strategic investments, we're confident in our ability to deliver exceptional value to our members while achieving our business objectives.</p>
-    `,
-    image: "/placeholder.svg?height=200&width=400",
-  },
-  {
-    id: 6,
-    title: "Equipment Fleet Modernization Update",
-    author: "Robert Taylor",
-    role: "Maintenance Manager",
-    avatar: "/placeholder.svg?height=40&width=40",
-    date: "2024-01-03",
-    category: "Operations",
-    readTime: "5 min read",
-    views: 167,
-    likes: 19,
-    comments: 8,
-    preview: "Progress report on our equipment modernization program and its impact on course quality...",
-    content: `
-      <h2>Investing in Modern Equipment for Better Results</h2>
-      <p>Our equipment modernization program has significantly improved course maintenance efficiency and quality standards.</p>
-      
-      <h3>Recent Equipment Additions:</h3>
-      <ul>
-        <li>GPS-guided mowing systems for precision cutting</li>
-        <li>Electric utility vehicles reducing emissions</li>
-        <li>Advanced irrigation monitoring equipment</li>
-        <li>Automated sand bunker maintenance tools</li>
-      </ul>
-      
-      <p>The investment has already shown returns through reduced labor costs and improved course conditions that our members have noticed and appreciated.</p>
-    `,
-    image: "/placeholder.svg?height=200&width=400",
-  },
+  
 ]
 
 const categories = ["All", "Tech", "HR", "Finance", "Operations", "Strategy"]
@@ -225,10 +168,17 @@ export default function ManagersBlogsPage() {
       {/* Topbar */}
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
+          
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Managers Blogs</h1>
-            <p className="text-gray-600 mt-1">Insights and updates from our management team</p>
-          </div>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <MessageSquare className="w-6 h-6 text-green-600" />
+                Managers Blogs
+              </h1>
+              <p className="text-gray-600 mt-1">Insights and updates from our management team
+              </p>
+            </div>
+
+
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="bg-green-100 text-green-700">
               {filteredBlogs.length} Articles
@@ -461,7 +411,7 @@ export default function ManagersBlogsPage() {
                       </Avatar>
                       <div className="flex-1">
                         <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="font-medium text-sm">John Doe</p>
+                          <p className="font-medium text-sm">Bouchra bali</p>
                           <p className="text-gray-700 text-sm">
                             Great insights! This will definitely help us improve our operations.
                           </p>
@@ -476,7 +426,7 @@ export default function ManagersBlogsPage() {
                       </Avatar>
                       <div className="flex-1">
                         <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="font-medium text-sm">Alice Miller</p>
+                          <p className="font-medium text-sm">Ahmed salmi</p>
                           <p className="text-gray-700 text-sm">
                             Thanks for sharing this update. Looking forward to seeing the results.
                           </p>

@@ -30,6 +30,7 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
+  ShoppingCart,
 } from "lucide-react"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
@@ -261,10 +262,13 @@ export default function InventoryPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       {/* Header */}
       <div className="flex items-center justify-between space-y-2">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900">Inventory</h2>
-          <p className="text-muted-foreground">Manage your golf course inventory and track stock movements</p>
-        </div>
+      <div>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <Package className="w-6 h-6 text-purple-600" />
+                Inventory
+              </h1>
+              <p className="text-gray-600 mt-1">Purchasing management, order tracking and budget control</p>
+            </div>
       </div>
 
 

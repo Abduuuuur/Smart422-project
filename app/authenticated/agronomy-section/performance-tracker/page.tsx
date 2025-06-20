@@ -111,12 +111,12 @@ export default function PerformancePage() {
 
   // Budget data
   const budgetData = [
-    { category: "Maintenance", allocated: "$15,000", used: "$12,500", remaining: "$2,500", percentage: 83 },
-    { category: "Equipment", allocated: "$8,000", used: "$7,200", remaining: "$800", percentage: 90 },
-    { category: "Supplies", allocated: "$5,000", used: "$3,800", remaining: "$1,200", percentage: 76 },
-    { category: "Labor", allocated: "$20,000", used: "$18,500", remaining: "$1,500", percentage: 93 },
-    { category: "Utilities", allocated: "$6,000", used: "$5,100", remaining: "$900", percentage: 85 },
-    { category: "Emergency", allocated: "$3,000", used: "$500", remaining: "$2,500", percentage: 17 },
+    { category: "Maintenance", allocated: "15,000 DH", used: "12,500DH", remaining: "2,500 DH", percentage: 83 },
+    { category: "Equipment", allocated: "8,000 DH", used: "7,200 DH", remaining: "800 DH", percentage: 90 },
+    { category: "Supplies", allocated: "5,000 DH", used: "3,800 DH", remaining: "1,200 DH", percentage: 76 },
+    { category: "Labor", allocated: "20,000 DH", used: "18,500 DH", remaining: "1,500 DH", percentage: 93 },
+    { category: "Utilities", allocated: "6,000 DH", used: "5,100 DH", remaining: "900 DH", percentage: 85 },
+    { category: "Emergency", allocated: "3,000 DH", used: "500 DH", remaining: "2,500 DH", percentage: 17 },
   ]
 
   // Risk management data
@@ -185,12 +185,12 @@ export default function PerformancePage() {
       {/* Page Header */}
       
       <div>
-              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                <TrendingUp className="w-6 h-6 text-green-600"/>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <TrendingUp className="w-6 h-6 text-green-600"/>
                 Performance Tracker
-              </h1>
-              <p className="text-gray-600 mt-1">Monitor and analyze your golf course performance across key metrics</p>
-            </div>
+        </h1>
+        <p className="text-gray-600 mt-1">Monitor and analyze your golf course performance across key metrics</p>
+    </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -199,12 +199,12 @@ export default function PerformancePage() {
           return (
             <Card
               key={index}
-              className={`hover:shadow-lg transition-all duration-300 hover:-translate-y-1 ${item.borderColor} border-2`}
+              className={`hover:shadow-lg transition-all duration-300 hover:-translate-y-1 DH{item.borderColor} border-2`}
             >
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium text-gray-600">{item.title}</CardTitle>
-                <div className={`p-2 rounded-lg ${item.bgColor}`}>
-                  <IconComponent className={`h-5 w-5 ${item.color}`} />
+                <div className={`p-2 rounded-lg {item.bgColor}DH`}>
+                  <IconComponent className={`h-5 w-5 {item.color}DH`} />
                 </div>
               </CardHeader>
               <CardContent>
@@ -312,14 +312,14 @@ export default function PerformancePage() {
                           <div className="flex items-center space-x-2">
                             <div className="w-16 bg-gray-200 rounded-full h-2">
                               <div
-                                className={`h-2 rounded-full transition-all duration-500 ${
+                                className={`h-2 rounded-full transition-all duration-500 DH{
                                   item.percentage > 85
                                     ? "bg-red-500"
                                     : item.percentage > 70
                                       ? "bg-yellow-500"
                                       : "bg-green-500"
-                                }`}
-                                style={{ width: `${item.percentage}%` }}
+                                }DH`}
+                                style={{ width: `DH{item.percentage}%` }}
                               ></div>
                             </div>
                             <span className="text-sm font-medium">{item.percentage}%</span>
@@ -389,14 +389,14 @@ export default function PerformancePage() {
                           <div className="flex items-center space-x-2">
                             <div className="w-16 bg-gray-200 rounded-full h-2">
                               <div
-                                className={`h-2 rounded-full transition-all duration-500 ${
+                                className={`h-2 rounded-full transition-all duration-500 DH{
                                   item.percentage > 90
                                     ? "bg-red-500"
                                     : item.percentage > 75
                                       ? "bg-yellow-500"
                                       : "bg-green-500"
                                 }`}
-                                style={{ width: `${item.percentage}%` }}
+                                style={{ width: `DH{item.percentage}%` }}
                               ></div>
                             </div>
                             <span className="text-sm font-medium">{item.percentage}%</span>

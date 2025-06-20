@@ -111,31 +111,14 @@ export default function TechManagementPage() {
       gpsSignal: "Strong",
       route: "Route C",
     },
-    {
-      id: "CART-005",
-      battery: 45,
-      status: "Low Battery",
-      task: "Returning to Base",
-      location: "Hole 15",
-      gpsSignal: "Medium",
-      route: "Return",
-    },
-    {
-      id: "CART-006",
-      battery: 88,
-      status: "Active",
-      task: "Sand Trap Maintenance",
-      location: "Hole 5",
-      gpsSignal: "Strong",
-      route: "Route D",
-    },
+    
   ])
 
   // Sample data for wearable devices
   const [wearableDevices] = useState([
     {
       id: "WATCH-001",
-      user: "John Smith",
+      user: "Ahmed alami",
       type: "Smart Watch",
       battery: 78,
       status: "Connected",
@@ -145,7 +128,7 @@ export default function TechManagementPage() {
     },
     {
       id: "BAND-002",
-      user: "Sarah Johnson",
+      user: "Mohamed morabit",
       type: "Fitness Band",
       battery: 65,
       status: "Connected",
@@ -155,7 +138,7 @@ export default function TechManagementPage() {
     },
     {
       id: "WATCH-003",
-      user: "Mike Wilson",
+      user: "Mariam hafidi",
       type: "Smart Watch",
       battery: 92,
       status: "Connected",
@@ -165,7 +148,7 @@ export default function TechManagementPage() {
     },
     {
       id: "BAND-004",
-      user: "Lisa Brown",
+      user: "Jalil abdo",
       type: "Fitness Band",
       battery: 34,
       status: "Low Battery",
@@ -177,11 +160,10 @@ export default function TechManagementPage() {
 
   // Sample NFC check-ins
   const [nfcCheckIns] = useState([
-    { id: 1, name: "John Smith", location: "Equipment Storage", time: "09:15 AM", device: "NFC Card #1234" },
-    { id: 2, name: "Sarah Johnson", location: "Pro Shop", time: "09:22 AM", device: "Smart Band #5678" },
-    { id: 3, name: "Mike Wilson", location: "Maintenance Bay", time: "09:35 AM", device: "NFC Card #9012" },
-    { id: 4, name: "Lisa Brown", location: "Clubhouse Entry", time: "09:41 AM", device: "Smart Watch #3456" },
-    { id: 5, name: "Tom Davis", location: "Cart Storage", time: "09:58 AM", device: "NFC Card #7890" },
+    { id: 1, name: "Brahim elkhedri", location: "Equipment Storage", time: "09:15 AM", device: "NFC Card #1234" },
+    { id: 2, name: "Oussama khalidi", location: "Pro Shop", time: "09:22 AM", device: "Smart Band #5678" },
+    { id: 3, name: "Anas sawabi", location: "Maintenance Bay", time: "09:35 AM", device: "NFC Card #9012" },
+
   ])
 
   const breadcrumbItems = [
@@ -271,10 +253,18 @@ export default function TechManagementPage() {
       {/* Topbar */}
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
+          
+
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Tech Management</h1>
-            <p className="text-sm text-gray-600 mt-1">Manage AI Assistant, Autonomous Carts & Wearable Technology</p>
-          </div>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <Cpu className="w-6 h-6 text-green-600" />
+                Tech Management
+              </h1>
+              <p className="text-gray-600 mt-1">  Manage AI Assistant, Autonomous Carts & Wearable Technology
+              </p>
+            </div>
+
+
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
               <Cpu className="h-3 w-3 mr-1" />

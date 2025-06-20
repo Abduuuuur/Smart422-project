@@ -310,9 +310,7 @@ export default function DrivingRangeManagementPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <Link href="/" className="text-emerald-600 hover:text-emerald-700">
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
+              
               <div>
                 <h1 className="text-2xl font-bold text-emerald-800">Driving Range Management</h1>
                 <p className="text-sm text-emerald-600">Track your practice sessions and improve your game</p>

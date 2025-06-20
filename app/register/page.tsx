@@ -64,7 +64,7 @@ const roles = [
     icon: Leaf,
     color: "from-emerald-400 via-green-500 to-teal-600",
     bgPattern: "bg-gradient-to-br from-emerald-50 to-green-100",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/agronomy.jpg?height=300&width=400",
     features: ["Soil Analysis", "Plant Health", "Environmental Monitoring", "Sustainability"],
   },
   {
@@ -74,7 +74,7 @@ const roles = [
     icon: Golf,
     color: "from-blue-400 via-indigo-500 to-purple-600",
     bgPattern: "bg-gradient-to-br from-blue-50 to-indigo-100",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/golf.avif?height=300&width=400",
     features: ["Course Management", "Player Development", "Equipment", "Strategy"],
   },
   {
@@ -84,7 +84,7 @@ const roles = [
     icon: Settings,
     color: "from-orange-400 via-red-500 to-pink-600",
     bgPattern: "bg-gradient-to-br from-orange-50 to-red-100",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/opration.avif?height=300&width=400",
     features: ["Facility Management", "Staff Coordination", "Equipment", "Scheduling"],
   },
   {
@@ -94,7 +94,7 @@ const roles = [
     icon: Wrench,
     color: "from-purple-400 via-violet-500 to-indigo-600",
     bgPattern: "bg-gradient-to-br from-purple-50 to-violet-100",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/greenkeeper.jpg?height=300&width=400",
     features: ["Turf Management", "Irrigation", "Equipment Operation", "Course Aesthetics"],
   },
 ]
