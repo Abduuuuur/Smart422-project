@@ -42,13 +42,13 @@ import {
 const recentTransactions = [
   {
     id: "TXN001",
-    item: "Golf Cart Rental",
+    item: "Hamer farm",
     amount: 45.0,
     time: "10:30 AM",
     method: "Credit Card",
     status: "Completed",
   },
-  { id: "TXN002", item: "Pro Shop - Golf Balls", amount: 25.99, time: "11:15 AM", method: "Cash", status: "Completed" },
+  { id: "TXN002", item: "Product", amount: 25.99, time: "11:15 AM", method: "Cash", status: "Completed" },
   {
     id: "TXN003",
     item: "Restaurant - Lunch",
@@ -72,7 +72,7 @@ const salesData = [
 const invoices = [
   {
     id: "INV-001",
-    client: "Green Valley Golf Club",
+    client: "farmer x",
     amount: 2500.0,
     status: "Paid",
     dueDate: "2024-01-15",
@@ -88,7 +88,7 @@ const invoices = [
   },
   {
     id: "INV-003",
-    client: "Sunset Golf Course",
+    client: "Sunset farm",
     amount: 3200.0,
     status: "Overdue",
     dueDate: "2024-01-05",
@@ -96,7 +96,7 @@ const invoices = [
   },
   {
     id: "INV-004",
-    client: "Riverside Country Club",
+    client: "Riverside Country farm",
     amount: 1500.0,
     status: "Paid",
     dueDate: "2024-01-25",
@@ -107,7 +107,7 @@ const invoices = [
 const members = [
   {
     id: "M001",
-    name: "John Smith",
+    name: "Aissam el baraka",
     type: "Premium",
     dueAmount: 150.0,
     lastPayment: "2023-12-15",
@@ -116,7 +116,7 @@ const members = [
   },
   {
     id: "M002",
-    name: "Sarah Johnson",
+    name: "Anas azami",
     type: "Standard",
     dueAmount: 100.0,
     lastPayment: "2023-11-20",
@@ -125,7 +125,7 @@ const members = [
   },
   {
     id: "M003",
-    name: "Mike Wilson",
+    name: "Mohamed idrissi",
     type: "Premium",
     dueAmount: 150.0,
     lastPayment: "2024-01-01",
@@ -134,7 +134,7 @@ const members = [
   },
   {
     id: "M004",
-    name: "Emily Davis",
+    name: "Jamal abidi",
     type: "VIP",
     dueAmount: 250.0,
     lastPayment: "2023-12-28",
@@ -166,10 +166,17 @@ export default function PaymentFinancialPage() {
       <div className="bg-white border-b border-gray-200">
         <div className="px-6 py-4">
           <div className="flex items-center justify-between">
+            
+
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Payment & Financial</h1>
-              <p className="text-gray-600 mt-1">Comprehensive financial management system</p>
+              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <DollarSign className="w-6 h-6 text-green-600" />
+                Payment & Financial
+              </h1>
+              <p className="text-gray-600 mt-1">  Comprehensive financial management system
+              </p>
             </div>
+
             <div className="flex items-center gap-4">
               <Card className="px-4 py-2">
                 <div className="flex items-center gap-2">
@@ -258,14 +265,7 @@ export default function PaymentFinancialPage() {
                       <Users className="h-6 w-6" />
                       Membership
                     </Button>
-                    <Button className="h-20 flex-col gap-2" variant="outline">
-                      <ShoppingCart className="h-6 w-6" />
-                      Pro Shop
-                    </Button>
-                    <Button className="h-20 flex-col gap-2" variant="outline">
-                      <DollarSign className="h-6 w-6" />
-                      F&B
-                    </Button>
+                    
                   </div>
                   <Dialog open={isProcessSaleOpen} onOpenChange={setIsProcessSaleOpen}>
                     <DialogTrigger asChild>
@@ -339,7 +339,7 @@ export default function PaymentFinancialPage() {
 
           {/* Sales by Category */}
           <TabsContent value="sales" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -362,55 +362,7 @@ export default function PaymentFinancialPage() {
                   </div>
                 </CardContent>
               </Card>
-
               <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <ShoppingCart className="h-5 w-5 text-green-600" />
-                    Proshop Sales
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">12,800 DH</div>
-                  <p className="text-sm text-gray-600">This month</p>
-                  <div className="mt-4 space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Apparel</span>
-                      <span>8,200 DH</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Golf Accessories</span>
-                      <span>4,600 DH</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-orange-600" />
-                    F&B Sales
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">23,400 DH</div>
-                  <p className="text-sm text-gray-600">This month</p>
-                  <div className="mt-4 space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Restaurant</span>
-                      <span>15,800 DH</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Beverages</span>
-                      <span>7,600 DH</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <Card>
               <CardHeader>
                 <CardTitle>Sales Trends</CardTitle>
                 <CardDescription>Monthly sales performance by category</CardDescription>
@@ -429,6 +381,12 @@ export default function PaymentFinancialPage() {
                 </ResponsiveContainer>
               </CardContent>
             </Card>
+              
+
+              
+            </div>
+
+            
           </TabsContent>
 
           {/* Billing & Invoicing */}

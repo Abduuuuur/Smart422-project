@@ -30,7 +30,7 @@ export default function ProjectManagement() {
                 <Target className="w-6 h-6 text-green-600"/>
                 Project management
               </h1>
-              <p className="text-gray-600 mt-1">Gestion complète des projets</p>
+              <p className="text-gray-600 mt-1">Complete project management</p>
             </div>
           </div>
         </div>

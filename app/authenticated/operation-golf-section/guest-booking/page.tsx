@@ -50,6 +50,7 @@ import {
   Download,
   Activity,
   Target,
+  Building,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -255,10 +256,17 @@ export default function GuestBookingWalkingPage() {
           <div className="px-2 flex items-center justify-between">
             <div className="flex items-center space-x-4">
               
+             
+
               <div>
-                <h1 className="text-2xl font-bold text-emerald-800">Guest Booking & Walking Management</h1>
-                <p className="text-sm text-emerald-600">Manage your guest reservations and walking sessions</p>
-              </div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <Building className="w-6 h-6 text-green-600"/>
+         Guest Booking & Walking Management
+        </h1>
+        <p className="text-gray-600">Manage your guest reservations and walking sessions</p>
+    </div> 
+
+              
             </div>
             
           </div>

@@ -29,6 +29,7 @@ import {
   AlertCircle,
   Sparkles,
 } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 type Role = "agronomy" | "golf" | "operations" | "greenkeeper"
 
@@ -69,18 +70,18 @@ const roles = [
   },
   {
     id: "golf" as Role,
-    title: "Golf Professional",
-    description: "Golf experts and players enhancing the game experience",
+    title: "Golf operations",
+    description: "Golf experts enhancing the game experience",
     icon: Golf,
     color: "from-blue-400 via-indigo-500 to-purple-600",
     bgPattern: "bg-gradient-to-br from-blue-50 to-indigo-100",
     image: "/golf.avif?height=300&width=400",
-    features: ["Course Management", "Player Development", "Equipment", "Strategy"],
+    features: [ "Equipment", "Strategy"],
   },
   {
     id: "operations" as Role,
     title: "Operations",
-    description: "Course operations and maintenance coordination",
+    description: "Operations and maintenance coordination",
     icon: Settings,
     color: "from-orange-400 via-red-500 to-pink-600",
     bgPattern: "bg-gradient-to-br from-orange-50 to-red-100",
@@ -89,13 +90,13 @@ const roles = [
   },
   {
     id: "greenkeeper" as Role,
-    title: "Greenkeeper",
+    title: "Greenkeeping",
     description: "Turf and grounds maintenance specialists",
     icon: Wrench,
     color: "from-purple-400 via-violet-500 to-indigo-600",
     bgPattern: "bg-gradient-to-br from-purple-50 to-violet-100",
     image: "/greenkeeper.jpg?height=300&width=400",
-    features: ["Turf Management", "Irrigation", "Equipment Operation", "Course Aesthetics"],
+    features: ["Turf Management", "Irrigation", "Equipment Operation"],
   },
 ]
 
@@ -139,6 +140,8 @@ export default function MultiStepRegister() {
     assignedArea: "",
     irrigationResponsibility: false,
   });
+  const router = useRouter();
+
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return emailRegex.test(email)
@@ -164,24 +167,7 @@ export default function MultiStepRegister() {
     if (form.password !== form.confirmPassword) newErrors.confirmPassword = "Passwords do not match"
 
     // Role-specific validation
-    if (form.role === "agronomy") {
-      if (!form.specialization?.trim()) newErrors.specialization = "Specialization is required"
-      if (!form.yearsExperience || form.yearsExperience < 0)
-        newErrors.yearsExperience = "Valid experience is required"
-    }
-    if (form.role === "golf") {
-      if (!form.handicap || form.handicap < 0 || form.handicap > 54)
-        newErrors.handicap = "Valid handicap (0-54) is required"
-      if (!form.membershipLevel) newErrors.membershipLevel = "Membership level is required"
-    }
-    if (form.role === "operations") {
-      if (!form.shiftSchedule) newErrors.shiftSchedule = "Shift schedule is required"
-      if (!form.assignedZone?.trim()) newErrors.assignedZone = "Assigned zone is required"
-    }
-    if (form.role === "greenkeeper") {
-      if (!form.machineCertification?.trim()) newErrors.machineCertification = "Machine certification is required"
-      if (!form.assignedArea?.trim()) newErrors.assignedArea = "Assigned area is required"
-    }
+    
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -221,39 +207,47 @@ export default function MultiStepRegister() {
     }
   }
 
-  const handleSubmit = async () => {
+  // Map roles to dashboard paths
+  const dashboardPaths: Record<Role, string> = {
+    agronomy: "/authenticated/agronomy-section/dashboard",
+    golf: "/authenticated/operation-golf-section/dashboard",
+    operations: "/authenticated/operation-farm-section/dashboard",
+    greenkeeper: "/authenticated/greenkeeping-section/dashboard" // adjust if you have a specific greenkeeper dashboard
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!validateForm()) return;
-  
     setIsSubmitting(true);
-    setErrors({ submit: '' }); // clear previous errors
-  
+    setErrors({});
     try {
-      const res = await fetch('http://localhost:5000/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),  // make sure formData keys match backend!
-      });
-  
-      const data = await res.json();
-  
-      if (!res.ok) {
-        setErrors({ submit: data.message || 'Registration failed. Please try again.' });
-      } else {
-        setIsSuccess(true);
-        setTimeout(() => {
-          window.location.href = '/login'; // redirect after success
-        }, 3000);
-      }
-    } catch (error) {
-      setErrors({ submit: 'Network or server error. Please try again.' });
+      // TODO: Replace with your registration API call
+      await new Promise((resolve) => setTimeout(resolve, 1000)); // fake delay
+      // Save user info to localStorage for profile page
+      localStorage.setItem('userProfile', JSON.stringify({
+        full_name: form.full_name,
+        email: form.email,
+        role: form.role,
+        profilePhoto: form.profilePhoto ? URL.createObjectURL(form.profilePhoto) : '',
+        // Add more fields as needed
+      }));
+      // Set a dummy token for ProtectedRoute
+      localStorage.setItem('token', 'demo-token');
+      setIsSuccess(true);
+      // Redirect to dashboard after a short delay
+      setTimeout(() => {
+        if (form.role && dashboardPaths[form.role]) {
+          router.push(dashboardPaths[form.role]);
+        } else {
+          router.push("/");
+        }
+      }, 1500);
+    } catch (err) {
+      setErrors({ submit: "Registration failed. Please try again." });
     } finally {
       setIsSubmitting(false);
     }
   };
-  
-  
-  
-  
 
   const selectedRole = roles.find((r) => r.id === form.role)
   const passwordStrength = getPasswordStrength(form.password)
@@ -270,7 +264,7 @@ export default function MultiStepRegister() {
               Welcome Aboard!
             </h2>
             <p className="text-gray-600 mb-6 text-lg">
-              Your account has been created successfully. Redirecting to login...
+              Your account has been created successfully. Redirecting to Dashboard...
             </p>
             <div className="flex justify-center">
               <div className="animate-spin w-8 h-8 border-3 border-emerald-200 border-t-emerald-600 rounded-full"></div>
@@ -289,14 +283,16 @@ export default function MultiStepRegister() {
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
 
-      <div className="relative z-10 py-8 px-4">
+      <div className="relative z-10 py-6 px-4">
         {/* Header */}
         <div className="text-center mb-5">
-          
-          <h1 className="text-4xl md:text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-emerald-800 bg-clip-text text-transparent mb-4">
+        <div style={{ width: "150px", height: "95px" }} className="rounded-lg flex items-center mx-auto justify-center group-hover:bg-green-200 transition-colors duration-300">
+              <img src={"/logoSmart422.jpg"} className="w-full h-full object-contain mb-5" />
+            </div>
+          <h1 className="text-4xl md:text-3xl font-bold bg-green-800 bg-clip-text text-transparent mb-4">
             {step === 1 ? "Choose Your Path" : "Complete Your Journey"}
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-md text-gray-600 max-w-2xl mx-auto">
             {step === 1
               ? "Select your role to unlock personalized features and join our professional community"
               : `Finalize your ${selectedRole?.title} profile and start your Smart 422 experience`}
@@ -326,8 +322,7 @@ export default function MultiStepRegister() {
                 return (
                   <Card
                     key={role.id}
-                    className={`group cursor-pointer transition-all duration-500 hover:scale-[1.02] border-0 shadow-xl hover:shadow-2xl backdrop-blur-sm bg-white/90 overflow-hidden ${
-                      index % 2 === 0 ? "lg:translate-y-4" : "lg:-translate-y-4"
+                    className={`group cursor-pointer transition-all duration-500 hover:scale-[1.02] border-0 shadow-xl hover:shadow-2xl backdrop-blur-sm bg-white/90 overflow-hidden
                     }`}
                     onClick={() => handleRoleSelect(role.id)}
                   >
@@ -572,248 +567,8 @@ export default function MultiStepRegister() {
                           </div>
                         </div>
                       </div>
-
-                      {/* Role-specific Fields */}
-                      {form.role === "agronomy" && (
-                        <div className="space-y-4 border-t pt-6">
-                          <h4 className="text-lg font-semibold text-gray-900">Agronomy Specialization</h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="specialization" className="text-sm font-semibold text-gray-700">
-                                Specialization *
-                              </Label>
-                              <Input
-                                id="specialization"
-                                placeholder="e.g., Soil Science"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.specialization || ""}
-                                onChange={(e) => handleInputChange("specialization", e.target.value)}
-                              />
-                              {errors.specialization && <p className="text-sm text-red-600">{errors.specialization}</p>}
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="yearsExperience" className="text-sm font-semibold text-gray-700">
-                                Experience (Years) *
-                              </Label>
-                              <Input
-                                id="yearsExperience"
-                                type="number"
-                                min="0"
-                                placeholder="0"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.yearsExperience || ""}
-                                onChange={(e) =>
-                                  handleInputChange("yearsExperience", Number.parseInt(e.target.value) || 0)
-                                }
-                              />
-                              {errors.yearsExperience && (
-                                <p className="text-sm text-red-600">{errors.yearsExperience}</p>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <Checkbox
-                              id="sensorAccess"
-                              checked={form.sensorAccess || false}
-                              onCheckedChange={(checked) => handleInputChange("sensorAccess", checked)}
-                            />
-                            <Label htmlFor="sensorAccess" className="text-sm">
-                              Request sensor access
-                            </Label>
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor="notes" className="text-sm font-semibold text-gray-700">
-                              Additional Notes
-                            </Label>
-                            <Textarea
-                              id="notes"
-                              placeholder="Any additional information"
-                              className="border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                              value={form.notes || ""}
-                              onChange={(e) => handleInputChange("notes", e.target.value)}
-                            />
-                          </div>
-                        </div>
-                      )}
-
-                      {form.role === "golf" && (
-                        <div className="space-y-4 border-t pt-6">
-                          <h4 className="text-lg font-semibold text-gray-900">Golf Profile</h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="handicap" className="text-sm font-semibold text-gray-700">
-                                Handicap *
-                              </Label>
-                              <Input
-                                id="handicap"
-                                type="number"
-                                min="0"
-                                max="54"
-                                placeholder="0"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.handicap || ""}
-                                onChange={(e) => handleInputChange("handicap", Number.parseInt(e.target.value) || 0)}
-                              />
-                              {errors.handicap && <p className="text-sm text-red-600">{errors.handicap}</p>}
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="membershipLevel" className="text-sm font-semibold text-gray-700">
-                                Membership *
-                              </Label>
-                              <Select
-                                value={form.membershipLevel || ""}
-                                onValueChange={(value) => handleInputChange("membershipLevel", value)}
-                              >
-                                <SelectTrigger className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500">
-                                  <SelectValue placeholder="Select level" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="bronze">Bronze</SelectItem>
-                                  <SelectItem value="silver">Silver</SelectItem>
-                                  <SelectItem value="gold">Gold</SelectItem>
-                                  <SelectItem value="platinum">Platinum</SelectItem>
-                                </SelectContent>
-                              </Select>
-                              {errors.membershipLevel && (
-                                <p className="text-sm text-red-600">{errors.membershipLevel}</p>
-                              )}
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="preferredClub" className="text-sm font-semibold text-gray-700">
-                                Preferred Club
-                              </Label>
-                              <Input
-                                id="preferredClub"
-                                placeholder="e.g., Driver"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.preferredClub || ""}
-                                onChange={(e) => handleInputChange("preferredClub", e.target.value)}
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="coachName" className="text-sm font-semibold text-gray-700">
-                                Coach Name
-                              </Label>
-                              <Input
-                                id="coachName"
-                                placeholder="Your coach"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.coachName || ""}
-                                onChange={(e) => handleInputChange("coachName", e.target.value)}
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {form.role === "operations" && (
-                        <div className="space-y-4 border-t pt-6">
-                          <h4 className="text-lg font-semibold text-gray-900">Operations Details</h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="shiftSchedule" className="text-sm font-semibold text-gray-700">
-                                Shift Schedule *
-                              </Label>
-                              <Select
-                                value={form.shiftSchedule || ""}
-                                onValueChange={(value) => handleInputChange("shiftSchedule", value)}
-                              >
-                                <SelectTrigger className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500">
-                                  <SelectValue placeholder="Select shift" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="morning">Morning (6 AM - 2 PM)</SelectItem>
-                                  <SelectItem value="evening">Evening (2 PM - 10 PM)</SelectItem>
-                                  <SelectItem value="night">Night (10 PM - 6 AM)</SelectItem>
-                                  <SelectItem value="rotating">Rotating Shifts</SelectItem>
-                                </SelectContent>
-                              </Select>
-                              {errors.shiftSchedule && <p className="text-sm text-red-600">{errors.shiftSchedule}</p>}
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="assignedZone" className="text-sm font-semibold text-gray-700">
-                                Assigned Zone *
-                              </Label>
-                              <Input
-                                id="assignedZone"
-                                placeholder="e.g., Front 9"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.assignedZone || ""}
-                                onChange={(e) => handleInputChange("assignedZone", e.target.value)}
-                              />
-                              {errors.assignedZone && <p className="text-sm text-red-600">{errors.assignedZone}</p>}
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <Label className="text-sm font-semibold text-gray-700">Tools Access</Label>
-                            <div className="grid grid-cols-2 gap-2">
-                              {toolsOptions.map((tool) => (
-                                <div key={tool} className="flex items-center space-x-2">
-                                  <Checkbox
-                                    id={tool}
-                                    checked={(form.toolsAccess || []).includes(tool)}
-                                    onCheckedChange={(checked) => handleToolsChange(tool, checked as boolean)}
-                                  />
-                                  <Label htmlFor={tool} className="text-sm">
-                                    {tool}
-                                  </Label>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {form.role === "greenkeeper" && (
-                        <div className="space-y-4 border-t pt-6">
-                          <h4 className="text-lg font-semibold text-gray-900">Greenkeeper Profile</h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="machineCertification" className="text-sm font-semibold text-gray-700">
-                                Certification *
-                              </Label>
-                              <Input
-                                id="machineCertification"
-                                placeholder="e.g., Turf Equipment Operator"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.machineCertification || ""}
-                                onChange={(e) => handleInputChange("machineCertification", e.target.value)}
-                              />
-                              {errors.machineCertification && (
-                                <p className="text-sm text-red-600">{errors.machineCertification}</p>
-                              )}
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="assignedArea" className="text-sm font-semibold text-gray-700">
-                                Assigned Area *
-                              </Label>
-                              <Input
-                                id="assignedArea"
-                                placeholder="e.g., Greens"
-                                className="h-12 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500"
-                                value={form.assignedArea || ""}
-                                onChange={(e) => handleInputChange("assignedArea", e.target.value)}
-                              />
-                              {errors.assignedArea && <p className="text-sm text-red-600">{errors.assignedArea}</p>}
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <Checkbox
-                              id="irrigationResponsibility"
-                              checked={form.irrigationResponsibility || false}
-                              onCheckedChange={(checked) => handleInputChange("irrigationResponsibility", checked)}
-                            />
-                            <Label htmlFor="irrigationResponsibility" className="text-sm">
-                              Irrigation system responsibility
-                            </Label>
-                          </div>
-                        </div>
-                      )}
-
                       {/* Submit Section */}
-                      <div className="border-t pt-6">
+                      <div className=" pt-3">
                         {errors.submit && (
                           <div className="flex items-center gap-2 text-red-600 mb-4 p-3 bg-red-50 rounded-lg">
                             <AlertCircle className="w-4 h-4" />

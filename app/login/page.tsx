@@ -10,57 +10,15 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Eye, EyeOff, Mail, Lock } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [role, setRole] = useState("agronomy")
+  const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-  
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-  
-      const data = await res.json();
-  
-      if (!res.ok) {
-        alert(data.message || 'Login failed');
-        return;
-      }
-      document.cookie = `token=${data.token}; path=/;`; 
-      localStorage.setItem('token', data.token); // save JWT token
-      localStorage.setItem("user", JSON.stringify(data.user));
-
-  
-      // Role-based redirect
-      switch (data.user.role) {
-        case 'golf':
-          window.location.href = '/authenticated/operation-golf-section/dashboard';
-          break;
-        case 'agronomy':
-          window.location.href = '/authenticated/agronomy-section/dashboard';
-          break;
-        case 'operations':
-          window.location.href = '/authenticated/operation-ferm-section/dashboard';
-          break;
-        case 'greenkeeper':
-          window.location.href = '/authenticated/agronomy-section/dashboard';
-          break;
-        default:
-          window.location.href = '/'; // fallback redirect
-      }
-    } catch (error) {
-      alert('Network error. Please try again.');
-    }
-  };
-  
-  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-white flex items-center justify-center p-4">
@@ -90,7 +48,49 @@ export default function LoginPage() {
               <p className="text-gray-600">Access your golf course management dashboard</p>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Role Selector */}
+              <div className="text-center mb-2">
+                <span className="text-base font-medium text-gray-700">What is your field?</span>
+              </div>
+              <div className="flex justify-center gap-3 mb-6">
+                <button
+                  type="button"
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-colors duration-200 ${role === "agronomy" ? "bg-green-600 text-white border-green-600" : "bg-white text-green-700 border-gray-300 hover:bg-green-50"}`}
+                  onClick={() => setRole("agronomy")}
+                >
+                  Agronomy
+                </button>
+                <button
+                  type="button"
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-colors duration-200 ${role === "greenkeeping" ? "bg-green-600 text-white border-green-600" : "bg-white text-green-700 border-gray-300 hover:bg-green-50"}`}
+                  onClick={() => setRole("greenkeeping")}
+                >
+                  Greenkeeping
+                </button>
+                <button
+                  type="button"
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-colors duration-200 ${role === "operations" ? "bg-green-600 text-white border-green-600" : "bg-white text-green-700 border-gray-300 hover:bg-green-50"}`}
+                  onClick={() => setRole("operations")}
+                >
+                  Operations
+                </button>
+                <button
+                  type="button"
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-colors duration-200 ${role === "golf" ? "bg-green-600 text-white border-green-600" : "bg-white text-green-700 border-gray-300 hover:bg-green-50"}`}
+                  onClick={() => setRole("golf")}
+                >
+                  Golf
+                </button>
+              </div>
+              <form className="space-y-6" onSubmit={e => {
+                e.preventDefault();
+                let dashboard = "/authenticated/agronomy-section/dashboard";
+                if (role === "greenkeeping") dashboard = "/authenticated/greenkeeping-section/dashboard";
+                if (role === "operations") dashboard = "/authenticated/operation-farm-section/dashboard";
+                if (role === "golf") dashboard = "/authenticated/operation-golf-section/dashboard";
+                // TODO: Add authentication logic here
+                router.push(dashboard);
+              }}>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-sm font-medium text-gray-700">
                     Email Address
@@ -143,13 +143,15 @@ export default function LoginPage() {
                     Forgot password?
                   </Link>
                 </div>
-
+                <div className="mt-6">
                 <Button
                   type="submit"
                   className="w-full h-12 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-all duration-300 hover:scale-[1.02]"
                 >
                   Sign In
                 </Button>
+                </div>
+                
 
                 <div className="text-center">
                   <p className="text-gray-600">

@@ -215,7 +215,7 @@ export default function DashboardPage() {
         const { lat, lon } = selectedCity;
   
         // ⚠️ Call your Express backend instead of Open-Meteo directly
-        const url = `http://localhost:5000/api/weather/forecast?lat=${lat}&lon=${lon}`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,dew_point_2m,wind_speed_10m,is_day&hourly=temperature_2m,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode,sunrise,sunset&temperature_unit=celsius&wind_speed_unit=kmh&timezone=auto`;
   
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
@@ -286,11 +286,11 @@ export default function DashboardPage() {
   const getData1 = () => {
     switch (irrigationRange) {
       case "weekly":
-        return groupBy(dailyData, (date) => `WDH{getWeek(date)}`)
+        return groupBy(dailyData, (date) => `W${getWeek(date)}`)
       case "monthly":
         return groupBy(dailyData, (date) => format(date, "MMM"))
       case "yearly":
-        return groupBy(dailyData, (date) => `DH{getYear(date)}`)
+        return groupBy(dailyData, (date) => `${getYear(date)}`)
       default:
         return []
     }
@@ -299,11 +299,11 @@ export default function DashboardPage() {
   const getData2 = () => {
     switch (cashflowRange) {
       case "weekly":
-        return groupBy(dailyData, (date) => `WDH{getWeek(date)}`)
+        return groupBy(dailyData, (date) => `W${getWeek(date)}`)
       case "monthly":
         return groupBy(dailyData, (date) => format(date, "MMM"))
       case "yearly":
-        return groupBy(dailyData, (date) => `DH{getYear(date)}`)
+        return groupBy(dailyData, (date) => `${getYear(date)}`)
       default:
         return []
     }
@@ -696,7 +696,7 @@ export default function DashboardPage() {
         {/* Wind Speed Chart */}
         <div className="md:col-span-3">
           <h3 className="text-sm font-semibold text-gray-700 mb-2">
-            Wind Speed {selectedDay ? `for DH{new Date(selectedDay.date).toLocaleDateString([], { weekday: 'long' })}` : ''}
+            Wind Speed {selectedDay ? `for ${new Date(selectedDay.date).toLocaleDateString([], { weekday: 'long' })}` : ''}
           </h3>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -764,8 +764,11 @@ export default function DashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={irrigationData[irrigationRange as keyof typeof irrigationData]} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
                     <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={(v) => `{v / 1000}K`} axisLine={false} tickLine={false} />
-                    <Tooltip content={<CustomTooltip />} />
+                    <YAxis 
+  tickFormatter={(v) => `${v / 1000}K`} 
+  axisLine={false} 
+  tickLine={false} 
+/>                    <Tooltip content={<CustomTooltip />} />
                     <Bar dataKey="income" fill="#003f2e" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="expense" fill="#a4f3a2" radius={[4, 4, 0, 0]} />
                   </BarChart>
@@ -783,7 +786,6 @@ export default function DashboardPage() {
                     <span>Expense</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-400">Hover bars to view details</p>
               </div>
             </CardContent>
           </Card>
@@ -1017,8 +1019,11 @@ export default function DashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={getData2()} margin={{ top: 20, right: 20, bottom: 20, left: 0 }}>
                     <XAxis dataKey="label" axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={(v) => `DH{v / 1000}K`} axisLine={false} tickLine={false} />
-                    <Tooltip content={<CustomTooltip />} />
+                    <YAxis 
+  tickFormatter={(v) => `${v / 1000}K`} 
+  axisLine={false} 
+  tickLine={false} 
+/>                    <Tooltip content={<CustomTooltip />} />
                     <Line type="monotone" dataKey="income" stroke="#003f2e" strokeWidth={2} dot={{ r: 4 }} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -1153,7 +1158,7 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-3 gap-6">
           {/* Payments Card */}
-          <Card className="group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border-0 shadow-lg bg-gradient-to-br">
+          <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
               <CardTitle className="text-lg font-semibold flex items-center">
                 <List className="w-5 h-5 mr-2 text-teal-600" />
@@ -1183,7 +1188,7 @@ export default function DashboardPage() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-0 shadow-md">
+          <Card className="hover:shadow-lg transition-shadow duration-300">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <Clock className="h-5 w-5 text-primary" />
@@ -1193,23 +1198,35 @@ export default function DashboardPage() {
                   <CardContent>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span>Esthetique:</span>
+                        <span>Yield by hectare (kg/ha):</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Durabilité:</span>
+                        <span>Culture success rate (%):</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Jurabilité:</span>
+                        <span>Number of culture cycles/year:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Budget:</span>
+                        <span>Culture productivity index:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Mes objectifs annuels/Performance:</span>
+                        <span>My annual objectives/performance:</span>
+                        <span className="font-medium">-</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Production cost per kg:</span>
+                        <span className="font-medium">-</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Agricultural gross margin (%):</span>
+                        <span className="font-medium">-</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Added value by season:</span>
                         <span className="font-medium">-</span>
                       </div>
                     </div>

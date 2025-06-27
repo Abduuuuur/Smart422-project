@@ -48,7 +48,7 @@ import { cn } from "@/lib/utils"
 const machines = [
   {
     id: 1,
-    name: "Tractor John Deere X950R",
+    name: "Machine 1",
     type: "Tractor",
     status: "Active",
     lastUsed: "2024-01-15",
@@ -59,7 +59,7 @@ const machines = [
   },
   {
     id: 2,
-    name: "Mower Toro Groundsmaster",
+    name: "Machine 2",
     type: "Mower",
     status: "Under Maintenance",
     lastUsed: "2024-01-14",
@@ -70,7 +70,7 @@ const machines = [
   },
   {
     id: 3,
-    name: "Electric card E-Z-GO",
+    name: "Machine 3",
     type: "Card",
     status: "Active",
     lastUsed: "2024-01-15",
@@ -81,7 +81,7 @@ const machines = [
   },
   {
     id: 4,
-    name: "Amazon Sprayer",
+    name: "Machine 4",
     type: "Sprayer",
     status: "Idle",
     lastUsed: "2024-01-12",

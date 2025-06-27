@@ -25,6 +25,8 @@ import {
   HelpCircle,
   Book,
   Award,
+  Target,
+  ShoppingCart,
 } from "lucide-react"
 
 import {
@@ -45,12 +47,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 const Items = [
     
   {
-    title: "Dashboard",
+    title: "Agronomy Dashboard",
     url: "/authenticated/agronomy-section/dashboard",
     icon: Home,
   },
   {
-    title: "My course",
+    title: "My field",
     url: "/authenticated/agronomy-section/my-course",
     icon: Book,
   },
@@ -75,14 +77,14 @@ const Items = [
     icon: Users,
   },
   {
-    title: "Achat & Suivie & Budget",
+    title: "Purchase & follow & Budget",
     url: "/authenticated/agronomy-section/achat-suivi-budget",
-    icon: DollarSign,
+    icon: ShoppingCart,
   },
   {
     title: "Project management",
     url: "/authenticated/agronomy-section/project-management",
-    icon: UserCheck,
+    icon: Target,
   },
   {
     title: "Performance tracker",
@@ -107,7 +109,7 @@ const Items = [
   {
     title: "Agronomy Blog",
     url: "/authenticated/agronomy-section/agronomy-blog",
-    icon: User,
+    icon: User  ,
   },
   {
     title: "Help & Support",
@@ -134,12 +136,13 @@ export function AppSidebar() {
           <div className="flex items-center justify-center">
             {/* Full logo when expanded */}
             <div className="group-data-[collapsible=icon]:hidden">
-              <img src="/akdital-logo2.png" alt="smart 422" className="h-10 w-auto" />
+            <Link href="/authenticated/agronomy-section/dashboard" className="text-sm text-green-600 hover:text-green-700 font-medium">
+            <img src={"/logoSmart422.jpg"} className="text-white h-20" />
+            </Link>
+
             </div>
             {/* Small logo when collapsed */}
-            <div className="hidden group-data-[collapsible=icon]:block">
-              <img src="/akdital-smallll.png?height=32&width=32" alt="Clinic Education" className="h-8 w-8 rounded-lg" />
-            </div>
+            
           </div>
         </div>
       </SidebarHeader>

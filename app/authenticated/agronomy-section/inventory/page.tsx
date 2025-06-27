@@ -52,7 +52,7 @@ interface InventoryItem {
 const inventoryItems = [
   {
     id: 1,
-    name: "Sprinkler Heads",
+    name: "Item 1",
     category: "Irrigation",
     quantity: 45,
     minStock: 20,
@@ -64,7 +64,7 @@ const inventoryItems = [
   },
   {
     id: 2,
-    name: "Fertilizer NPK 20-20-20",
+    name: "Item 2",
     category: "Maintenance",
     quantity: 8,
     minStock: 15,
@@ -76,7 +76,7 @@ const inventoryItems = [
   },
   {
     id: 3,
-    name: "Safety Helmets",
+    name: "Item 3",
     category: "Safety Gear",
     quantity: 25,
     minStock: 10,
@@ -88,7 +88,7 @@ const inventoryItems = [
   },
   {
     id: 4,
-    name: 'Irrigation Pipes 2"',
+    name: "Item 4",
     category: "Irrigation",
     quantity: 2,
     minStock: 10,
@@ -100,7 +100,7 @@ const inventoryItems = [
   },
   {
     id: 5,
-    name: "Grass Seed Mix",
+    name: "Item 5",
     category: "Maintenance",
     quantity: 35,
     minStock: 20,
@@ -116,7 +116,7 @@ const stockHistory = [
   {
     id: 1,
     date: "2024-01-15",
-    item: "Sprinkler Heads",
+    item: "Item 1",
     quantity: 20,
     type: "entry",
     user: "John Doe",
@@ -125,7 +125,7 @@ const stockHistory = [
   {
     id: 2,
     date: "2024-01-14",
-    item: "Fertilizer NPK 20-20-20",
+    item: "Item 2",
     quantity: -5,
     type: "usage",
     user: "Mike Smith",
@@ -134,7 +134,7 @@ const stockHistory = [
   {
     id: 3,
     date: "2024-01-13",
-    item: "Safety Helmets",
+    item: "Item 3",
     quantity: 10,
     type: "entry",
     user: "Sarah Johnson",
@@ -143,7 +143,7 @@ const stockHistory = [
   {
     id: 4,
     date: "2024-01-12",
-    item: 'Irrigation Pipes 2"',
+    item: 'Item 4"',
     quantity: -8,
     type: "usage",
     user: "Tom Wilson",
@@ -152,7 +152,7 @@ const stockHistory = [
   {
     id: 5,
     date: "2024-01-11",
-    item: "Grass Seed Mix",
+    item: "Item 5",
     quantity: 15,
     type: "entry",
     user: "John Doe",
@@ -321,7 +321,7 @@ export default function InventoryPage() {
         <TabsList>
           <TabsTrigger value="current-stock">État de Stock</TabsTrigger>
           <TabsTrigger value="add-item">Add New Item</TabsTrigger>
-          <TabsTrigger value="stock-history">Historique des Mouvements</TabsTrigger>
+          <TabsTrigger value="stock-history">History of Movements</TabsTrigger>
         </TabsList>
 
         {/* Current Stock Tab */}

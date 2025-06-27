@@ -37,6 +37,8 @@ import {
   Lock,
   MoreHorizontal,
   ArrowLeft,
+  Award,
+  User,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -206,15 +208,21 @@ export default function ReservationManagementPage() {
       <header className="bg-white/80 backdrop-blur-lg ">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-          <div>
-                <h1 className="text-2xl font-bold ">Reservation Management</h1>
-                <p className="text-sm ">Manage tee times and player reservations</p>
-              </div>
+
+              <div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <User className="w-6 h-6 text-green-600"/>
+         Reservation Management
+        </h1>
+        <p className="text-gray-600">Manage tee times and player reservations</p>
+    </div> 
+
+
           </div>
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-2">
         {/* Filters and Search */}
         <Card className="mb-8">
           <CardHeader>

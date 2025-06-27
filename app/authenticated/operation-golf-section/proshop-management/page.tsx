@@ -27,6 +27,8 @@ import {
   Star,
   Shirt,
   Target,
+  Users,
+  ShoppingCart,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -287,11 +289,16 @@ export default function ProshopManagementPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="px-2 flex items-center space-x-4">
-              
+        
+
               <div>
-                <h1 className="text-2xl font-bold text-emerald-800">Proshop Management</h1>
-                <p className="text-sm text-emerald-600">Browse products, track orders, and manage purchases</p>
-              </div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <ShoppingCart className="w-6 h-6 text-green-600"/>
+         Proshop Management        </h1>
+        <p className="text-gray-600">Browse products, track orders, and manage purchases</p>
+    </div>
+
+
             </div>
             <div className="flex items-center space-x-3">
               <Badge className="bg-emerald-100 text-emerald-800">

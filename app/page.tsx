@@ -19,7 +19,7 @@ const features = [
   },
   {
     icon: Users,
-    title: "Member Management",
+    title: "Clients Management",
     description: "Efficiently manage memberships, bookings, and player profiles in one centralized system.",
   },
   {
@@ -104,16 +104,10 @@ export default function HomePage() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center group-hover:bg-green-700 transition-colors duration-300">
-              <Flag className="w-6 h-6 text-white" />
+            <div style={{ width: "100px", height: "60px" }} className=" bg-white rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors duration-300">
+              <img src={"/logoSmart422.jpg"} className="w-full h-full object-contain" />
             </div>
-            <span
-              className={`font-bold text-xl ${
-                isScrolled ? "text-gray-900" : "text-white"
-              } transition-colors duration-300`}
-            >
-              Smart 422
-            </span>
+            
           </Link>
 
           {/* Desktop Navigation */}
@@ -225,7 +219,7 @@ export default function HomePage() {
                   <span className="block bg-gradient-to-r from-white via-green-200 to-brown-200 bg-clip-text text-transparent">
                     SMART
                   </span>
-                  <span className="block text-white/95 -mt-2">MANAGMENT</span>
+                  <span className="block text-white/95 -mt-2">MANAGEMENT</span>
                   <span className="block text-brown-200 -mt-2 text-5xl md:text-6xl lg:text-7xl">REVOLUTION</span>
                 </h1>
               </div>
@@ -233,10 +227,9 @@ export default function HomePage() {
               {/* Modern Subtitle */}
               <div className="space-y-4 animate-fade-in-up animation-delay-400">
                 <p className="text-xl md:text-2xl text-white/80 font-light leading-relaxed max-w-2xl">
-                  Transform your golf course operations with AI-powered insights, real-time analytics, and intelligent
-                  automation.
+                Transform your golf, farm, and sports field operations with AI-powered insights, real-time analytics, and intelligent automation.
                 </p>
-                <p className="text-lg text-brown-200 font-medium">The future of golf course management is here.</p>
+                <p className="text-lg text-brown-200 font-medium">The future of golf, agronomy and operations management is here.</p>
               </div>
 
               {/* Modern CTA Buttons */}
@@ -283,7 +276,9 @@ export default function HomePage() {
                       <div className="p-6">
                         <div className="flex items-center justify-between mb-6">
                           <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-green-600 rounded-lg"></div>
+                            <div className="w-13 h-12 bg-white rounded-lg">
+                            <img src={"/logoSmart422.jpg"} className="w-full h-full object-contain" />
+                            </div>
                             <span className="font-bold text-gray-900">SMART 422</span>
                           </div>
                           <div className="flex space-x-2">
@@ -333,7 +328,10 @@ export default function HomePage() {
                       <div className="bg-gradient-to-r from-green-600 to-brown-800 h-1"></div>
                       <div className="p-3 space-y-3">
                         <div className="flex items-center space-x-2">
-                          <div className="w-4 h-4 bg-green-600 rounded"></div>
+                          <div className="w-13 h-12 bg-white rounded">
+                          <img src={"/logoSmart422.jpg"} className="w-full h-full object-contain" />
+
+                          </div>
                           <div className="w-16 h-2 bg-gray-300 rounded"></div>
                         </div>
                         <div className="space-y-2">
@@ -361,7 +359,10 @@ export default function HomePage() {
                       <div className="bg-gradient-to-r from-green-600 to-brown-800 h-1"></div>
                       <div className="p-2 space-y-2">
                         <div className="flex justify-between items-center">
-                          <div className="w-12 h-2 bg-gray-300 rounded"></div>
+                          <div className="w-11 h-10 bg-white rounded">
+                          <img src={"/logoSmart422.jpg"} className="w-full h-full object-contain" />
+
+                          </div>
                           <div className="w-8 h-2 bg-green-400 rounded"></div>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
@@ -404,18 +405,16 @@ export default function HomePage() {
       {/* Features Section */}
       <section className="py-24 px-4 bg-gradient-to-b from-white via-brown-50/30 to-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
+          <div className="text-center mb-10">
             
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Everything You Need for
               <span className="block bg-gradient-to-r from-green-600 to-brown-800 bg-clip-text text-transparent">
-                Modern Golf Management
+                Modern Golf operations, <br></br> Farms and Sports Fields
               </span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              From member management to performance analytics, Smart 422 provides all the tools you need to run a
-              successful golf course.
-            </p>
+            From member management to performance analytics, Smart 422 provides all the tools you need to run successful golf operations, farms, and sports fields.            </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -459,14 +458,13 @@ export default function HomePage() {
             <span className="text-sm font-semibold text-white">🚀 READY TO GET STARTED?</span>
           </div>
 
-          <h2 className="text-5xl md:text-6xl font-bold mb-8 leading-tight">
-            Transform Your Golf Course
-            <span className="block text-brown-200">Into a Smart Operation</span>
+          <h2 className="text-5xl md:text-4xl font-bold mb-8 leading-tight">
+            Transform your golf operations, farms and sports fields
+            <span className="block text-brown-200">Into smart, connected operations.</span>
           </h2>
 
-          <p className="text-xl mb-12 text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Join hundreds of golf courses already using Smart 422 to optimize their operations, increase revenue, and
-            deliver exceptional experiences.
+          <p className="text-lg mb-12 text-white/80 max-w-3xl mx-auto leading-relaxed">
+          Join hundreds of golf players, farmers, and sports field managers already using Smart 422 to optimize their operations, increase revenue, and deliver exceptional experiences.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
@@ -490,7 +488,7 @@ export default function HomePage() {
       <div className="border-b border-gray-800 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-center text-lg font-semibold text-gray-300 mb-6">
-            Trusted by Leading Golf Equipment Partners
+          Preferred by Top Partners
           </h3>
           <div className="relative overflow-hidden">
             <div
@@ -537,14 +535,13 @@ export default function HomePage() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
-                <Flag className="w-6 h-6 text-white" />
+              <div className="w-14 h-13 bg-white rounded-lg flex items-center justify-center">
+              <img src={"/logoSmart422.jpg"} className="text-white" />
               </div>
               <span className="font-bold text-xl text-white">Smart 422</span>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              Revolutionizing golf course management with intelligent tools designed for the modern game. Trusted by
-              over 500+ golf courses worldwide.
+            Revolutionizing golf operations, farm, and sports field management with intelligent tools designed for the modern game. Trusted by over 500 golf players, farmers, and sports field managers worldwide.
             </p>
 
             {/* Contact Information */}

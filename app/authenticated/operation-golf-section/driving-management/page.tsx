@@ -44,6 +44,8 @@ import {
   Award,
   BookOpen,
   X,
+  UserCheck,
+  UserCheck2,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -311,10 +313,15 @@ export default function DrivingRangeManagementPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               
+              
+
               <div>
-                <h1 className="text-2xl font-bold text-emerald-800">Driving Range Management</h1>
-                <p className="text-sm text-emerald-600">Track your practice sessions and improve your game</p>
-              </div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <UserCheck2 className="w-6 h-6 text-green-600"/>
+         Driving Range Management      </h1>
+        <p className="text-gray-600">Track your practice sessions and improve your game</p>
+    </div>
+
             </div>
             <div className="flex items-center space-x-3">
               <Badge className="bg-emerald-100 text-emerald-800">

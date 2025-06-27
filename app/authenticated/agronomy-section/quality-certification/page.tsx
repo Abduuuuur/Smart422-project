@@ -101,17 +101,9 @@ export default function QualityCertificationPage() {
       status: "Expired",
       type: "Wildlife Sanctuary",
     },
+    
     {
       id: 3,
-      zone: "Clubhouse",
-      certifyingBody: "Green Building Council",
-      date: "2024-03-10",
-      expiryDate: "2027-03-10",
-      status: "Valid",
-      type: "LEED Certification",
-    },
-    {
-      id: 4,
       zone: "Water Features",
       certifyingBody: "Water Quality Board",
       date: "2024-02-01",
@@ -120,7 +112,7 @@ export default function QualityCertificationPage() {
       type: "Water Management",
     },
     {
-      id: 5,
+      id: 4,
       zone: "Maintenance Facility",
       certifyingBody: "Safety Standards Board",
       date: "2023-12-05",
@@ -182,7 +174,7 @@ export default function QualityCertificationPage() {
     {
       id: 2,
       name: "Audubon Cooperative Sanctuary Program",
-      description: "Environmental certification for golf courses",
+      description: "Environmental certification for agronomy management",
       link: "https://auduboninternational.org",
       downloadUrl: "audubon_guidelines.pdf",
     },
@@ -195,8 +187,8 @@ export default function QualityCertificationPage() {
     },
     {
       id: 4,
-      name: "GEO Certified Golf Course",
-      description: "Golf Environment Organization sustainability certification",
+      name: "GEO Certified Agronomy management",
+      description: "Agronomy Environment Organization sustainability certification",
       link: "https://golfenvironment.org",
       downloadUrl: "geo_certification_guide.pdf",
     },
@@ -224,16 +216,7 @@ export default function QualityCertificationPage() {
       newStatus: "Expired",
       notes: "Renewal application in progress",
     },
-    {
-      id: 3,
-      zone: "Clubhouse",
-      certification: "LEED Gold",
-      date: "2024-03-10",
-      action: "Achieved",
-      previousStatus: "In Progress",
-      newStatus: "Valid",
-      notes: "First-time certification achieved",
-    },
+    
   ]
 
   const getStatusColor = (status: string) => {
@@ -283,7 +266,7 @@ export default function QualityCertificationPage() {
          <Award className="w-6 h-6 text-green-600"/>
          Quality Certifications
         </h1>
-        <p className="text-gray-600 mt-1">Manage and track your golf course quality certifications and compliance</p>
+        <p className="text-gray-600 mt-1">Manage and track your agronomy quality certifications and compliance.</p>
     </div>
 
 
@@ -481,7 +464,7 @@ export default function QualityCertificationPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="zone">Golf Zone</Label>
+                      <Label htmlFor="zone"> Zone</Label>
                       <Select>
                         <SelectTrigger>
                           <SelectValue placeholder="Select zone" />
@@ -489,7 +472,6 @@ export default function QualityCertificationPage() {
                         <SelectContent>
                           <SelectItem value="main-course">Main Course</SelectItem>
                           <SelectItem value="practice-area">Practice Area</SelectItem>
-                          <SelectItem value="clubhouse">Clubhouse</SelectItem>
                           <SelectItem value="maintenance">Maintenance Facility</SelectItem>
                         </SelectContent>
                       </Select>

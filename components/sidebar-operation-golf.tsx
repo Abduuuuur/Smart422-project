@@ -23,6 +23,7 @@ import {
   Package,
   FileText,
   HelpCircle,
+  ShoppingCart,
 } from "lucide-react"
 
 import {
@@ -39,10 +40,11 @@ import {
 } from "@/components/ui/sidebar"
 import Link from "next/link"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import SportsManagement from "@/app/authenticated/operation-golf-section/sports-management/page"
 
 const Items = [
   {
-    title: "Dashboard",
+    title: "Golf Dashboard",
     url: "/authenticated/operation-golf-section/dashboard",
     icon: BarChart3,
   },
@@ -50,7 +52,7 @@ const Items = [
   {
     title: "Reservation management",
     url: "/authenticated/operation-golf-section/reservation-management",
-    icon: BarChart3,
+    icon: User,
   },
   {
     title: "Membership management",
@@ -70,7 +72,7 @@ const Items = [
   {
     title: "Proshop management",
     url: "/authenticated/operation-golf-section/proshop-management",
-    icon: Users,
+    icon: ShoppingCart,
   },
   {
     title: "Driving management",
@@ -85,7 +87,7 @@ const Items = [
   {
     title: "Sports management",
     url: "/authenticated/operation-golf-section/sports-management",
-    icon: GraduationCap,
+    icon: Star,
   },
   {
     title: "Golf academic & Training module",
@@ -95,7 +97,7 @@ const Items = [
   {
     title: "Payment & Financial",
     url: "/authenticated/operation-golf-section/payment-financial",
-    icon: GraduationCap,
+    icon: DollarSign,
   },
   {
     title: "Help & Support",
@@ -122,11 +124,11 @@ export function AppSidebar() {
           <div className="flex items-center justify-center">
             {/* Full logo when expanded */}
             <div className="group-data-[collapsible=icon]:hidden">
-              <img src="/akdital-logo2.png" alt="smart 422" className="h-10 w-auto" />
-            </div>
+            <Link href="/authenticated/operation-golf-section/dashboard" className="text-sm text-green-600 hover:text-green-700 font-medium">
+            <img src={"/logoSmart422.jpg"} className="text-white h-20" />
+                  </Link>            </div>
             {/* Small logo when collapsed */}
             <div className="hidden group-data-[collapsible=icon]:block">
-              <img src="/akdital-smallll.png?height=32&width=32" alt="Clinic Education" className="h-8 w-8 rounded-lg" />
             </div>
           </div>
         </div>

@@ -223,11 +223,16 @@ export default function MembershipManagementPage() {
         <div className="px-6 container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              
+
               <div>
-                <h1 className="text-2xl font-bold">My Membership</h1>
-                <p className="text-sm ">Manage your membership and benefits</p>
-              </div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <Users className="w-6 h-6 text-green-600"/>
+         My Membership
+        </h1>
+        <p className="text-gray-600">Manage your membership and benefits</p>
+    </div> 
+
+
             </div>
             
           </div>

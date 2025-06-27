@@ -29,6 +29,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 interface TopBarProps {
   title: string
@@ -49,7 +50,7 @@ export default function TopNavbar({ title, onMenuClick, showMenuButton = false }
   const [searchQuery, setSearchQuery] = useState("")
   const [showSearch, setShowSearch] = useState(false)
   const [userName, setUserName] = useState("Guest"); 
-
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -132,7 +133,7 @@ export default function TopNavbar({ title, onMenuClick, showMenuButton = false }
   }
 
   const handleLogoutClick = () => {
-    console.log("Logout user")
+    router.push("/");
   }
 
   const handleSearch = (e: React.FormEvent) => {

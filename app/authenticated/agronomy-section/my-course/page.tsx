@@ -74,9 +74,9 @@ export default function MyCoursePage() {
     location: "Rabat, Maroc",
     holes: "18 Championship Holes",
     established: "1952",
-    greensGrass: "Bentgrass",
-    fairwaysGrass: "Bermuda",
-    roughGrass: "Zoysia",
+    greensGrass: "",
+    fairwaysGrass: "",
+    roughGrass: "",
     courseRating: "74.2 / 142 Slope"
   })
 
@@ -134,7 +134,7 @@ export default function MyCoursePage() {
     { id: "sensors", name: "Sensors Location", icon: Thermometer },
     { id: "irrigation", name: "Irrigation Plans", icon: Droplets },
     { id: "topographic", name: "Topographic Plans", icon: Mountain },
-    { id: "machines", name: "Machine & Carts Tracker", icon: Truck },
+    { id: "machines", name: "Machine Tracker", icon: Truck },
   ]
 
   const sensors = [
@@ -146,10 +146,10 @@ export default function MyCoursePage() {
   ]
 
   const machines = [
-    { id: 1, name: "Mower #1", type: "Greens Mower", status: "Active", location: "Green 4", battery: 78 },
-    { id: 2, name: "Cart #15", type: "Golf Cart", status: "In Use", location: "Hole 8", battery: 65 },
-    { id: 3, name: "Sprayer #2", type: "Fertilizer", status: "Maintenance", location: "Equipment Shed", battery: 0 },
-    { id: 4, name: "Cart #23", type: "Golf Cart", status: "Available", location: "Pro Shop", battery: 95 },
+    { id: 1, name: "Machine 1", type: "Type machine 1", status: "Active", location: "Green 4", battery: 78 },
+    { id: 2, name: "Machine 2", type: "Type machine 2", status: "In Use", location: "Hole 8", battery: 65 },
+    { id: 3, name: "Machine 3", type: "Type machine 3", status: "Maintenance", location: "Equipment Shed", battery: 0 },
+    { id: 4, name: "Machine 4", type: "Type machine 4", status: "Available", location: "Pro Shop", battery: 95 },
   ]
 
   const irrigationZones = [
@@ -175,11 +175,11 @@ export default function MyCoursePage() {
             </div>
             <Card className="shadow-lg border-0 bg-gradient-to-br from-brown-50 to-white">
               <CardContent className="p-8">
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
                   <div className="space-y-6">
                     <div>
-                      <label className="text-xs font-medium text-gray-700">Course Name</label>
-                      <p className="text-2xl font-semibold text-gray-900">Rabat Golf Club</p>
+                      <label className="text-xs font-medium text-gray-700">Field Name</label>
+                      <p className="text-2xl font-semibold text-gray-900">Agronomy field</p>
                     </div>
                     <div>
                       <label className="text-xs font-medium text-gray-700">Total Size</label>
@@ -204,20 +204,7 @@ export default function MyCoursePage() {
                       <p className="text-gray-600">1952</p>
                     </div>
                   </div>
-                  <div className="space-y-6">
-                    <div>
-                      <label className="text-xs font-medium text-gray-700">Grass Type</label>
-                      <div className="space-y-2">
-                        <p className="text-gray-600">Greens: Bentgrass</p>
-                        <p className="text-gray-600">Fairways: Bermuda</p>
-                        <p className="text-gray-600">Rough: Zoysia</p>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="text-xs font-medium text-gray-700">Course Rating</label>
-                      <p className="text-gray-600">74.2 / 142 Slope</p>
-                    </div>
-                  </div>
+                  
                 </div>
                 <div className="mt-8 pt-6 border-t border-gray-200">
                   <Dialog open={editFacilityOpen} onOpenChange={setEditFacilityOpen}>
@@ -659,9 +646,9 @@ export default function MyCoursePage() {
                   <h4 className="text-md font-semibold text-gray-900 mb-6">Recent Analysis Results</h4>
                   <div className="space-y-4">
                     {[
-                      { area: "Green 4", issue: "Brown Patch", severity: "High", date: "Mar 15" },
-                      { area: "Fairway 7", issue: "Grub Damage", severity: "Medium", date: "Mar 12" },
-                      { area: "Tee Box 3", issue: "Dollar Spot", severity: "Low", date: "Mar 10" },
+                      { area: "Zone 1", issue: "Brown Patch", severity: "High", date: "Mar 15" },
+                      { area: "Zone 2", issue: "Grub Damage", severity: "Medium", date: "Mar 12" },
+                      { area: "Zone 3", issue: "Dollar Spot", severity: "Low", date: "Mar 10" },
                     ].map((result, index) => (
                       <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                         <div>
@@ -880,15 +867,7 @@ export default function MyCoursePage() {
                             onChange={(e) => setIrrigationForm({...irrigationForm, zone: e.target.value})}
                           />
                         </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="irrigationArea">Coverage Area</Label>
-                          <Input
-                            id="irrigationArea"
-                            placeholder="e.g., Greens 1-6, Fairways 1-9"
-                            value={irrigationForm.area}
-                            onChange={(e) => setIrrigationForm({...irrigationForm, area: e.target.value})}
-                          />
-                        </div>
+                        
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
@@ -979,7 +958,6 @@ export default function MyCoursePage() {
                     <thead>
                       <tr className="border-b-2 border-gray-200">
                         <th className="text-left py-4 font-semibold text-gray-700">Zone</th>
-                        <th className="text-left py-4 font-semibold text-gray-700">Area</th>
                         <th className="text-left py-4 font-semibold text-gray-700">Schedule</th>
                         <th className="text-left py-4 font-semibold text-gray-700">Duration</th>
                         <th className="text-left py-4 font-semibold text-gray-700">Status</th>
@@ -993,7 +971,6 @@ export default function MyCoursePage() {
                           className="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-200"
                         >
                           <td className="py-4 font-medium text-gray-900">{zone.zone}</td>
-                          <td className="py-4 text-gray-600">{zone.area}</td>
                           <td className="py-4 text-gray-600">{zone.schedule}</td>
                           <td className="py-4 text-gray-600">{zone.duration}</td>
                           <td className="py-4">
@@ -1147,7 +1124,7 @@ export default function MyCoursePage() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-gray-900">Machine & Carts Tracker</h2>
+              <h2 className="text-lg font-bold text-gray-900">Machine Tracker</h2>
               <div className="flex items-center space-x-4">
                 <Button variant="outline">
                   <RotateCcw className="w-4 h-4 mr-2" />

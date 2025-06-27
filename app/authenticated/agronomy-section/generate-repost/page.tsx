@@ -247,7 +247,7 @@ export default function GenerateReportsPage() {
          <Award className="w-6 h-6 text-green-600"/>
          Generate Reports
         </h1>
-        <p className="text-gray-600 mt-1">Create comprehensive reports for your golf course operations and analysis</p>
+        <p className="text-gray-600 mt-1">Generate detailed reports for your agronomy activities and insights.</p>
     </div>
 
       {/* Summary Cards */}

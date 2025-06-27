@@ -131,7 +131,7 @@ export default function AgronomyUniversityPage() {
   const formations = [
     {
       id: 1,
-      title: "Advanced Turf Management",
+      title: "Advanced agronomy Management",
       trainer: "Dr. Sara alaoui",
       duration: "8 weeks",
       status: "Ongoing",
@@ -139,8 +139,8 @@ export default function AgronomyUniversityPage() {
       startDate: "2024-01-15",
       endDate: "2024-03-15",
       participants: 24,
-      materials: "advanced_turf_management.pdf",
-      description: "Comprehensive course covering advanced techniques in turf grass management and maintenance.",
+      materials: "advanced_agronomy_management.pdf",
+      description: "Comprehensive course covering advanced techniques in agronomy management.",
     },
     {
       id: 2,
@@ -153,7 +153,7 @@ export default function AgronomyUniversityPage() {
       endDate: "2023-12-20",
       participants: 18,
       materials: "sustainable_design.pdf",
-      description: "Learn eco-friendly approaches to golf course design and environmental stewardship.",
+      description: "Learn eco-friendly practices in turf care, soil management, and sustainable resource use to support environmentally responsible golf course maintenance..",
     },
     {
       id: 3,
@@ -166,7 +166,7 @@ export default function AgronomyUniversityPage() {
       endDate: "2024-03-15",
       participants: 0,
       materials: "ipm_course_outline.pdf",
-      description: "Comprehensive IPM strategies for golf course pest control and prevention.",
+      description: "Comprehensive IPM strategies for agronomic pest control and prevention.",
     },
   ]
 
@@ -485,7 +485,7 @@ export default function AgronomyUniversityPage() {
             <GraduationCap className="h-8 w-8 mr-3 text-green-600" />
             Agronomy University
           </h1>
-          <p className="text-gray-600">Advanced education and training for golf course management professionals</p>
+          <p className="text-gray-600">Empowering agronomy professionals with cutting-edge education and training</p>
         </div>
       </div>
 
@@ -965,7 +965,7 @@ export default function AgronomyUniversityPage() {
                 <Label htmlFor="formation-title">Formation Title *</Label>
                 <Input
                   id="formation-title"
-                  placeholder="e.g., Advanced Turf Management"
+                  placeholder="e.g., Advanced agronomy Management"
                   value={formationForm.title}
                   onChange={(e) => setFormationForm({ ...formationForm, title: e.target.value })}
                 />

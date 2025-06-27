@@ -257,11 +257,16 @@ export default function GolfAcademicTraining() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-emerald-100 rounded-lg">
-                <GraduationCap className="w-6 h-6 text-emerald-600" />
-              </div>
-              <h1 className="text-2xl font-bold text-gray-900">Golf Academic & Training Module</h1>
-            </div>
+              
+
+            <div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <GraduationCap className="w-6 h-6 text-green-600"/>
+         Golf Academic & Training Modulet
+        </h1>
+    </div> 
+                </div>
+
           </div>
         </div>
       </div>

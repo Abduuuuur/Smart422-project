@@ -40,6 +40,7 @@ import {
   AlertCircle,
   PieChart,
   BarChart3,
+  DollarSign,
 } from "lucide-react"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
@@ -68,7 +69,7 @@ const budgetOverview = {
 const purchaseRequests = [
   {
     id: 1,
-    itemName: "Tondeuse Toro Groundsmaster 4000",
+    itemName: "Machine 1",
     quantity: 1,
     category: "Machinery",
     priority: "High",
@@ -83,7 +84,7 @@ const purchaseRequests = [
   },
   {
     id: 2,
-    itemName: "Fertilisant NPK 20-10-10",
+    itemName: "Machine 1",
     quantity: 50,
     category: "Consumables",
     priority: "Medium",
@@ -98,7 +99,7 @@ const purchaseRequests = [
   },
   {
     id: 3,
-    itemName: "Pièces détachées tracteur",
+    itemName: "Machine 1",
     quantity: 1,
     category: "Maintenance",
     priority: "High",
@@ -164,15 +165,15 @@ export default function AchatSuiviBudgetPage() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "Pending":
-        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">En Attente</Badge>
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">On hold</Badge>
       case "Approved":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Approuvé</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Approved</Badge>
       case "Refused":
-        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Refusé</Badge>
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Denied</Badge>
       case "In Progress":
-        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">En Cours</Badge>
+        return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">In progress</Badge>
       case "Delivered":
-        return <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-200">Livré</Badge>
+        return <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-200">Delivered</Badge>
       default:
         return <Badge>{status}</Badge>
     }
@@ -183,9 +184,9 @@ export default function AchatSuiviBudgetPage() {
       case "High":
         return <Badge className="bg-red-100 text-red-800 hover:bg-red-200">Haute</Badge>
       case "Medium":
-        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">Moyenne</Badge>
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">Average</Badge>
       case "Low":
-        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Basse</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-200">Low</Badge>
       default:
         return <Badge>{priority}</Badge>
     }
@@ -212,9 +213,9 @@ export default function AchatSuiviBudgetPage() {
             <div>
               <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
                 <ShoppingCart className="w-6 h-6 text-purple-600" />
-                Achat & Suivi & Budget
+                Purchase & Follow & Budget
               </h1>
-              <p className="text-gray-600 mt-1">Gestion des achats, suivi des commandes et contrôle budgétaire</p>
+              <p className="text-gray-600 mt-1">Purchasing management, order tracking and budget control</p>
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="sm">
@@ -225,25 +226,25 @@ export default function AchatSuiviBudgetPage() {
                 <DialogTrigger asChild>
                   <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
                     <Plus className="w-4 h-4 mr-2" />
-                    Nouvelle Demande
+                    New request
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-2xl">
                   <DialogHeader>
-                    <DialogTitle>Créer une Demande d'Achat</DialogTitle>
-                    <DialogDescription>Remplissez le formulaire pour soumettre une nouvelle demande</DialogDescription>
+                    <DialogTitle>Create a Purchase Request</DialogTitle>
+                    <DialogDescription>Complete the form to submit a new request</DialogDescription>
                   </DialogHeader>
                   <div className="grid grid-cols-2 gap-4 py-4">
                     <div className="space-y-2">
-                      <Label htmlFor="itemName">Nom de l'Article</Label>
+                      <Label htmlFor="itemName">Article Name</Label>
                       <Input id="itemName" placeholder="Ex: Tondeuse Toro..." />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="quantity">Quantité</Label>
+                      <Label htmlFor="quantity">Quantity</Label>
                       <Input id="quantity" type="number" placeholder="1" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="category">Catégorie</Label>
+                      <Label htmlFor="category">Category</Label>
                       <Select>
                         <SelectTrigger>
                           <SelectValue placeholder="Sélectionner" />
@@ -258,32 +259,32 @@ export default function AchatSuiviBudgetPage() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="priority">Priorité</Label>
+                      <Label htmlFor="priority">Priority</Label>
                       <Select>
                         <SelectTrigger>
                           <SelectValue placeholder="Sélectionner" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="high">Haute</SelectItem>
-                          <SelectItem value="medium">Moyenne</SelectItem>
-                          <SelectItem value="low">Basse</SelectItem>
+                          <SelectItem value="high">High</SelectItem>
+                          <SelectItem value="medium">Average</SelectItem>
+                          <SelectItem value="low">Low</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="estimatedCost">Coût Estimé (DH)</Label>
+                      <Label htmlFor="estimatedCost">Estimated Cost (DH)</Label>
                       <Input id="estimatedCost" type="number" placeholder="0" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="supplier">Fournisseur</Label>
-                      <Input id="supplier" placeholder="Nom du fournisseur" />
+                      <Label htmlFor="supplier">Supplier</Label>
+                      <Input id="supplier" placeholder="Supplier name" />
                     </div>
                     <div className="col-span-2 space-y-2">
-                      <Label htmlFor="reason">Raison de la Demande</Label>
-                      <Textarea id="reason" placeholder="Expliquez pourquoi cet achat est nécessaire..." />
+                      <Label htmlFor="reason">Reason for Request</Label>
+                      <Textarea id="reason" placeholder="Explain why this purchase is necessary..." />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="neededBy">Date Limite</Label>
+                      <Label htmlFor="neededBy">Deadline</Label>
                       <Popover>
                         <PopoverTrigger asChild>
                           <Button
@@ -294,7 +295,7 @@ export default function AchatSuiviBudgetPage() {
                             )}
                           >
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {date ? format(date, "PPP") : <span>Sélectionner une date</span>}
+                            {date ? format(date, "PPP") : <span>Select a date</span>}
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0">
@@ -303,19 +304,19 @@ export default function AchatSuiviBudgetPage() {
                       </Popover>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="file">Devis/Spécifications</Label>
+                      <Label htmlFor="file">Quote/Specifications</Label>
                       <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
                         <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                        <p className="text-sm text-gray-600">Glissez un fichier ou cliquez pour parcourir</p>
+                        <p className="text-sm text-gray-600">Drag a file or click to browse</p>
                       </div>
                     </div>
                   </div>
                   <div className="flex justify-end gap-3">
                     <Button variant="outline" onClick={() => setIsNewRequestOpen(false)}>
-                      Annuler
+                      Cancel
                     </Button>
                     <Button className="bg-purple-600 hover:bg-purple-700" onClick={() => setIsNewRequestOpen(false)}>
-                      Soumettre la Demande
+                    Submit the Request
                     </Button>
                   </div>
                 </DialogContent>
@@ -330,33 +331,33 @@ export default function AchatSuiviBudgetPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-purple-700">Budget Total</CardTitle>
+              <CardTitle className="text-sm font-medium text-purple-700">Total Budget</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-purple-900">{budgetOverview.totalBudget.toLocaleString()}DH</div>
               <p className="text-xs text-purple-600 flex items-center gap-1">
                 <Euro className="w-3 h-3" />
-                Année 2024
+                Year 2024
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-blue-700">Budget Utilisé</CardTitle>
+              <CardTitle className="text-sm font-medium text-blue-700">Budget Used</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-blue-900">{budgetOverview.usedBudget.toLocaleString()}DH</div>
               <p className="text-xs text-blue-600 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" />
-                {budgetUsagePercentage.toFixed(1)}% utilisé
+                {budgetUsagePercentage.toFixed(1)}% used
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-green-200 bg-gradient-to-br from-green-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-green-700">Budget Restant</CardTitle>
+              <CardTitle className="text-sm font-medium text-green-700">Remaining Budget</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-green-900">
@@ -364,21 +365,21 @@ export default function AchatSuiviBudgetPage() {
               </div>
               <p className="text-xs text-green-600 flex items-center gap-1">
                 <TrendingDown className="w-3 h-3" />
-                {(100 - budgetUsagePercentage).toFixed(1)}% disponible
+                {(100 - budgetUsagePercentage).toFixed(1)}% Available
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-white">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-orange-700">Demandes en Cours</CardTitle>
+              <CardTitle className="text-sm font-medium text-orange-700">Current Requests</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-orange-900">
                 {purchaseRequests.filter((r) => r.status === "Pending" || r.status === "In Progress").length}
               </div>
               <p className="text-xs text-orange-600 flex items-center gap-1">
-                <Package className="w-3 h-3" />À traiter
+                <Package className="w-3 h-3" />To be processed
               </p>
             </CardContent>
           </Card>
@@ -389,14 +390,14 @@ export default function AchatSuiviBudgetPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-purple-600" />
-              Utilisation du Budget
+              Use of the Budget
             </CardTitle>
-            <CardDescription>Progression de l'utilisation budgétaire par rapport à l'allocation totale</CardDescription>
+            <CardDescription>Progression of budget utilization compared to total allocation</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between text-sm">
-                <span>Progression</span>
+                <span>Progress</span>
                 <span className="font-medium">{budgetUsagePercentage.toFixed(1)}%</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-4">
@@ -416,7 +417,7 @@ export default function AchatSuiviBudgetPage() {
                   <div key={category.category} className="text-center p-3 border rounded-lg">
                     <div className="font-medium text-gray-900">{category.category}</div>
                     <div className="text-lg font-bold text-purple-600">{category.amount.toLocaleString()}DH</div>
-                    <div className="text-xs text-gray-500">{category.percentage}% du total</div>
+                    <div className="text-xs text-gray-500">{category.percentage}% of the total</div>
                   </div>
                 ))}
               </div>
@@ -429,19 +430,19 @@ export default function AchatSuiviBudgetPage() {
           <TabsList className="grid w-full grid-cols-4 bg-purple-50 border border-purple-200">
             <TabsTrigger value="requests" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
               <ShoppingCart className="w-4 h-4 mr-2" />
-              Demandes
+              Requests
             </TabsTrigger>
             <TabsTrigger value="tracking" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
               <Truck className="w-4 h-4 mr-2" />
-              Suivi
+              Follow
             </TabsTrigger>
             <TabsTrigger value="budget" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
-              <Euro className="w-4 h-4 mr-2" />
+              <DollarSign className="w-4 h-4 mr-2" />
               Budget
             </TabsTrigger>
             <TabsTrigger value="history" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
               <FileText className="w-4 h-4 mr-2" />
-              Historique
+              History
             </TabsTrigger>
           </TabsList>
 
@@ -453,9 +454,9 @@ export default function AchatSuiviBudgetPage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <ShoppingCart className="w-5 h-5 text-purple-600" />
-                      Demandes d'Achat
+                      Purchase Requests
                     </CardTitle>
-                    <CardDescription>Gérer toutes les demandes d'achat et leur statut</CardDescription>
+                    <CardDescription>Manage all purchase requests and their status</CardDescription>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -472,7 +473,7 @@ export default function AchatSuiviBudgetPage() {
                         <SelectValue placeholder="Catégorie" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Toutes</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
                         <SelectItem value="Machinery">Machinery</SelectItem>
                         <SelectItem value="Maintenance">Maintenance</SelectItem>
                         <SelectItem value="Consumables">Consumables</SelectItem>
@@ -485,12 +486,12 @@ export default function AchatSuiviBudgetPage() {
                         <SelectValue placeholder="Statut" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tous</SelectItem>
-                        <SelectItem value="Pending">En Attente</SelectItem>
-                        <SelectItem value="Approved">Approuvé</SelectItem>
-                        <SelectItem value="Refused">Refusé</SelectItem>
-                        <SelectItem value="In Progress">En Cours</SelectItem>
-                        <SelectItem value="Delivered">Livré</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
+                        <SelectItem value="Pending">On hold</SelectItem>
+                        <SelectItem value="Approved">Approuved</SelectItem>
+                        <SelectItem value="Refused">Refused</SelectItem>
+                        <SelectItem value="In Progress">In progress</SelectItem>
+                        <SelectItem value="Delivered">delivered</SelectItem>
                       </SelectContent>
                     </Select>
                     <Select value={selectedPriority} onValueChange={setSelectedPriority}>
@@ -498,10 +499,10 @@ export default function AchatSuiviBudgetPage() {
                         <SelectValue placeholder="Priorité" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Toutes</SelectItem>
-                        <SelectItem value="High">Haute</SelectItem>
-                        <SelectItem value="Medium">Moyenne</SelectItem>
-                        <SelectItem value="Low">Basse</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
+                        <SelectItem value="High">High</SelectItem>
+                        <SelectItem value="Medium">Average</SelectItem>
+                        <SelectItem value="Low">Low</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -512,13 +513,13 @@ export default function AchatSuiviBudgetPage() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Article</TableHead>
-                      <TableHead>Demandeur</TableHead>
-                      <TableHead>Catégorie</TableHead>
-                      <TableHead>Priorité</TableHead>
-                      <TableHead>Coût Estimé</TableHead>
-                      <TableHead>Fournisseur</TableHead>
-                      <TableHead>Date Limite</TableHead>
-                      <TableHead>Statut</TableHead>
+                      <TableHead>Applicant</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead>Priority</TableHead>
+                      <TableHead>Estimated Cost</TableHead>
+                      <TableHead>Supplier</TableHead>
+                      <TableHead>Deadline</TableHead>
+                      <TableHead>Status</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -572,9 +573,9 @@ export default function AchatSuiviBudgetPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Truck className="w-5 h-5 text-purple-600" />
-                  Suivi des Livraisons
+                  Delivery Tracking
                 </CardTitle>
-                <CardDescription>Suivre le statut des commandes et livraisons</CardDescription>
+                <CardDescription>Track the status of orders and deliveries</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -586,22 +587,22 @@ export default function AchatSuiviBudgetPage() {
                           <div>
                             <div className="font-medium">{request.itemName}</div>
                             <div className="text-sm text-gray-500">
-                              {request.supplier} • Commandé le {request.dateRequested}
+                              {request.supplier} • Ordered on {request.dateRequested}
                             </div>
                           </div>
                           {getStatusBadge(request.status)}
                         </div>
                         <div className="grid grid-cols-3 gap-4 text-sm">
                           <div>
-                            <div className="text-gray-500">Coût</div>
+                            <div className="text-gray-500">Cost</div>
                             <div className="font-medium">{request.estimatedCost.toLocaleString()}DH</div>
                           </div>
                           <div>
-                            <div className="text-gray-500">Livraison Prévue</div>
+                            <div className="text-gray-500">Expected Delivery</div>
                             <div className="font-medium">{request.expectedDelivery}</div>
                           </div>
                           <div>
-                            <div className="text-gray-500">Demandeur</div>
+                            <div className="text-gray-500">Applicant</div>
                             <div className="font-medium">{request.requester}</div>
                           </div>
                         </div>
@@ -610,11 +611,11 @@ export default function AchatSuiviBudgetPage() {
                             <div className="flex items-center gap-2">
                               <Button size="sm" variant="outline">
                                 <Upload className="w-4 h-4 mr-2" />
-                                Ajouter Facture
+                                Add Invoice
                               </Button>
                               <Button size="sm" className="bg-green-600 hover:bg-green-700">
                                 <Check className="w-4 h-4 mr-2" />
-                                Marquer comme Livré
+                                Mark as Delivered
                               </Button>
                             </div>
                           </div>
@@ -633,9 +634,9 @@ export default function AchatSuiviBudgetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <PieChart className="w-5 h-5 text-purple-600" />
-                    Répartition par Catégorie
+                    Distribution by Category
                   </CardTitle>
-                  <CardDescription>Distribution du budget par département</CardDescription>
+                  <CardDescription>Budget distribution by department</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -663,9 +664,9 @@ export default function AchatSuiviBudgetPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="w-5 h-5 text-purple-600" />
-                    Dépenses Mensuelles
+                    Monthly Expenses
                   </CardTitle>
-                  <CardDescription>Évolution des dépenses sur 6 mois</CardDescription>
+                  <CardDescription>Evolution of expenses over 6 months</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -697,24 +698,24 @@ export default function AchatSuiviBudgetPage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <FileText className="w-5 h-5 text-purple-600" />
-                      Historique Budgétaire
+                      Budget History
                     </CardTitle>
-                    <CardDescription>Allocation vs utilisation par catégorie</CardDescription>
+                    <CardDescription>Allocation vs usage by category</CardDescription>
                   </div>
                   <div className="flex items-center gap-3">
                     <Select>
                       <SelectTrigger className="w-32">
-                        <SelectValue placeholder="Mois" />
+                        <SelectValue placeholder="Month" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="january">Janvier</SelectItem>
-                        <SelectItem value="february">Février</SelectItem>
+                        <SelectItem value="january">January</SelectItem>
+                        <SelectItem value="february">February</SelectItem>
                         <SelectItem value="march">Mars</SelectItem>
                       </SelectContent>
                     </Select>
                     <Select>
                       <SelectTrigger className="w-32">
-                        <SelectValue placeholder="Année" />
+                        <SelectValue placeholder="Year" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="2024">2024</SelectItem>
@@ -728,12 +729,12 @@ export default function AchatSuiviBudgetPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Catégorie</TableHead>
-                      <TableHead>Budget Alloué</TableHead>
-                      <TableHead>Budget Utilisé</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead>Allocated Budget</TableHead>
+                      <TableHead>Budget Used</TableHead>
                       <TableHead>Variance</TableHead>
-                      <TableHead>% Utilisation</TableHead>
-                      <TableHead>Statut</TableHead>
+                      <TableHead>% Use</TableHead>
+                      <TableHead>Status</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -761,7 +762,7 @@ export default function AchatSuiviBudgetPage() {
                           <TableCell>{utilizationPercentage.toFixed(1)}%</TableCell>
                           <TableCell>
                             {utilizationPercentage > 90 ? (
-                              <Badge className="bg-red-100 text-red-800">Critique</Badge>
+                              <Badge className="bg-red-100 text-red-800">Critical</Badge>
                             ) : utilizationPercentage > 75 ? (
                               <Badge className="bg-yellow-100 text-yellow-800">Attention</Badge>
                             ) : (
@@ -781,39 +782,39 @@ export default function AchatSuiviBudgetPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-orange-600" />
-                  Alertes Budgétaires
+                  Budget Alerts
                 </CardTitle>
-                <CardDescription>Notifications importantes concernant le budget</CardDescription>
+                <CardDescription>Important Budget Notifications</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
                     <div className="flex items-center gap-2 text-red-800 font-medium mb-1">
                       <AlertCircle className="w-4 h-4" />
-                      Budget Machinery critique
+                      Budget Machinery Review
                     </div>
                     <div className="text-sm text-red-700">
-                      70% du budget annuel déjà utilisé. Attention aux prochains achats.
+                    70% of the annual budget has already been used. Be careful with your future purchases.
                     </div>
                   </div>
 
                   <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <div className="flex items-center gap-2 text-yellow-800 font-medium mb-1">
                       <AlertCircle className="w-4 h-4" />
-                      Demandes en attente
+                      Pending requests
                     </div>
                     <div className="text-sm text-yellow-700">
-                      3 demandes d'achat en attente d'approbation pour un total de DH1,250.
+                    3 purchase requests awaiting approval for a total of DH1,250.
                     </div>
                   </div>
 
                   <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                     <div className="flex items-center gap-2 text-blue-800 font-medium mb-1">
                       <AlertCircle className="w-4 h-4" />
-                      Économies réalisées
+                      Savings made
                     </div>
                     <div className="text-sm text-blue-700">
-                      4,000DH d'économies réalisées ce mois grâce à la négociation fournisseurs.
+                    4,000DH of savings made this month thanks to supplier negotiations.
                     </div>
                   </div>
                 </div>

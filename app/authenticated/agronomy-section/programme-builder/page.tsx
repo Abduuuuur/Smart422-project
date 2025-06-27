@@ -653,16 +653,7 @@ export default function ProgrammeBuilderPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="grass-type">Grass Type</Label>
-                      <select className="w-full h-9 px-3 border border-gray-200 rounded-md">
-                        <option>Bermuda</option>
-                        <option>Bentgrass</option>
-                        <option>Zoysia</option>
-                        <option>Fescue</option>
-                        <option>Mixed</option>
-                      </select>
-                    </div>
+                    
 
                     <div className="space-y-2">
                       <Label htmlFor="soil-ph">Current Soil pH (if known)</Label>

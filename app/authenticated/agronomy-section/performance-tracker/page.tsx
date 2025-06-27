@@ -33,7 +33,7 @@ export default function PerformancePage() {
   // Summary data
   const summaryData = [
     {
-      title: "Aesthetic Rating",
+      title: "Rating",
       value: "4.2",
       unit: "/5.0",
       icon: Star,
@@ -69,12 +69,12 @@ export default function PerformancePage() {
 
   // Aesthetic data
   const aestheticData = [
-    { zone: "Green 1", score: 4.5, stars: "★★★★★", comments: "Excellent condition, vibrant color" },
-    { zone: "Fairway 3", score: 4.2, stars: "★★★★☆", comments: "Good overall, minor brown spots" },
-    { zone: "Tee Box 7", score: 3.8, stars: "★★★★☆", comments: "Needs overseeding in corners" },
-    { zone: "Green 12", score: 4.7, stars: "★★★★★", comments: "Perfect putting surface" },
-    { zone: "Rough Area 5", score: 3.5, stars: "★★★☆☆", comments: "Uneven growth, requires attention" },
-    { zone: "Practice Green", score: 4.3, stars: "★★★★☆", comments: "Well maintained, consistent roll" },
+    { zone: "Zone 1", score: 4.5, stars: "★★★★★", comments: "Excellent condition, vibrant color" },
+    { zone: "Zone 2", score: 4.2, stars: "★★★★☆", comments: "Good overall, minor brown spots" },
+    { zone: "Zone 3", score: 3.8, stars: "★★★★☆", comments: "Needs overseeding in corners" },
+    { zone: "Zone 4", score: 4.7, stars: "★★★★★", comments: "Perfect putting surface" },
+    { zone: "Zone 5", score: 3.5, stars: "★★★☆☆", comments: "Uneven growth, requires attention" },
+    { zone: "Zone 6", score: 4.3, stars: "★★★★☆", comments: "Well maintained, consistent roll" },
   ]
 
   // Sustainability data
@@ -88,35 +88,16 @@ export default function PerformancePage() {
   ]
 
   // Playability data
-  const playabilityData = [
-    { hole: 1, status: "Excellent", condition: "Perfect", observations: "Ideal playing conditions" },
-    { hole: 2, status: "Good", condition: "Minor Issues", observations: "Small divot on fairway" },
-    { hole: 3, status: "Excellent", condition: "Perfect", observations: "Recently maintained" },
-    { hole: 4, status: "Fair", condition: "Needs Attention", observations: "Bunker sand needs replacement" },
-    { hole: 5, status: "Good", condition: "Minor Issues", observations: "Tee markers need adjustment" },
-    { hole: 6, status: "Excellent", condition: "Perfect", observations: "Outstanding green condition" },
-    { hole: 7, status: "Good", condition: "Minor Issues", observations: "Fairway edges need trimming" },
-    { hole: 8, status: "Excellent", condition: "Perfect", observations: "Pristine conditions throughout" },
-    { hole: 9, status: "Fair", condition: "Needs Attention", observations: "Water hazard maintenance required" },
-    { hole: 10, status: "Good", condition: "Minor Issues", observations: "Cart path repair needed" },
-    { hole: 11, status: "Excellent", condition: "Perfect", observations: "Exceptional green speed" },
-    { hole: 12, status: "Good", condition: "Minor Issues", observations: "Tee box leveling required" },
-    { hole: 13, status: "Excellent", condition: "Perfect", observations: "Tournament ready condition" },
-    { hole: 14, status: "Fair", condition: "Needs Attention", observations: "Drainage issues after rain" },
-    { hole: 15, status: "Good", condition: "Minor Issues", observations: "Pin placement optimization needed" },
-    { hole: 16, status: "Excellent", condition: "Perfect", observations: "Signature hole in perfect shape" },
-    { hole: 17, status: "Good", condition: "Minor Issues", observations: "Rough areas need attention" },
-    { hole: 18, status: "Excellent", condition: "Perfect", observations: "Finishing hole in excellent condition" },
-  ]
+
 
   // Budget data
   const budgetData = [
-    { category: "Maintenance", allocated: "15,000 DH", used: "12,500DH", remaining: "2,500 DH", percentage: 83 },
-    { category: "Equipment", allocated: "8,000 DH", used: "7,200 DH", remaining: "800 DH", percentage: 90 },
-    { category: "Supplies", allocated: "5,000 DH", used: "3,800 DH", remaining: "1,200 DH", percentage: 76 },
-    { category: "Labor", allocated: "20,000 DH", used: "18,500 DH", remaining: "1,500 DH", percentage: 93 },
-    { category: "Utilities", allocated: "6,000 DH", used: "5,100 DH", remaining: "900 DH", percentage: 85 },
-    { category: "Emergency", allocated: "3,000 DH", used: "500 DH", remaining: "2,500 DH", percentage: 17 },
+    { category: "Maintenance", allocated: "$15,000", used: "$12,500", remaining: "$2,500", percentage: 83 },
+    { category: "Equipment", allocated: "$8,000", used: "$7,200", remaining: "$800", percentage: 90 },
+    { category: "Supplies", allocated: "$5,000", used: "$3,800", remaining: "$1,200", percentage: 76 },
+    { category: "Labor", allocated: "$20,000", used: "$18,500", remaining: "$1,500", percentage: 93 },
+    { category: "Utilities", allocated: "$6,000", used: "$5,100", remaining: "$900", percentage: 85 },
+    { category: "Emergency", allocated: "$3,000", used: "$500", remaining: "$2,500", percentage: 17 },
   ]
 
   // Risk management data
@@ -189,7 +170,7 @@ export default function PerformancePage() {
          <TrendingUp className="w-6 h-6 text-green-600"/>
                 Performance Tracker
         </h1>
-        <p className="text-gray-600 mt-1">Monitor and analyze your golf course performance across key metrics</p>
+        <p className="text-gray-600 mt-1">Monitor and analyze your agronomy management performance across key metrics.</p>
     </div>
 
       {/* Summary Cards */}
@@ -199,12 +180,12 @@ export default function PerformancePage() {
           return (
             <Card
               key={index}
-              className={`hover:shadow-lg transition-all duration-300 hover:-translate-y-1 DH{item.borderColor} border-2`}
+              className={`hover:shadow-lg transition-all duration-300 hover:-translate-y-1 ${item.borderColor} border-2`}
             >
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium text-gray-600">{item.title}</CardTitle>
-                <div className={`p-2 rounded-lg {item.bgColor}DH`}>
-                  <IconComponent className={`h-5 w-5 {item.color}DH`} />
+                <div className={`p-2 rounded-lg ${item.bgColor}`}>
+                  <IconComponent className={`h-5 w-5 ${item.color}`} />
                 </div>
               </CardHeader>
               <CardContent>
@@ -244,19 +225,16 @@ export default function PerformancePage() {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="esthetique" className="flex items-center gap-2">
                 <Star className="h-4 w-4" />
-                <span className="hidden sm:inline">Esthétique</span>
+                <span className="hidden sm:inline">Maintenance</span>
               </TabsTrigger>
               <TabsTrigger value="durabilite" className="flex items-center gap-2">
                 <Leaf className="h-4 w-4" />
-                <span className="hidden sm:inline">Durabilité</span>
+                <span className="hidden sm:inline">Sustainability</span>
               </TabsTrigger>
-              <TabsTrigger value="jouabilite" className="flex items-center gap-2">
-                <Target className="h-4 w-4" />
-                <span className="hidden sm:inline">Jouabilité</span>
-              </TabsTrigger>
+              
               <TabsTrigger value="budget" className="flex items-center gap-2">
                 <DollarSign className="h-4 w-4" />
                 <span className="hidden sm:inline">Budget</span>
@@ -272,8 +250,8 @@ export default function PerformancePage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Golf Zone</TableHead>
-                      <TableHead>Aesthetic Score</TableHead>
+                      <TableHead>Zone</TableHead>
+                      <TableHead>Score</TableHead>
                       <TableHead>Comments</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -312,14 +290,14 @@ export default function PerformancePage() {
                           <div className="flex items-center space-x-2">
                             <div className="w-16 bg-gray-200 rounded-full h-2">
                               <div
-                                className={`h-2 rounded-full transition-all duration-500 DH{
+                                className={`h-2 rounded-full transition-all duration-500 ${
                                   item.percentage > 85
                                     ? "bg-red-500"
                                     : item.percentage > 70
                                       ? "bg-yellow-500"
                                       : "bg-green-500"
-                                }DH`}
-                                style={{ width: `DH{item.percentage}%` }}
+                                }`}
+                                style={{ width: `${item.percentage}%` }}
                               ></div>
                             </div>
                             <span className="text-sm font-medium">{item.percentage}%</span>
@@ -337,35 +315,7 @@ export default function PerformancePage() {
               </div>
             </TabsContent>
 
-            <TabsContent value="jouabilite" className="space-y-4">
-              <div className="rounded-md border">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Hole Number</TableHead>
-                      <TableHead>Playability Status</TableHead>
-                      <TableHead>Condition</TableHead>
-                      <TableHead>Observations</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {playabilityData.map((item, index) => (
-                      <TableRow key={index} className="hover:bg-gray-50 transition-colors">
-                        <TableCell className="font-medium">Hole {item.hole}</TableCell>
-                        <TableCell>
-                          <Badge variant="secondary" className={getStatusColor(item.status)}>
-                            {item.status}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>{item.condition}</TableCell>
-                        <TableCell className="text-gray-600">{item.observations}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </TabsContent>
-
+            
             <TabsContent value="budget" className="space-y-4">
               <div className="rounded-md border">
                 <Table>
@@ -389,14 +339,14 @@ export default function PerformancePage() {
                           <div className="flex items-center space-x-2">
                             <div className="w-16 bg-gray-200 rounded-full h-2">
                               <div
-                                className={`h-2 rounded-full transition-all duration-500 DH{
+                                className={`h-2 rounded-full transition-all duration-500 ${
                                   item.percentage > 90
                                     ? "bg-red-500"
                                     : item.percentage > 75
                                       ? "bg-yellow-500"
                                       : "bg-green-500"
                                 }`}
-                                style={{ width: `DH{item.percentage}%` }}
+                                style={{ width: `${item.percentage}%` }}
                               ></div>
                             </div>
                             <span className="text-sm font-medium">{item.percentage}%</span>

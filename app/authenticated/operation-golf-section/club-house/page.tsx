@@ -40,6 +40,8 @@ import {
   Sparkles,
   Coffee,
   Dumbbell,
+  UserCheck2,
+  Package,
 } from "lucide-react"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
@@ -224,13 +226,16 @@ export default function ClubhouseManagement() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl flex items-center justify-center">
-                <Home className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">Club House Management</h1>
-                <p className="text-sm text-gray-600">Smart hospitality at your fingertips</p>
-              </div>
+              
+            <div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <Package className="w-6 h-6 text-green-600"/>
+         Club House Management
+      </h1>
+        <p className="text-gray-600">Smart hospitality at your fingertips
+
+</p>
+    </div>
             </div>
             <div className="flex items-center space-x-2">
               <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">

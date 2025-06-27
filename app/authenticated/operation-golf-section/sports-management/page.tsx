@@ -86,7 +86,6 @@ const availableSports = [
     peakHours: "6:00 AM - 9:00 AM, 7:00 PM - 9:00 PM",
     nextAvailable: "Available Now",
   },
-  
   {
     id: 4,
     name: "Basketball",
@@ -241,13 +240,21 @@ export default function SportsManagement() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-emerald-100 rounded-lg">
-                <Activity className="h-6 w-6 text-emerald-600" />
-              </div>
+              
+              
+
               <div>
-                <h1 className="text-xl font-bold text-gray-900">Sports Management</h1>
-                <p className="text-sm text-gray-600">Manage your athletic activities and bookings</p>
-              </div>
+        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+         <Star className="w-6 h-6 text-green-600"/>
+         Sports Management
+      </h1>
+        <p className="text-gray-600">Manage your athletic activities and bookings
+
+</p>
+    </div>
+
+
+
             </div>
             <div className="flex items-center space-x-2">
               <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
