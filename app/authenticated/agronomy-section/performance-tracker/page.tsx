@@ -92,12 +92,12 @@ export default function PerformancePage() {
 
   // Budget data
   const budgetData = [
-    { category: "Maintenance", allocated: "$15,000", used: "$12,500", remaining: "$2,500", percentage: 83 },
-    { category: "Equipment", allocated: "$8,000", used: "$7,200", remaining: "$800", percentage: 90 },
-    { category: "Supplies", allocated: "$5,000", used: "$3,800", remaining: "$1,200", percentage: 76 },
-    { category: "Labor", allocated: "$20,000", used: "$18,500", remaining: "$1,500", percentage: 93 },
-    { category: "Utilities", allocated: "$6,000", used: "$5,100", remaining: "$900", percentage: 85 },
-    { category: "Emergency", allocated: "$3,000", used: "$500", remaining: "$2,500", percentage: 17 },
+    { category: "Maintenance", allocated: "15,000DH", used: "12,500DH", remaining: "2,500DH", percentage: 83 },
+    { category: "Equipment", allocated: "8,000DH", used: "7,200DH", remaining: "800DH", percentage: 90 },
+    { category: "Supplies", allocated: "5,000DH", used: "3,800DH", remaining: "1,200DH", percentage: 76 },
+    { category: "Labor", allocated: "20,000DH", used: "18,500DH", remaining: "1,500DH", percentage: 93 },
+    { category: "Utilities", allocated: "6,000DH", used: "5,100DH", remaining: "900DH", percentage: 85 },
+    { category: "Emergency", allocated: "3,000DH", used: "500DH", remaining: "2,500DH", percentage: 17 },
   ]
 
   // Risk management data

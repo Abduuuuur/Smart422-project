@@ -288,61 +288,34 @@ export default function DashboardPage() {
     { date: "2025-11-01", income: 950, expense: 470 },
     { date: "2025-12-01", income: 1000, expense: 480 },
   ]
-  const staffData = [
-    { name: "Staff on duty", value: 3, color: "#003f2e" },
-    { name: "Staff on event", value: 2, color: "#b4f7b2" },
-    { name: "Training", value: 15, color: "#e5e7eb" },
-    { name: "Maintenance", value: 15, color: "#d1d5db" },
-    { name: "Reception", value: 1, color: "#9ca3af" },
-  ]
 
 
   
   const PersonList = [
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Mohamed ansari",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Fatima maliki",
+      Statut: "absent",
+      Reason: "sick",
+    },
+    {
+      Name: "Ismail saadi",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Abderrazzaq Jalil",
+      Statut: "present",
       Reason: "-",
     },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
+    
   ]
   
 
-  const machineData = [
-    { name: "electric", value: 8, color: "#003f2e" },
-    { name: "Maintenance", value: 3, color: "#f59e0b" },
-    { name: "Cleaning", value: 2, color: "#3b82f6" },
-    { name: "Repair", value: 1, color: "#ef4444" },
-  ]
 
 
   // Add irrigation data
@@ -484,29 +457,6 @@ export default function DashboardPage() {
   if (weather.temp === null) return <div>Loading weather...</div>
 
 
-  function getWeatherDescription(code: number): string {
-    const descriptions: Record<number, string> = {
-      0: "Clear sky",
-      1: "Mainly clear",
-      2: "Partly cloudy",
-      3: "Overcast",
-      45: "Foggy",
-      48: "Depositing rime fog",
-      51: "Light drizzle",
-      53: "Moderate drizzle",
-      55: "Dense drizzle",
-      61: "Slight rain",
-      63: "Moderate rain",
-      65: "Heavy rain",
-      71: "Slight snow",
-      73: "Moderate snow",
-      75: "Heavy snow",
-      80: "Light rain showers",
-      81: "Moderate rain showers",
-      82: "Heavy rain showers"
-    }
-    return descriptions[code] || "Unknown"
-  }
 
   const getHourlyDataForDay = (day: ForecastDay) => {
     return allHourlyData.filter(hour => hour.date === day.date)
@@ -524,8 +474,6 @@ export default function DashboardPage() {
         <p className="text-gray-600 mt-1">Manage your dashboard</p>
     </div>      
     <div className="p-4 space-y-6">
-
-        
         {/* Row 1: Quick Stats - 3 Cards */}
         <div className="grid grid-cols-1 gap-6">
           {/* Today's Operations */}
@@ -1087,35 +1035,23 @@ export default function DashboardPage() {
                   <CardContent>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span>Yield by hectare (kg/ha):</span>
+                        <span>Aesthetic:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Culture success rate (%):</span>
+                        <span>Playability:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Number of culture cycles/year:</span>
+                        <span>Sustainability:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Culture productivity index:</span>
+                        <span>Budget:</span>
                         <span className="font-medium">-</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>My annual objectives/performance:</span>
-                        <span className="font-medium">-</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Production cost per kg:</span>
-                        <span className="font-medium">-</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Agricultural gross margin (%):</span>
-                        <span className="font-medium">-</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Added value by season:</span>
+                        <span>Goals:</span>
                         <span className="font-medium">-</span>
                       </div>
                     </div>

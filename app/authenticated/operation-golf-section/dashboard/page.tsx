@@ -386,52 +386,28 @@ export default function DashboardPage() {
   
   const PersonList = [
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Mohamed ansari",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Fatima maliki",
+      Statut: "absent",
+      Reason: "sick",
+    },
+    {
+      Name: "Ismail saadi",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Abderrazzaq Jalil",
+      Statut: "present",
       Reason: "-",
     },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-  ]
-  
-  const totalStaff = staffData.reduce((acc, curr) => acc + curr.value, 0)
-
-  const machineData = [
-    { name: "electric", value: 8, color: "#003f2e" },
-    { name: "Maintenance", value: 3, color: "#f59e0b" },
-    { name: "Cleaning", value: 2, color: "#3b82f6" },
-    { name: "Repair", value: 1, color: "#ef4444" },
+    
   ]
 
-  const totalMachines = machineData.reduce((acc, curr) => acc + curr.value, 0)
 
   // Add irrigation data
   const irrigationData = {

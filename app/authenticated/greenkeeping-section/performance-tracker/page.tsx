@@ -88,16 +88,28 @@ export default function PerformancePage() {
   ]
 
   // Playability data
-
+  const playabilityData = [
+    { hole: 1, status: "Excellent", condition: "Perfect", observations: "Ideal playing conditions" },
+    { hole: 2, status: "Good", condition: "Minor Issues", observations: "Small divot on fairway" },
+    { hole: 3, status: "Excellent", condition: "Perfect", observations: "Recently maintained" },
+    { hole: 4, status: "Fair", condition: "Needs Attention", observations: "Bunker sand needs replacement" },
+    { hole: 5, status: "Good", condition: "Minor Issues", observations: "Tee markers need adjustment" },
+    { hole: 6, status: "Excellent", condition: "Perfect", observations: "Outstanding green condition" },
+    { hole: 7, status: "Good", condition: "Minor Issues", observations: "Fairway edges need trimming" },
+    { hole: 8, status: "Excellent", condition: "Perfect", observations: "Pristine conditions throughout" },
+    { hole: 9, status: "Fair", condition: "Needs Attention", observations: "Water hazard maintenance required" },
+    { hole: 10, status: "Good", condition: "Minor Issues", observations: "Cart path repair needed" },
+    { hole: 11, status: "Excellent", condition: "Perfect", observations: "Exceptional green speed" },
+  ]
 
   // Budget data
   const budgetData = [
-    { category: "Maintenance", allocated: "$15,000", used: "$12,500", remaining: "$2,500", percentage: 83 },
-    { category: "Equipment", allocated: "$8,000", used: "$7,200", remaining: "$800", percentage: 90 },
-    { category: "Supplies", allocated: "$5,000", used: "$3,800", remaining: "$1,200", percentage: 76 },
-    { category: "Labor", allocated: "$20,000", used: "$18,500", remaining: "$1,500", percentage: 93 },
-    { category: "Utilities", allocated: "$6,000", used: "$5,100", remaining: "$900", percentage: 85 },
-    { category: "Emergency", allocated: "$3,000", used: "$500", remaining: "$2,500", percentage: 17 },
+    { category: "Maintenance", allocated: "15,000DH", used: "12,500DH", remaining: "2,500DH", percentage: 83 },
+    { category: "Equipment", allocated: "8,000DH", used: "7,200DH", remaining: "800DH", percentage: 90 },
+    { category: "Supplies", allocated: "5,000DH", used: "3,800DH", remaining: "1,200DH", percentage: 76 },
+    { category: "Labor", allocated: "20,000DH", used: "18,500DH", remaining: "1,500DH", percentage: 93 },
+    { category: "Utilities", allocated: "6,000DH", used: "5,100DH", remaining: "900DH", percentage: 85 },
+    { category: "Emergency", allocated: "3,000DH", used: "500DH", remaining: "2,500DH", percentage: 17 },
   ]
 
   // Risk management data
@@ -225,14 +237,18 @@ export default function PerformancePage() {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="esthetique" className="flex items-center gap-2">
                 <Star className="h-4 w-4" />
-                <span className="hidden sm:inline">Maintenance</span>
+                <span className="hidden sm:inline">Aesthetic</span>
+              </TabsTrigger>
+              <TabsTrigger value="playability" className="flex items-center gap-2">
+                <Target className="h-4 w-4" />
+                <span className="hidden sm:inline">Playability</span>
               </TabsTrigger>
               <TabsTrigger value="durabilite" className="flex items-center gap-2">
                 <Leaf className="h-4 w-4" />
-                <span className="hidden sm:inline">Sustainability</span>
+                <span className="hidden sm:inline">sustainability</span>
               </TabsTrigger>
               
               <TabsTrigger value="budget" className="flex items-center gap-2">
@@ -261,6 +277,34 @@ export default function PerformancePage() {
                         <TableCell className="font-medium">{item.zone}</TableCell>
                         <TableCell>{renderStars(item.score)}</TableCell>
                         <TableCell className="text-gray-600">{item.comments}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </TabsContent>
+            <TabsContent value="playability" className="space-y-4">
+              <div className="rounded-md border">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Hole Number</TableHead>
+                      <TableHead>Playability Status</TableHead>
+                      <TableHead>Condition</TableHead>
+                      <TableHead>Observations</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {playabilityData.map((item, index) => (
+                      <TableRow key={index} className="hover:bg-gray-50 transition-colors">
+                        <TableCell className="font-medium">Hole {item.hole}</TableCell>
+                        <TableCell>
+                          <Badge variant="secondary" className={getStatusColor(item.status)}>
+                            {item.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{item.condition}</TableCell>
+                        <TableCell className="text-gray-600">{item.observations}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

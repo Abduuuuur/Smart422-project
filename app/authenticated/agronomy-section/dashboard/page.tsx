@@ -386,40 +386,26 @@ export default function DashboardPage() {
   
   const PersonList = [
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Mohamed ansari",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Fatima maliki",
+      Statut: "absent",
+      Reason: "sick",
+    },
+    {
+      Name: "Ismail saadi",
+      Statut: "present",
       Reason: "-",
     },
     {
-      Name: "-",
-      Statut: "-",
+      Name: "Abderrazzaq Jalil",
+      Statut: "present",
       Reason: "-",
     },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
-    {
-      Name: "-",
-      Statut: "-",
-      Reason: "-",
-    },
+    
   ]
   
   const totalStaff = staffData.reduce((acc, curr) => acc + curr.value, 0)
